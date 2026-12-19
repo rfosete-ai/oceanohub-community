@@ -42,7 +42,7 @@ test('segredos e excesso de tamanho não entram na versão',async t=>{
   await assert.rejects(change(root,'publish','v2',site))
   assert.deepEqual(await history(root),[])
 })
-test('painel separado e somente leitura',async t=>{
+test('painel separado do site público',async t=>{
   const {root,site}=await fixture(t)
   await change(root,'publish','v1',site)
   const get=await endpoint(t,root),panel=await endpoint(t,root,true)
@@ -56,4 +56,37 @@ test('alteração no disco interrompe a entrega do arquivo',async t=>{
   await writeFile(join(root,'release-v1','files','index.html'),'alterado')
   const get=await endpoint(t,root)
   assert.equal((await get()).status,404)
+})
+
+test('chave, origem e publicação pelo painel',async t=>{
+  const {root}=await fixture(t)
+  const panel=await endpoint(t,root,true)
+  const origin=new URL((await panel()).url).origin
+  const key='c'.repeat(64)
+  const headers={'Content-Type':'application/json',origin,authorization:'Bearer '+key}
+  const send=(command,id,files,override)=>panel('/change',{method:'POST',headers:{...headers,...override},body:JSON.stringify({command,id,files})})
+  const files=[{path:'index.html',contentBase64:Buffer.from('novo').toString('base64')}]
+  assert.equal((await send('upload','v1',files)).status,403)
+  await writeFile(join(root,'admin.key'),key,{mode:0o600})
+  assert.equal((await send('upload','v1',files,{origin:'http://127.0.0.1:8080'})).status,403)
+  assert.equal((await send('upload','v1',files,{authorization:''})).status,403)
+  for(const path of ['.env','../index.html','node_modules/a.js','server.mjs']){
+    assert.equal((await send('upload','v1',[...files,{...files[0],path}])).status,400)
+  }
+  assert.equal((await send('upload','v1',files)).status,204)
+  assert.equal((await send('upload','v2',files)).status,204)
+  assert.equal((await send('activate','v1')).status,204)
+  assert.equal((await send('remove','v1')).status,400)
+  assert.equal((await send('remove','v2')).status,204)
+  assert.equal((await history(root))[0].releaseId,'v1')
+})
+test('métricas e interface só no painel',async t=>{
+  const {root}=await fixture(t)
+  const panel=await endpoint(t,root,true),site=await endpoint(t,root)
+  for(const path of ['/metrics','/ui.css','/ui.js','/health']){
+    assert.equal((await panel(path)).status,200)
+    assert.equal((await site(path)).status,404)
+  }
+  assert.equal((await panel('/admin.key')).status,404)
+  assert.ok((await (await panel('/metrics')).json()).memory>0)
 })

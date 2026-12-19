@@ -18,3 +18,19 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: node --test
+  installer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 deploy/install.py --check
+          sudo python3 deploy/install.py
+          curl -fsS http://127.0.0.1:3420/health
+          curl -fsS http://127.0.0.1:8080/ | cmp - example/index.html
+          fingerprint=$(sudo sha256sum /var/lib/oceanohub/admin.key)
+          sudo python3 deploy/install.py
+          test "$fingerprint" = "$(sudo sha256sum /var/lib/oceanohub/admin.key)"
+          curl -fsS http://127.0.0.1:8080/ | cmp - example/index.html

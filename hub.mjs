@@ -1,3 +1,5 @@
+import { adminRequest } from './src/admin.mjs'
+import { randomBytes } from 'node:crypto'
 import { createServer } from 'node:http'
 import { createHash } from 'node:crypto'
 import { mkdir, readdir, rm, open, unlink } from 'node:fs/promises'
@@ -54,6 +56,18 @@ export async function change(root,command,id,source) {
       const files=await collect(dir)
       if(!files.some(f=>f.path==='index.html')) throw Error('Falta index.html')
       await manageDeployments(root,'stage',{releaseId:id,files})
+    } else if(command==='upload'){
+      if(!Array.isArray(source)||!source.length||source.length>1000) throw Error('Selecione até 1.000 arquivos')
+      let size=0
+      const files=source.map(({path,contentBase64})=>{
+        parts(path)
+        const data=Buffer.from(contentBase64,'base64')
+        size+=data.length
+        if(size>8388608) throw Error('Limite de 8 MiB')
+        return {path,contentBase64,sha256:digest(data)}
+      })
+      if(!files.some(f=>f.path==='index.html')) throw Error('Falta index.html')
+      await manageDeployments(root,'stage',{releaseId:id,files})
     } else if(command==='remove'){
       const list=await history(root)
       if(!list.some(r=>r.releaseId===id&&r.status==='staged') ||
@@ -73,6 +87,7 @@ async function json(root,path) {
   return JSON.parse((await readSafeFile(f.path,f.stats,6*1024*1024)).toString())
 }
 export function server(root,admin=false) {
+  const actions={history,change,busy:false}
   let pending=0
   return createServer(async(req,res)=>{
     if(pending>=6) return res.writeHead(503,{'Retry-After':'2'}).end()
@@ -82,19 +97,8 @@ export function server(root,admin=false) {
     res.setHeader('Cache-Control','no-store')
     res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
     try {
+      if(admin) return await adminRequest(req,res,root,actions)
       if(!['GET','HEAD'].includes(req.method)) return res.writeHead(405).end()
-      if(admin){
-        if(req.headers.host!=='127.0.0.1:'+req.socket.localPort) return res.writeHead(403).end()
-        if(req.url==='/health') return res.writeHead(200).end('ok')
-        if(req.url!=='/') return res.writeHead(404).end()
-        const list=await history(root)
-        const rows=list.map(r=>{
-          if(!/^[a-zA-Z0-9_-]+$/.test(r.releaseId)) throw Error()
-          return '<tr><td>'+r.releaseId+'</td><td>'+new Date(r.createdAt).toISOString().slice(0,16).replace('T',' ')+'</td><td>'+Number(r.totalFiles)+'</td><td>'+(r.status==='active'?'<b>● Ativa</b>':'Guardada')+'</td></tr>'
-        }).join('')
-        const page=await import('./src/panel.mjs')
-        return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(page.render(rows,list.length))
-      }
       const raw=decodeURIComponent(req.url.split('?')[0])
       const name=raw.slice(1)+(raw.endsWith('/')?'index.html':'')
       const path=parts(name)
@@ -114,7 +118,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   try {
     const [command,id,source]=process.argv.slice(2)
     const root=await state(resolve(process.env.OCEANO_HOME||'.oceano'))
-    if(command==='serve'){
+    if(command==='key'){
+      const handle=await open(join(root,'admin.key'),'wx',0o600)
+      try { await handle.writeFile(randomBytes(32).toString('hex')) } finally { await handle.close() }
+      console.log('Chave criada em',join(root,'admin.key'))
+    } else if(command==='serve'){
       for(const [admin,port] of [[true,3420],[false,8080]])
         server(root,admin).listen(port,'127.0.0.1',()=>console.log((admin?'Painel':'Site')+' http://127.0.0.1:'+port))
     } else console.table(command==='list'?await history(root):[await change(root,command,id,source)])

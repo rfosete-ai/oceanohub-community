@@ -1,25 +1,34 @@
 # OceanoHub Community
 
-**Single-host static site publishing for small cloud VMs.** Deploy a directory, inspect releases on a private dashboard and roll back from the terminal. MIT licensed. No runtime npm dependencies.
+Publique um site estático em uma VM pequena. Acompanhe CPU, memória e disco, envie uma pasta pelo navegador e volte a uma versão anterior em poucos cliques.
 
-**0.1.0 · experimental** · [Guia de nuvem](docs/NUVEM.md) · [Arquitetura](docs/ARQUITETURA.md) · [Contribuir](CONTRIBUTING.md)
+**0.2.0 · experimental · MIT** · [English](README.en.md) · [Oracle e Google Cloud](docs/NUVEM.md) · [Arquitetura](docs/ARQUITETURA.md) · [Contribuir](CONTRIBUTING.md)
 
-## Experimente em três comandos
+![Painel com recursos da máquina e histórico de versões](docs/painel.png)
 
-Use Node.js 22.17+ ou 24 LTS, na raiz do projeto. Não precisa de npm install, Docker, banco de dados ou conta em nuvem.
+## Experimente no seu computador
+
+Use Node.js 22.17+ ou 24 na pasta do projeto. A aplicação não exige pacotes npm, Docker ou banco de dados.
 
 ```sh
 node --test
-node hub.mjs publish v1 example
+node hub.mjs key
+node hub.mjs publish inicio example
 node hub.mjs serve
 ```
 
-Abra o [site](http://127.0.0.1:8080) e o [painel privado](http://127.0.0.1:3420). Em outro terminal, na mesma pasta, altere o texto de example/index.html e execute:
+Abra o [painel](http://127.0.0.1:3420) e clique em **Abrir site**. Para testar, edite o HTML em example e clique em **Nova publicação**. Escolha essa pasta, use um nome novo e informe a chave do arquivo .oceano/admin.key. Para voltar, clique em **Ativar** na linha anterior. Na próxima inicialização rode somente o comando serve.
+
+## Instalar na nuvem
+
+Em uma VM Ubuntu 24.04 com systemd, na pasta extraída, execute **sudo python3 deploy/install.py**. O instalador reconhece ARM64 e x64, verifica o pacote do Node 24 e configura o serviço. O painel abre pelo túnel SSH. O [guia de instalação](docs/NUVEM.md) inclui comandos para transferir os arquivos e usar uma VM sem saída para a internet.
+
+## Terminal
 
 ```sh
 node hub.mjs publish v2 example
 node hub.mjs list
-node hub.mjs activate v1
+node hub.mjs activate inicio
 ```
 
 Atualize o navegador após cada publicação. Para excluir definitivamente uma versão inativa, use `node hub.mjs remove v2`. O comando não aceita a versão ativa.
