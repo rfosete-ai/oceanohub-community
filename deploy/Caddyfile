@@ -1,0 +1,5 @@
+# Substitua pelo seu domínio. Nunca encaminhe a porta 3420.
+site.example.org {
+    encode gzip
+    reverse_proxy 127.0.0.1:8080
+}

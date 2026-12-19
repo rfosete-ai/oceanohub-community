@@ -1,0 +1,27 @@
+[Unit]
+Description=OceanoHub Community
+After=network.target
+
+[Service]
+Type=simple
+User=oceano
+Group=oceano
+WorkingDirectory=/opt/oceanohub
+StateDirectory=oceanohub
+StateDirectoryMode=0700
+Environment=OCEANO_HOME=/var/lib/oceanohub
+ExecStart=/usr/local/bin/node --max-old-space-size=96 /opt/oceanohub/hub.mjs serve
+Restart=on-failure
+RestartSec=5
+MemoryMax=256M
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadOnlyPaths=/var/lib/oceanohub
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
