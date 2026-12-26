@@ -1,0 +1,23 @@
+# OceanoHub Community · ไทย
+
+> **OceanoHub ทำงานได้ด้วย RAM เพียง 208 MiB**
+>
+> บนเครื่องเสมือน Debian 12 ที่ปิดสวอป รุ่น 0.6.0 ประมวลผลคำขอ HTTP ได้ 360 ครั้ง และทดสอบครบ 6 รอบ โดยแต่ละรอบเผยแพร่หน้าเว็บขนาด 1 MiB แล้วย้อนกลับไปยังรุ่นก่อนหน้า [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
+
+[คู่มือการติดตั้ง](../cloud/th.md) · [สาธิต](https://oceanohub.com/apps/oceanohub-community/demo/) · [เครื่องมือวางแผน VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
+
+## เปรียบเทียบแผงควบคุมโฮสติ้ง
+
+| แผงควบคุม | สิทธิ์การใช้งาน | RAM ของเซิร์ฟเวอร์ | การใช้งานหลัก |
+| --- | --- | --- | --- |
+| **[OceanoHub Community](https://oceanohub.com/apps/oceanohub-community/)** | ฟรี · [MIT](../../LICENSE) | **[208 MiB](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)** | เว็บไซต์แบบสแตติกหนึ่งแห่งและการย้อนรุ่น |
+| [cPanel Solo Cloud](https://docs.cpanel.net/installation-guide/system-requirements-ubuntu/) | มีค่าใช้จ่าย | 2 GB (Ubuntu) | หนึ่งบัญชีพร้อมอีเมลและฐานข้อมูล |
+| [Plesk Web Admin](https://docs.plesk.com/en/release-notes/system-requirements/) | มีค่าใช้จ่าย | 1 GB + 1 GB swap (Linux) | สูงสุด 10 โดเมน |
+| [aaPanel](https://www.aapanel.com/index-sub-sj.html) | ฟรีหรือ Pro | 512 MB | LAMP / LEMP |
+| [HestiaCP](https://hestiacp.com/docs/introduction/getting-started) | ฟรี | 1 GB (ไม่ใช้ SpamAssassin + ClamAV) | DNS อีเมล และการสำรองข้อมูล |
+| [CloudPanel](https://www.cloudpanel.io/docs/v2/requirements/) | ฟรี | 2 GB | HTML · PHP · Node.js |
+| [Coolify](https://coolify.io/docs/start-with-self-hosted) | ฟรีเมื่อใช้เซิร์ฟเวอร์ของตนเอง | 2 GB (แนะนำ) | ปรับใช้ผ่าน Git และจัดการคอนเทนเนอร์ |
+
+208 MiB คือขนาด RAM ต่ำสุดของเครื่องเสมือนที่ผ่านการทดสอบ การใช้งานจริงอาจต้องใช้มากกว่านี้ ตัวเลขอื่นเป็นข้อกำหนดหรือคำแนะนำจากผู้ให้บริการ [วิธีทดสอบและแหล่งข้อมูล](../COMPARE.md)
+
+OceanoHub Community คือ [OceanoHub](https://oceanohub.com/) รุ่น Lite แบบโอเพนซอร์สที่ใช้งานได้ฟรี ซอร์สโค้ดของรุ่นเต็มยังคงเป็นส่วนตัว คุณสามารถปรับปรุงรุ่นนี้ที่เขียนด้วย Rust และ[เสนอการเปลี่ยนแปลง](../../CONTRIBUTING.md)ได้

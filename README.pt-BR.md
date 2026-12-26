@@ -1,16 +1,40 @@
 # OceanoHub Community · Lite
 
-[Experimentar a demonstração](https://oceanohub.com/apps/oceanohub-community/demo/) · [Comparativos](docs/COMPARE.md) · [Instalação rápida](README.md#quick-install) · [Discussões](https://github.com/rfosete-ai/oceanohub-community/discussions)
+Publique um site estático na sua VM da Oracle Cloud ou do Google Cloud. Acompanhe CPU, memória e disco e volte a uma versão anterior pelo painel privado.
+
+> **O OceanoHub rodou com apenas 208 MiB de RAM**
+>
+> Em uma VM com Debian 12 e sem swap, a versão 0.6.0 respondeu a 360 requisições HTTP e completou seis ciclos de publicação de uma página de 1 MiB e restauração da versão anterior. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
+
+[Guia de instalação](docs/NUVEM.md) · [English](README.md) · [Demonstração](https://oceanohub.com/apps/oceanohub-community/demo/) · [Planejador de VM](https://oceanohub.com/apps/oceanohub-community/planejador/)
+
+<a id="readme-languages"></a>
+<details>
+<summary>🌐 Comparativo em 40 idiomas</summary>
+
+[العربية](docs/readme/README.ar.md) · [বাংলা](docs/readme/README.bn.md) · [Català](docs/readme/README.ca.md) · [简体中文](docs/readme/README.zh-Hans.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [Čeština](docs/readme/README.cs.md) · [Dansk](docs/readme/README.da.md) · [Nederlands](docs/readme/README.nl.md) · [English](README.md) · [Filipino](docs/readme/README.fil.md) · [Suomi](docs/readme/README.fi.md) · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Ελληνικά](docs/readme/README.el.md) · [ગુજરાતી](docs/readme/README.gu.md) · [עברית](docs/readme/README.he.md) · [हिन्दी](docs/readme/README.hi.md) · [Magyar](docs/readme/README.hu.md) · [Bahasa Indonesia](docs/readme/README.id.md) · [Italiano](docs/readme/README.it.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Bahasa Melayu](docs/readme/README.ms.md) · [मराठी](docs/readme/README.mr.md) · [Norsk bokmål](docs/readme/README.nb.md) · [فارسی](docs/readme/README.fa.md) · [Polski](docs/readme/README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [ਪੰਜਾਬੀ](docs/readme/README.pa.md) · [Română](docs/readme/README.ro.md) · [Русский](docs/readme/README.ru.md) · [Español](docs/readme/README.es.md) · [Kiswahili](docs/readme/README.sw.md) · [Svenska](docs/readme/README.sv.md) · [தமிழ்](docs/readme/README.ta.md) · [తెలుగు](docs/readme/README.te.md) · [ไทย](docs/readme/README.th.md) · [Türkçe](docs/readme/README.tr.md) · [Українська](docs/readme/README.uk.md) · [اردو](docs/readme/README.ur.md) · [Tiếng Việt](docs/readme/README.vi.md)
+
+</details>
+
+## Comparativo de painéis de hospedagem
+
+| Painel | Licença | RAM do servidor | Uso típico |
+| --- | --- | --- | --- |
+| **[OceanoHub Community](https://oceanohub.com/apps/oceanohub-community/)** | Grátis · [MIT](LICENSE) | **[208 MiB](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)** | Um site estático com restauração de versões |
+| [cPanel Solo Cloud](https://docs.cpanel.net/installation-guide/system-requirements-ubuntu/) | Pago | 2 GB (Ubuntu) | Uma conta com e-mail e bancos de dados |
+| [Plesk Web Admin](https://docs.plesk.com/en/release-notes/system-requirements/) | Pago | 1 GB + 1 GB swap (Linux) | Até 10 domínios |
+| [aaPanel](https://www.aapanel.com/index-sub-sj.html) | Grátis ou Pro | 512 MB | LAMP / LEMP |
+| [HestiaCP](https://hestiacp.com/docs/introduction/getting-started) | Grátis | 1 GB (sem SpamAssassin e ClamAV) | DNS, e-mail e backups |
+| [CloudPanel](https://www.cloudpanel.io/docs/v2/requirements/) | Grátis | 2 GB | HTML · PHP · Node.js |
+| [Coolify](https://coolify.io/docs/start-with-self-hosted) | Grátis em servidor próprio | 2 GB (recomendados) | Publicação via Git e contêineres |
+
+A menor VM que passou no teste tinha 208 MiB de RAM. Em produção, pode ser preciso mais memória. Os demais valores são requisitos ou recomendações dos fornecedores. [Método do teste e fontes](docs/COMPARE.md)
+
+## Sobre a edição Community
 
 **Edição gratuita e de código aberto do [OceanoHub](https://oceanohub.com/).** A versão completa é proprietária e seu código permanece privado. A comunidade pode estudar, modificar e distribuir esta edição sob a [licença MIT](LICENSE) e propor melhorias por [pull request](CONTRIBUTING.md).
 
-[OceanoHub original](https://oceanohub.com/) · [Página oficial da Community](https://oceanohub.com/apps/oceanohub-community/) · [Planejar uma VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Código-fonte em ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip)
-
-*Deploy a static website to a small Oracle Cloud or Google Cloud VM and roll back releases from a private dashboard.* [English quick start](docs/cloud/en.md) · [Cloud guides in 40 languages](docs/cloud/README.md)
-
-**Hospede um site estático na sua própria VM da Oracle Cloud ou do Google Cloud.** Publique uma pasta de HTML, CSS e JavaScript, acompanhe CPU, memória e disco e volte à versão anterior pelo painel. Um portfólio, uma página de projeto ou um site de documentação cabem nessa proposta.
-
-[Português](docs/NUVEM.md) · [English](README.en.md) · [Español](docs/cloud/es.md) · [Français](docs/cloud/fr.md) · [简体中文](docs/cloud/zh-Hans.md) · [हिन्दी](docs/cloud/hi.md) · [العربية](docs/cloud/ar.md) · **[Todos os 40 idiomas](docs/cloud/README.md)**
+[OceanoHub original](https://oceanohub.com/) · [Página oficial da Community](https://oceanohub.com/apps/oceanohub-community/) · [Código-fonte em ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Instalação rápida](README.md#quick-install) · [Discussões](https://github.com/rfosete-ai/oceanohub-community/discussions)
 
 [Prévia 0.6.0](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.6.0) · [Licença MIT](LICENSE) · [Galeria](docs/GALERIA.md) · [Arquitetura](docs/ARQUITETURA.md) · [Testes](docs/TESTES.md)
 

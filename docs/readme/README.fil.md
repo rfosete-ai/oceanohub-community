@@ -1,0 +1,23 @@
+# OceanoHub Community · Filipino
+
+> **Gumana ang OceanoHub sa 208 MiB lang na RAM**
+>
+> Sa isang Debian 12 na virtual machine na walang swap, nakatugon ang bersyong 0.6.0 sa 360 kahilingan sa HTTP. Sa bawat isa sa anim na pagsubok, naglathala ito ng pahinang 1 MiB at ibinalik ang nakaraang bersyon. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
+
+[Gabay sa pag-install](../cloud/fil.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Tagaplano ng VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
+
+## Paghahambing ng mga panel sa web hosting
+
+| Panel | Lisensya | RAM ng server | Karaniwang gamit |
+| --- | --- | --- | --- |
+| **[OceanoHub Community](https://oceanohub.com/apps/oceanohub-community/)** | Libre · [MIT](../../LICENSE) | **[208 MiB](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)** | Isang static na site na puwedeng ibalik sa dating bersyon |
+| [cPanel Solo Cloud](https://docs.cpanel.net/installation-guide/system-requirements-ubuntu/) | May bayad | 2 GB (Ubuntu) | Isang account na may email at mga database |
+| [Plesk Web Admin](https://docs.plesk.com/en/release-notes/system-requirements/) | May bayad | 1 GB + 1 GB swap (Linux) | Hanggang 10 domain |
+| [aaPanel](https://www.aapanel.com/index-sub-sj.html) | Libre o Pro | 512 MB | LAMP / LEMP |
+| [HestiaCP](https://hestiacp.com/docs/introduction/getting-started) | Libre | 1 GB (walang SpamAssassin + ClamAV) | DNS, email at mga backup |
+| [CloudPanel](https://www.cloudpanel.io/docs/v2/requirements/) | Libre | 2 GB | HTML · PHP · Node.js |
+| [Coolify](https://coolify.io/docs/start-with-self-hosted) | Libre sa sariling server | 2 GB (inirerekomenda) | Pag-deploy gamit ang Git at pamamahala ng mga container |
+
+208 MiB ang pinakamaliit na RAM ng mga virtual machine na pumasa sa pagsubok. Maaaring kailanganin ng mas malaking RAM sa aktuwal na paggamit. Ang iba pang bilang ay mga kinakailangan o rekomendasyon ng mga provider. [Paraan ng pagsubok at mga sanggunian](../COMPARE.md)
+
+Ang OceanoHub Community ang libre at open source na edisyong Lite ng [OceanoHub](https://oceanohub.com/). Nananatiling pribado ang code ng buong bersyon. Maaari mong pagbutihin ang edisyong ito na nakasulat sa Rust at [magmungkahi ng mga pagbabago](../../CONTRIBUTING.md).

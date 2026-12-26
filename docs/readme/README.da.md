@@ -1,0 +1,23 @@
+# OceanoHub Community · Dansk
+
+> **OceanoHub kørte med kun 208 MiB RAM**
+>
+> På en virtuel maskine med Debian 12 uden swap håndterede version 0.6.0 i alt 360 HTTP-forespørgsler. I hver af seks runder udgav den en side på 1 MiB og gendannede den forrige version. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
+
+[Installationsvejledning](../cloud/da.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-planlægger](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
+
+## Sammenligning af hostingpaneler
+
+| Panel | Licens | Serverens RAM | Anvendelse |
+| --- | --- | --- | --- |
+| **[OceanoHub Community](https://oceanohub.com/apps/oceanohub-community/)** | Gratis · [MIT](../../LICENSE) | **[208 MiB](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)** | Ét statisk websted med versionsgendannelse |
+| [cPanel Solo Cloud](https://docs.cpanel.net/installation-guide/system-requirements-ubuntu/) | Betalt | 2 GB (Ubuntu) | Én konto med e-mail og databaser |
+| [Plesk Web Admin](https://docs.plesk.com/en/release-notes/system-requirements/) | Betalt | 1 GB + 1 GB swap (Linux) | Op til 10 domæner |
+| [aaPanel](https://www.aapanel.com/index-sub-sj.html) | Gratis eller Pro | 512 MB | LAMP / LEMP |
+| [HestiaCP](https://hestiacp.com/docs/introduction/getting-started) | Gratis | 1 GB (uden SpamAssassin + ClamAV) | DNS, e-mail og sikkerhedskopier |
+| [CloudPanel](https://www.cloudpanel.io/docs/v2/requirements/) | Gratis | 2 GB | HTML · PHP · Node.js |
+| [Coolify](https://coolify.io/docs/start-with-self-hosted) | Gratis på egen server | 2 GB (anbefalet) | Udrulning via Git og styring af containere |
+
+208 MiB var den mindste mængde RAM, som den virtuelle maskine bestod testen med. Drift kan kræve mere hukommelse. De øvrige tal er leverandørernes krav eller anbefalinger. [Testmetode og kilder](../COMPARE.md)
+
+OceanoHub Community er den gratis Lite-udgave af [OceanoHub](https://oceanohub.com/) med åben kildekode. Kildekoden til den fulde udgave forbliver privat. Du kan forbedre denne Rust-udgave og [foreslå ændringer](../../CONTRIBUTING.md).

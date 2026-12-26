@@ -1,0 +1,23 @@
+# OceanoHub Community · 한국어
+
+> **OceanoHub는 단 208 MiB의 메모리로 실행됐습니다**
+>
+> 스왑을 끈 Debian 12 가상 머신에서 0.6.0 버전은 HTTP 요청 360건을 처리했습니다. 1 MiB 페이지를 게시하고 이전 버전으로 복원하는 작업도 여섯 차례 완료했습니다. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
+
+[설치 안내서](../cloud/ko.md) · [데모](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM 플래너](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
+
+## 호스팅 관리 패널 비교
+
+| 패널 | 라이선스 | 서버 메모리 | 주요 용도 |
+| --- | --- | --- | --- |
+| **[OceanoHub Community](https://oceanohub.com/apps/oceanohub-community/)** | 무료 · [MIT](../../LICENSE) | **[208 MiB](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)** | 정적 사이트 한 개와 이전 버전 복원 |
+| [cPanel Solo Cloud](https://docs.cpanel.net/installation-guide/system-requirements-ubuntu/) | 유료 | 2 GB (Ubuntu) | 이메일 및 데이터베이스가 포함된 계정 한 개 |
+| [Plesk Web Admin](https://docs.plesk.com/en/release-notes/system-requirements/) | 유료 | 1 GB + 1 GB swap (Linux) | 도메인 최대 10개 |
+| [aaPanel](https://www.aapanel.com/index-sub-sj.html) | 무료 또는 Pro | 512 MB | LAMP / LEMP |
+| [HestiaCP](https://hestiacp.com/docs/introduction/getting-started) | 무료 | 1 GB (SpamAssassin + ClamAV 사용 안 함) | DNS, 이메일 및 백업 |
+| [CloudPanel](https://www.cloudpanel.io/docs/v2/requirements/) | 무료 | 2 GB | HTML · PHP · Node.js |
+| [Coolify](https://coolify.io/docs/start-with-self-hosted) | 직접 호스팅 시 무료 | 2 GB (권장) | Git 배포 및 컨테이너 관리 |
+
+208 MiB는 테스트에 통과한 가상 머신 중 가장 작은 메모리 용량입니다. 실제 운영에는 더 많은 메모리가 필요할 수 있습니다. 다른 패널의 수치는 각 공급자의 요구 사항 또는 권장 사양입니다. [테스트 방법 및 출처](../COMPARE.md)
+
+OceanoHub Community는 [OceanoHub](https://oceanohub.com/)의 무료 오픈 소스 Lite 버전입니다. 전체 버전의 소스 코드는 비공개입니다. Rust로 만든 이 버전을 개선하고 [변경 사항을 제안](../../CONTRIBUTING.md)할 수 있습니다.

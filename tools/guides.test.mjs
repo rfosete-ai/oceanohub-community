@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { languages, guidePath, direction } from '../src/language.mjs'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, resolve, sep } from 'node:path'
@@ -7,6 +8,11 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = path => readFileSync(resolve(root, path), 'utf8').replace(/\r\n/g, '\n')
 const files = readdirSync(resolve(root, 'docs/cloud')).filter(f => f.endsWith('.md') && f !== 'README.md')
+const readmes = Object.keys(languages).map(code => {
+  if (code === 'en') return 'README.md'
+  if (code === 'pt-BR') return 'README.pt-BR.md'
+  return 'docs/readme/README.' + code + '.md'
+})
 const guide = read('docs/NUVEM.md')
 const index = read('docs/cloud/README.md')
 const shell = md => [...md.matchAll(/```sh\n([\s\S]*?)\n```/g)].map(m => m[1])
@@ -56,7 +62,7 @@ test('os guias mantêm os mesmos comandos de instalação e o painel privado', (
 })
 
 test('links locais, imagens e seções de instalação existem', () => {
-  const paths = ['INSTALL.md','docs/TESTES.md','docs/GALERIA.md','docs/ARQUITETURA.md','README.md', 'README.en.md','README.pt-BR.md','docs/COMPARE.md','ROADMAP.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/NUVEM.md',
+  const paths = ['INSTALL.md','docs/TESTES.md','docs/GALERIA.md','docs/ARQUITETURA.md',...readmes, 'README.en.md','docs/COMPARE.md','ROADMAP.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/NUVEM.md',
     'docs/cloud/README.md', 'deploy/profiles/README.md', ...files.map(file => 'docs/cloud/' + file)]
   for (const file of paths) {
     const dir = dirname(resolve(root, file))
@@ -100,4 +106,36 @@ test('os dois perfis começam pequenos e sem IP público', () => {
   assert.match(examples[0], /--zone=us-central1-a .*--flags-file=deploy\/profiles\/google-e2\.json$/)
   assert.match(examples[1], /--from-json file:\/\/deploy\/profiles\/oracle-a1\.json$/)
   for (const command of examples) assert.doesNotMatch(command, /--quiet|--force|--assign-public-ip/)
+})
+
+test('os READMEs localizados preservam a medição e as fontes dos sete painéis', () => {
+  const main = read('README.md')
+  const rows = doc => doc.split('\n').filter(line => line.startsWith('| ')).slice(2, 9)
+  const sources = rows(read('docs/COMPARE.md'))
+  assert.equal(sources.length, 7)
+  const headings = new Set()
+  for (const [i, [code, name]] of Object.entries(languages).entries()) {
+    const path = readmes[i]
+    const doc = read(path)
+    assert.ok(main.includes('[' + name + '](' + path + ')'), code)
+    assert.ok(doc.includes('](' + (path.startsWith('docs/') ? '../' : 'docs/') + guidePath(code) + ')'), path)
+    assert.ok(doc.includes('COMPARE.md)'), path)
+    assert.equal(doc.includes('dir="rtl"'), direction(code) === 'rtl', path)
+    const headline = doc.match(/^> \*\*(.+208 MiB.*)\*\*$/m)?.[1]
+    assert.ok(headline, path)
+    headings.add(headline)
+    for (const text of ['Debian 12', '360', '1 MiB', 'job/160560658401', 'SpamAssassin', 'ClamAV']) {
+      assert.ok(doc.includes(text), path + ' ' + text)
+    }
+    const panelRows = rows(doc)
+    assert.equal(panelRows.length, 7, path)
+    sources.forEach((row, idx) => {
+      const link = row.match(/\[.+?\]\(https?:\/\/[^)]+\)/)[0]
+      const ram = row.match(/\d+ (?:MiB|MB|GB)/g)
+      assert.ok(panelRows[idx].includes(link), path + ' ' + link)
+      assert.deepEqual(panelRows[idx].match(/\d+ (?:MiB|MB|GB)/g), ram, path)
+    })
+  }
+  assert.equal(headings.size, readmes.length)
+  assert.deepEqual(rows(read('README.en.md')), rows(main))
 })

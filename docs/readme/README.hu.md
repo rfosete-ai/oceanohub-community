@@ -1,0 +1,23 @@
+# OceanoHub Community · Magyar
+
+> **Az OceanoHub mindössze 208 MiB memóriával is működött**
+>
+> A 0.6.0-s verzió egy Debian 12-es virtuális gépen, cserehely nélkül 360 HTTP-kérést szolgált ki. Mind a hat tesztkörben közzétett egy 1 MiB méretű oldalt, majd visszaállította az előző verziót. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
+
+[Telepítési útmutató](../cloud/hu.md) · [Bemutató](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-tervező](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
+
+## Tárhelykezelő panelek összehasonlítása
+
+| Panel | Licenc | A szerver memóriája | Felhasználás |
+| --- | --- | --- | --- |
+| **[OceanoHub Community](https://oceanohub.com/apps/oceanohub-community/)** | Ingyenes · [MIT](../../LICENSE) | **[208 MiB](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)** | Egy statikus webhely verzió-visszaállítással |
+| [cPanel Solo Cloud](https://docs.cpanel.net/installation-guide/system-requirements-ubuntu/) | Fizetős | 2 GB (Ubuntu) | Egy fiók levelezéssel és adatbázisokkal |
+| [Plesk Web Admin](https://docs.plesk.com/en/release-notes/system-requirements/) | Fizetős | 1 GB + 1 GB swap (Linux) | Legfeljebb 10 domain |
+| [aaPanel](https://www.aapanel.com/index-sub-sj.html) | Ingyenes vagy Pro | 512 MB | LAMP / LEMP |
+| [HestiaCP](https://hestiacp.com/docs/introduction/getting-started) | Ingyenes | 1 GB (SpamAssassin + ClamAV kikapcsolva) | DNS, levelezés és biztonsági mentések |
+| [CloudPanel](https://www.cloudpanel.io/docs/v2/requirements/) | Ingyenes | 2 GB | HTML · PHP · Node.js |
+| [Coolify](https://coolify.io/docs/start-with-self-hosted) | Saját szerveren ingyenes | 2 GB (ajánlott) | Telepítés Gitből és konténerkezelés |
+
+208 MiB volt a legkisebb memóriaméret, amellyel a virtuális gép teljesítette a tesztet. Éles üzemben több memória kellhet. A többi adat a szolgáltatók követelménye vagy ajánlása. [Tesztmódszer és források](../COMPARE.md)
+
+Az OceanoHub Community az [OceanoHub](https://oceanohub.com/) ingyenes, nyílt forráskódú Lite kiadása. A teljes verzió forráskódja zárt marad. A Rust nyelven írt kiadást továbbfejlesztheti, és [módosításokat javasolhat](../../CONTRIBUTING.md).
