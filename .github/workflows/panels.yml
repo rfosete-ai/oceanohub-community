@@ -1,0 +1,20 @@
+name: Linux panel lab
+on:
+  push:
+    branches: [panel-lab]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  lab:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        panel: [oceano256, oceano512, oceano384, oceano2048, hestia, cloudpanel, aapanel, coolify]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash tools/panel-lab/run.sh ${{ matrix.panel }}

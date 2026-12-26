@@ -1,0 +1,70 @@
+set -eu
+log(){ echo "LAB: $*" >/dev/ttyS0; }
+trap 'log FAILED-line-$LINENO' ERR
+exec >/root/install.log 2>&1
+export DEBIAN_FRONTEND=noninteractive
+log boot
+swapoff -a
+apt-get update -qq
+apt-get install -y curl ca-certificates wget
+mem(){ awk '/^MemTotal:/{t=$2}/^MemAvailable:/{print int((t-$2)/1024)}' /proc/meminfo; }
+log before-MiB=$(mem)
+start=$SECONDS
+case "$panel" in
+oceano*)
+ curl -fsSL https://raw.githubusercontent.com/rfosete-ai/oceanohub-community/v0.6.0/deploy/bootstrap.sh -o go
+ bash go
+ url=http://127.0.0.1:3420/
+ ;;
+hestia)
+ curl -fsSL https://raw.githubusercontent.com/hestiacp/hestiacp/release/install/hst-install.sh -o go
+ bash go --interactive no --hostname panel.example.org --email admin@example.org --clamav no --spamassassin no --force --port 8083
+ url=https://127.0.0.1:8083/login/
+ ;;
+cloudpanel)
+ curl -fsSL https://installer.cloudpanel.io/ce/v2/install.sh -o go
+ DB_ENGINE=MARIADB_10.11 bash go
+ url=https://127.0.0.1:8443/
+ ;;
+aapanel)
+ curl -fsSL https://www.aapanel.com/script/install_6.0_en.sh -o go
+ printf 'y\nn\n' | bash go aapanel
+ url=https://127.0.0.1:$(cat /www/server/panel/data/port.pl)$(cat /www/server/panel/data/admin_path.pl)
+ ;;
+coolify)
+ curl -fsSL https://cdn.coollabs.io/coolify/install.sh -o go
+ bash go
+ url=http://127.0.0.1:8000/
+ ;;
+esac
+log installer-seconds=$((SECONDS-start))
+sleep 20
+log after-MiB=$(mem)
+python3 - "$url" <<'PY'
+import urllib.request,sys,ssl,statistics,time
+sslctx=ssl._create_unverified_context()
+times=[]
+for i in range(6):
+    start=time.monotonic()
+    for j in range(60):
+        with urllib.request.urlopen(sys.argv[1],context=sslctx,timeout=10) as r:
+            assert r.status==200 and len(r.read())>100
+    if i: times.append(round((time.monotonic()-start)*1000,2))
+print('LAB: HTTP-ms='+str(statistics.median(times)),file=open('/dev/ttyS0','w'))
+PY
+if [[ $panel == oceano* ]];then
+  mkdir /tmp/web
+  chmod 755 /tmp/web
+  hub(){ runuser -u oceano -- env OCEANO_HOME=/var/lib/oceanohub /opt/oceanohub/oceanohub "$@"; }
+  echo base >/tmp/web/index.html
+  hub publish base /tmp/web
+  for i in {1..6};do
+    head -c 1048576 /dev/zero | tr '\0' "$i" >/tmp/web/index.html
+    hub publish "sample-$i" /tmp/web
+    curl -fsS http://127.0.0.1:8080/ | cmp - /tmp/web/index.html
+    hub activate base
+    test "$(curl -fsS http://127.0.0.1:8080/)" = base
+  done
+  log rollback-ok
+fi
+log DONE
