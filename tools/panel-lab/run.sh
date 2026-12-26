@@ -1,5 +1,10 @@
 #!/bin/bash
 set -euo pipefail
+[[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]] || exit 2
+case "$1" in
+  oceano192|oceano208|oceano216|oceano224|oceano256|oceano2048|aapanel|cloudpanel|hestia|coolify) ;;
+  *) exit 2 ;;
+esac
 cd tools/panel-lab
 sudo apt-get update -qq
 sudo apt-get install -qq -y --no-install-recommends acl genisoimage cloud-image-utils qemu-system-x86 qemu-utils seabios > /dev/null
@@ -23,7 +28,7 @@ printf 'instance-id: lab\nlocal-hostname: panel.example.org\n' > meta-data
 cloud-localds seed.img user-data meta-data
 timeout 1200 qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m "$ram" -display none -serial file:serial.log -no-reboot -drive file="$img",if=virtio,format=qcow2 -drive file=seed.img,format=raw,if=virtio -drive file=pkg.iso,format=raw,if=virtio,readonly=on -nic user,model=virtio-net-pci &
 pid=$!
-limit=120
+limit=180
 if [[ $1 == oceano* ]];then limit=35;fi
 for ((i=0;i<limit;i++)); do
   grep -aoE 'LAB: [A-Za-z0-9 ._=-]+' serial.log 2>/dev/null > result || :

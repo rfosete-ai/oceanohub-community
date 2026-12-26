@@ -1,7 +1,5 @@
 name: Linux panel lab
 on:
-  push:
-    branches: [panel-lab]
   workflow_dispatch:
 permissions: {}
 jobs:
@@ -12,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        panel: [oceano192, oceano208, oceano216, aapanel]
+        panel: [oceano192, oceano208, oceano216, oceano224, oceano256, oceano2048, aapanel, cloudpanel, hestia, coolify]
     steps:
       - uses: actions/checkout@v6
         with:

@@ -1,3 +1,5 @@
+# Only run in a disposable guest launched by run.sh.
+[[ -b /dev/vdc && -n ${panel:-} ]] || exit 2
 set -Eeu
 if [[ ${1:-} != ready ]];then
   systemd-run --no-block --property=After=cloud-final.service /bin/bash "$0" ready
