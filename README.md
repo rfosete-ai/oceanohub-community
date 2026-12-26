@@ -1,14 +1,33 @@
 # OceanoHub Community
 
-Publique uma pasta de HTML, CSS e JavaScript em uma VM pequena. O painel mostra a versão ativa, o histórico, a memória, o processador e o disco. Se uma mudança der errado, escolha uma publicação anterior e clique em **Ativar**.
+**Hospede um site estático na sua própria VM da Oracle Cloud ou do Google Cloud.** Publique uma pasta de HTML, CSS e JavaScript, acompanhe CPU, memória e disco e volte à versão anterior pelo painel. Um portfólio, uma página de projeto ou um site de documentação cabem nessa proposta.
 
-**0.3.0 · prévia experimental · MIT** · [English](README.en.md) · [Galeria do painel](docs/GALERIA.md) · [Guia de nuvem](docs/NUVEM.md) · [Arquitetura](docs/ARQUITETURA.md) · [Testes](docs/TESTES.md)
+[Português](docs/NUVEM.md) · [English](README.en.md) · [Español](docs/cloud/es.md) · [Français](docs/cloud/fr.md) · [简体中文](docs/cloud/zh-Hans.md) · [हिन्दी](docs/cloud/hi.md) · [العربية](docs/cloud/ar.md) · **[Todos os idiomas / All languages](docs/cloud/README.md)**
+
+[Prévia 0.3.0](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.3.0) · [Licença MIT](LICENSE) · [Galeria](docs/GALERIA.md) · [Arquitetura](docs/ARQUITETURA.md) · [Testes](docs/TESTES.md)
+
+## Use as franquias gratuitas da nuvem
+
+O OceanoHub Community é gratuito. Os dois provedores oferecem franquias que podem cobrir uma VM pequena. **Escolha apenas um.** Confira na sua conta o custo de IP público, disco e tráfego antes de criar recursos. Créditos de boas-vindas expiram.
+
+| Onde instalar | Configuração sugerida para a faixa gratuita | Primeiro passo |
+| --- | --- | --- |
+| **Oracle Cloud** | Ampere A1, 1 OCPU, 2 GB de RAM e 50 GB de disco na região principal, se houver capacidade | [Criar conta](https://www.oracle.com/cloud/free/) · [Seguir o guia da Oracle](docs/NUVEM.md#oracle-cloud) |
+| **Google Cloud** | Uma `e2-micro` em região elegível dos EUA, disco padrão de 20 GB, acesso privado por IAP sem IPv4 externo | [Criar conta](https://cloud.google.com/free) · [Seguir o guia do Google](docs/NUVEM.md#google-cloud) |
+
+**[Baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)** e abra o HTML no navegador. Ele começa com o [perfil econômico](docs/NUVEM.md#perfil-economico) e compara o uso previsto da conta com as franquias. O JSON gerado serve para preencher o console manualmente. Nenhum recurso é criado.
+
+Para E2, recomendamos o Google. Na Oracle, a Ampere A1 permite chegar a 2 OCPUs e 12 GB de RAM com até 200 GB de volumes compartilhados na região principal, dentro das franquias. Consulte as [opções se faltar capacidade](docs/NUVEM.md#se-a-oracle-negar-a-criação) antes de migrar para uma conta paga.
+
+**Onde o site fica?** O servidor roda na nuvem. O endereço `127.0.0.1:3420` abre o painel no seu computador por um túnel SSH. Para receber visitantes, [configure seu domínio e HTTPS](docs/NUVEM.md#site-publico) e exponha somente o site. A VM privada do Google precisa de uma rota pública adicional para essa etapa, que pode gerar custos.
+
+**Como instalar?** O [passo a passo](docs/NUVEM.md) vai do cadastro até a primeira publicação em Ubuntu 24.04. Há um pacote offline para cada arquitetura. A versão Community atende um operador e um site por VM.
 
 ![Painel de controle com recursos do servidor e histórico de publicações](docs/painel.png)
 
 *Demonstração com indicadores ilustrativos.* [Publicar uma pasta](docs/publicar.png) · [Restaurar uma versão](docs/restaurar.png) · [Configurar HTTPS](docs/caddy.png) · [Ver no celular](docs/celular.png)
 
-## Experimente em um comando
+## Prefere conhecer o painel antes de criar uma conta?
 
 Baixe o [código-fonte em ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/heads/main.zip), extraia e abra o terminal na pasta que contém `hub.mjs`. Com [Node.js](https://nodejs.org/) 22.17+ ou 24, execute o comando abaixo. Não é preciso instalar pacotes npm, Docker ou banco de dados.
 
@@ -23,7 +42,7 @@ node hub.mjs demo
 
 Para encerrar, use Ctrl+C. Execute o mesmo comando na mesma pasta para retomar a demonstração com a chave e o histórico intactos. A demonstração usa `.oceano-demo`, independentemente de `OCEANO_HOME`.
 
-## Domínio e HTTPS
+## Teste opcional de HTTPS no computador
 
 No painel, escolha **Domínio e HTTPS → Teste local**. Com Python 3.10+ e [Caddy 2](https://caddyserver.com/docs/install) disponíveis, execute em outro terminal na pasta do projeto.
 
@@ -34,16 +53,6 @@ python3 deploy/local_https.py
 O teste cria um certificado temporário para localhost, confere o redirecionamento e compara a página HTTPS com a original. Ao terminar, fecha o proxy e remove os arquivos temporários. A confiança do sistema permanece inalterada. No Windows, use `py` no lugar de `python3` se necessário.
 
 **Domínio próprio** gera um bloco Caddyfile para copiar. A configuração do servidor e do DNS é uma etapa separada.
-
-## Instale em uma VM Ubuntu
-
-| Ambiente | Como começar |
-| --- | --- |
-| Ubuntu 24.04 com systemd e internet | Na raiz da cópia confiável, execute `sudo python3 deploy/install.py` |
-| Oracle Ampere A1 sem internet | No computador conectado, execute `python3 deploy/prepare.py --arch arm64` |
-| Google Compute Engine e2-micro sem internet | No computador conectado, execute `python3 deploy/prepare.py --arch x64` |
-
-O [guia de nuvem](docs/NUVEM.md) explica como transferir o pacote, instalar pelo SSH, acessar o painel e atualizar o serviço. O uso do software é gratuito. O custo de infraestrutura depende das franquias, do uso e da rede. **Não exponha as portas 3420 e 8080 à internet.**
 
 ## Use a CLI com seus próprios dados
 

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>OceanoHub Community · Planejador de VM</title>
+<style>
+:root{color-scheme:light;--ink:#10283a;--muted:#526b78;--paper:#f2f6f6;--line:#dae4e6;--teal:#006d65;--navy:#102a3d;--sea:#58e3c5;--soft:#e2f7f0;font:16px/1.47 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}a{color:var(--teal);text-underline-offset:.2em}button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}button{font-weight:640}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2577ce;outline-offset:3px}
+header{background:var(--navy);color:white}.wrap{max-width:1160px;margin:auto;padding-inline:26px}nav,.brand,.row,footer,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:73px}.brand{font-size:1.24rem;letter-spacing:-.045em}.brand span{font-size:.75rem;letter-spacing:.1em;color:#b5cfdb;border-left:1px solid #54707e;padding-left:14px}
+nav select{background:#1c394c;padding:6px;border:1px solid #678593;border-radius:7px;font-size:.9rem}main{padding-block:32px}.kicker{font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;color:var(--teal)}h1{font-size:clamp(1.95rem,3vw,2.65rem);line-height:1.12;letter-spacing:-.05em;margin:6px 0 10px}h2{font-size:1.1rem;letter-spacing:-.02em}
+p,footer,.micro{font-size:.9rem;color:var(--muted)}.lede{font-size:1rem;max-width:780px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:21px;margin:25px 0 19px;align-items:start}
+.panel{background:white;border-radius:17px;border:1px solid var(--line);padding:23px;box-shadow:0 3px 7px #15384d04}.switch{gap:4px;background:#eef3f4;border-radius:11px;padding:5px;margin:15px 0 19px}
+.switch button{flex:1;background:transparent;border:1px solid transparent;padding:11px 5px;border-radius:8px;font-size:.94rem;color:var(--muted)}
+.switch button[aria-pressed=true]{color:white;background:var(--teal);box-shadow:0 2px 3px #1235}
+label{display:block;font-size:.88rem;font-weight:600}input[type=number],.fields select{display:block;border:1px solid #b5c9cf;border-radius:8px;padding:9px 11px;width:100%;background:white;margin-top:5px;font-weight:500}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.wide{grid-column:1/-1}.fields label{min-width:0}
+.help{margin-top:13px;font-size:.84rem}.check{border-top:1px solid var(--line);margin-top:19px;padding-top:15px;display:flex;align-items:start;gap:10px;font-weight:500}
+.check input{width:18px;height:18px;accent-color:var(--teal);flex-shrink:0;margin:2px 0}
+.summary{background:var(--navy);color:white;border:0;border-radius:17px 17px 0 0;padding:22px 23px}.summary .kicker{color:var(--sea)}.summary h2{font-size:1.55rem;letter-spacing:-.035em;line-height:1.3;margin:6px 0 8px}.summary p{color:#cde1eb;font-size:.88rem}
+.output{border-top-left-radius:0;border-top-right-radius:0}#meters{display:grid;gap:13px;margin-bottom:17px}.meter .row{font-size:.84rem;flex-wrap:wrap;gap:3px}.meter b{font-variant-numeric:tabular-nums}
+progress{display:block;margin-top:6px;width:100%;height:7px;border:0;border-radius:8px;background:#e7eeef;accent-color:var(--teal)}
+progress::-webkit-progress-bar{border-radius:8px;background:#e7eeef}progress::-webkit-progress-value{border-radius:8px;background:var(--teal)}.over progress::-webkit-progress-value{background:#b54927}
+.notice{border-radius:10px;padding:13px 15px;background:#f0f4fa;color:#1f4465}.notice p{font-size:.85rem;color:inherit;margin-top:3px}
+.ok{color:#045d53;background:var(--soft)}.warn{color:#873c19;background:#fff0e5}.primary{padding:12px;width:100%;background:var(--teal);border:0;border-radius:9px;color:white;margin-top:15px}
+.primary:disabled{background:#e5eced;color:#546b76;cursor:not-allowed}footer{border-top:1px solid var(--line);flex-wrap:wrap;padding:15px 0}footer a{font-weight:600}footer p{max-width:68ch;font-size:.83rem}.link{background:none;border:0;font-size:.82rem;color:var(--teal);padding:4px}
+[hidden]{display:none!important}@media(max-width:780px){.grid{grid-template-columns:1fr}.wrap{padding-inline:16px}.panel,.summary{padding:18px}.brand span{display:none}main{padding-block:22px}nav{height:61px}}
+@media(max-width:470px){.fields{grid-template-columns:1fr}.switch button{font-size:.84rem}.wrap{padding-inline:12px}.brand{gap:6px;font-size:1.1rem}.panel,.summary{padding:15px}.row h2{font-size:1rem}.summary h2{font-size:1.16rem}h1{font-size:1.85rem}.grid{margin:18px 0}.row{gap:6px}.brand svg{width:27px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><div class="brand"><svg width="34" height="32" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 13Q9 1 20 9T37 6M3 21Q9 9 20 17T37 14M3 29Q9 17 20 25T37 22" fill="none" stroke="#58e3c5" stroke-width="4" stroke-linecap="round"/></svg><b>OceanoHub</b><span>COMMUNITY</span></div>
+<select id="lang" aria-label="Idioma / Language"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select></nav></header>
+<main class="wrap">
+<div class="kicker" data-t="offline"></div><h1 data-t="title"></h1><p class="lede" data-t="intro"></p>
+<noscript>Ative JavaScript para usar a calculadora. / Enable JavaScript to use the calculator.</noscript>
+<div class="grid">
+<section class="panel">
+<div class="row"><h2 data-t="profile"></h2><button class="link" id="reset" data-t="reset"></button></div>
+<div class="switch"><button id="google" aria-pressed="true">Google Cloud</button><button id="oracle" aria-pressed="false">Oracle Cloud</button></div>
+<div id="googleBox" class="fields">
+<label class="wide"><span data-t="region"></span><select id="region"><option>us-central1</option><option>us-east1</option><option>us-west1</option></select></label>
+<label class="wide"><span data-t="ghours"></span><input id="ghours" type="number" min="0" step="any" value="0"></label>
+<label><span data-t="gdisk"></span><input id="gdisk" type="number" min="0" step="any" value="0"></label>
+<label><span data-t="out"></span><input id="out" type="number" min="0" step="any" value="0"></label>
+</div>
+<div id="oracleBox" class="fields" hidden>
+<label class="wide"><span data-t="size"></span><select id="size"><option value="1">1 OCPU · 2 GB</option><option value="2">2 OCPUs · 12 GB</option></select></label>
+<label><span data-t="ohours"></span><input id="ohours" type="number" min="0" step="any" value="0"></label>
+<label><span data-t="omem"></span><input id="omem" type="number" min="0" step="any" value="0"></label>
+<label class="wide"><span data-t="odisk"></span><input id="odisk" type="number" min="0" step="any" value="0"></label>
+</div>
+<p id="help" class="help"></p>
+<label class="check"><input id="review" type="checkbox"><span id="checkLabel"></span></label>
+</section>
+<section>
+<div class="summary"><div class="kicker" data-t="projection"></div><h2 id="shape"></h2><p id="details"></p></div>
+<div class="panel output">
+<div id="meters"></div>
+<div id="result" class="notice" role="status" aria-live="polite"><b id="state"></b><p id="reason"></p></div>
+<button class="primary" id="export" disabled data-t="button"></button>
+</div>
+</section>
+</div>
+<footer><p data-t="fine"></p><div><a id="rules" target="_blank" rel="noopener noreferrer" data-t="rules"></a> · <a id="guide" target="_blank" rel="noopener noreferrer" data-t="guide"></a></div></footer>
+</main>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const words = {
+  offline:['Planejamento offline','Offline planning','Planificación sin conexión'],
+  title:['Planeje sua VM','Plan your VM','Planifica tu VM'],
+  intro:['Compare o uso previsto com as franquias gratuitas. Esta página funciona no seu computador, sem entrar na sua conta ou criar recursos.','Compare projected usage against free allowances. This page works on your computer without signing in or creating resources.','Compara el uso previsto con las cuotas gratuitas. Esta página funciona en tu equipo sin iniciar sesión ni crear recursos.'],
+  profile:['Perfil econômico','Low-cost profile','Perfil económico'],
+  reset:['Limpar','Reset','Restablecer'],
+  region:['Região da e2-micro','e2-micro region','Región de la e2-micro'],
+  ghours:['Horas de outras e2-micro no mês','Other e2-micro hours this month','Horas de otras e2-micro este mes'],
+  gdisk:['Outros discos padrão (GB-mês)','Other standard disks (GB-months)','Otros discos estándar (GB-mes)'],
+  out:['Saída total elegível (GB/mês)','Total eligible egress (GB/month)','Salida total elegible (GB/mes)'],
+  size:['Ampere A1 · região principal','Ampere A1 · home region','Ampere A1 · región principal'],
+  ohours:['Outras A1 (OCPU-h/mês)','Other A1s (OCPU-h/month)','Otras A1 (OCPU-h/mes)'],
+  omem:['Outras A1 (GB-h/mês)','Other A1s (GB-h/month)','Otras A1 (GB-h/mes)'],
+  odisk:['Outros volumes de inicialização e em bloco (GB)','Other boot and block volumes (GB)','Otros volúmenes de arranque y de bloques (GB)'],
+  ghelp:['Considere a conta de faturamento inteira. Uma VM ligada o mês todo usa toda a franquia de horas. Some o tráfego da nova VM e o existente.','Count the entire billing account. One full-month VM consumes the entire time allowance. Include both new and existing traffic.','Incluye toda la cuenta de facturación. Una VM activa todo el mes consume todas las horas gratuitas. Suma el tráfico actual y el nuevo.'],
+  ohelp:['Para as demais A1, multiplique OCPUs e GB de RAM pelas horas utilizadas ou previstas. Inclua máquinas já encerradas. Aqui simulamos 31 dias para a nova VM.','For each other A1, multiply its OCPUs and RAM in GB by actual or planned hours. Include deleted instances. We model the new VM for 31 days.','Multiplica las OCPU y los GB de RAM de las demás A1 por sus horas reales o previstas. Incluye instancias eliminadas. Calculamos 31 días para la nueva VM.'],
+  gc:['Conferi o consumo mensal, os destinos do tráfego e a elegibilidade da conta. Vou usar acesso privado, sem IPv4 externo, NAT ou balanceador.','I checked monthly usage, traffic destinations and account eligibility. I will use private access without external IPv4, NAT or a load balancer.','Verifiqué el consumo mensual, los destinos del tráfico y la elegibilidad de la cuenta. Usaré acceso privado sin IPv4 externa, NAT ni balanceador.'],
+  oc:['Conferi a região principal, os limites simultâneos, o uso mensal, a rede e os custos adicionais da conta.','I checked the home region, concurrent limits, monthly usage, networking and extra charges.','Verifiqué la región principal, los límites simultáneos, el uso mensual, la red y los costes adicionales.'],
+  projection:['Previsão mensal','Monthly projection','Previsión mensual'],
+  gspec:['20 GB pd-standard · IAP · sem IPv4 externo','20 GB pd-standard · IAP · no external IPv4','20 GB pd-standard · IAP · sin IPv4 externa'],
+  ospec:['50 GB de inicialização · região principal','50 GB boot volume · home region','50 GB de arranque · región principal'],
+  gm:['Horas de VM','VM hours','Horas de VM'],
+  disk:['Disco padrão','Standard disk','Disco estándar'],
+  transfer:['Saída elegível','Eligible egress','Salida elegible'],
+  storage:['Volumes','Volumes','Volúmenes'],
+  memory:['Memória','Memory','Memoria'],
+  full:['Mês inteiro','Full month','Mes completo'],
+  more:['Mês inteiro + outras horas','Full month + extra hours','Mes completo + horas adicionales'],
+  invalid:['Confira os números','Check the numbers','Revisa los números'],
+  invalidText:['Preencha todos os campos com valores iguais ou superiores a zero.','Enter zero or a positive number in every field.','Introduce cero o un valor positivo en cada campo.'],
+  over:['O uso previsto ultrapassa a franquia','Projected usage exceeds the allowance','El uso previsto supera la cuota'],
+  overText:['Revise os itens em destaque antes de criar recursos. No plano pago, o excedente pode gerar cobrança.','Review highlighted items before creating resources. A paid account may bill you for excess usage.','Revisa los valores marcados antes de crear recursos. Una cuenta de pago puede cobrar el exceso.'],
+  pending:['Confira os dados da conta','Check account usage','Comprueba el uso de la cuenta'],
+  pendingText:['Os zeros são exemplos. Substitua-os pelo uso previsto e marque a confirmação para liberar o resumo.','Zeros are examples. Enter projected usage and check the box to enable the summary.','Los ceros son ejemplos. Introduce el uso previsto y marca la casilla para habilitar el resumen.'],
+  ok:['Dentro dos limites calculados','Within the calculated limits','Dentro de los límites calculados'],
+  okText:['Confira o preço final no console. Este resumo é uma referência para preenchimento manual.','Check the final price in the console. Use this summary for manual setup.','Comprueba el precio final en la consola. Usa el resumen para la configuración manual.'],
+  button:['Baixar configuração de referência (.json)','Download reference settings (.json)','Descargar configuración de referencia (.json)'],
+  fine:['Estimativa parcial. Região, imagem, IP, tráfego, backups e outros serviços podem gerar cobranças. Um alerta de orçamento por si só não limita os gastos.','Partial estimate. Region, image, IP, traffic, backups and other services may cost extra. A budget alert alone does not cap spending.','Estimación parcial. La región, la imagen, la IP, el tráfico, las copias y otros servicios pueden generar cargos. Una alerta de presupuesto por sí sola no limita el gasto.'],
+  rules:['Ver franquias','Check allowances','Ver cuotas'],
+  guide:['Guia de instalação','Install guide','Guía de instalación']
+}
+const labels = key => words[key][{pt:0,en:1,es:2}[$('lang').value]]
+const pick = id => $(id).valueAsNumber
+let google = true, plan = null
+function draw(){
+  const lang=$('lang').value, fmt=new Intl.NumberFormat(lang==='pt'?'pt-BR':lang,{maximumFractionDigits:3})
+  document.documentElement.lang=lang==='pt'?'pt-BR':lang
+  document.title='OceanoHub Community · '+labels('title')
+  for (const item of document.querySelectorAll('[data-t]')) item.textContent=labels(item.dataset.t)
+  $('google').setAttribute('aria-pressed',String(google))
+  $('oracle').setAttribute('aria-pressed',String(!google))
+  $('googleBox').hidden=!google
+  $('oracleBox').hidden=google
+  $('help').textContent=labels(google?'ghelp':'ohelp')
+  $('checkLabel').textContent=labels(google?'gc':'oc')
+  $('rules').href=google?'https://docs.cloud.google.com/free/docs/free-cloud-features':'https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm'
+  $('guide').href='https://github.com/rfosete-ai/oceanohub-community/blob/main/docs/'+(lang==='pt'?'NUVEM.md':'cloud/'+lang+'.md')+(google?'#google-cloud':'#oracle-cloud')
+  const cpus=Number($('size').value),ram=cpus===2?12:2
+  const ids=google?['ghours','gdisk','out']:['ohours','omem','odisk']
+  const valid=ids.every(id=>Number.isFinite(pick(id))&&pick(id)>=0&&$(id).validity.valid)
+  const limits=google?[
+    [labels('gm'),pick('ghours')>0?2:1,1,'',labels(pick('ghours')>0?'more':'full')],
+    [labels('disk'),20+pick('gdisk'),30,'GB·mo'],
+    [labels('transfer'),pick('out'),1,'GB']
+  ]:[
+    ['Ampere A1',744*cpus+pick('ohours'),1500,'OCPU·h'],
+    [labels('memory'),744*ram+pick('omem'),9000,'GB·h'],
+    [labels('storage'),50+pick('odisk'),200,'GB']
+  ]
+  $('shape').textContent=google?'e2-micro · '+$('region').value:'A1 Flex · '+cpus+' OCPU · '+ram+' GB'
+  $('details').textContent='Ubuntu 24.04 LTS · '+labels(google?'gspec':'ospec')
+  $('meters').replaceChildren()
+  for(const [name,value,max,unit,custom] of limits){
+    const meter=document.createElement('div'),row=document.createElement('div'),text=document.createElement('span'),amount=document.createElement('b'),bar=document.createElement('progress')
+    const over=valid&&value>max
+    meter.className=over?'meter over':'meter'
+    row.className='row'
+    text.textContent=name
+    amount.textContent=!valid?'—':(over?'⚠ ':'')+(custom||fmt.format(value)+' / '+fmt.format(max)+' '+unit)
+    bar.max=max
+    bar.value=valid?Math.min(value,max):0
+    bar.setAttribute('aria-label',name+' '+amount.textContent)
+    row.append(text,amount)
+    meter.append(row,bar)
+    $('meters').append(meter)
+  }
+  const status=!valid?'invalid':limits.some(([,val,max])=>val>max)?'over':$('review').checked?'ok':'pending'
+  $('result').className='notice '+(status==='ok'?'ok':status==='pending'?'':'warn')
+  $('state').textContent=labels(status)
+  $('reason').textContent=labels(status+'Text')
+  $('export').disabled=status!=='ok'
+  plan=status!=='ok'?null:{
+    purpose:'OceanoHub Community · manual reference only',notice:labels('fine'),source:$('rules').href,guide:$('guide').href,
+    image:'Ubuntu 24.04 LTS',instances:1,admin:'SSH tunnel',publicAppPorts:[],
+    ...(google?{provider:'Google Cloud',region:$('region').value,machineType:'e2-micro',architecture:'x64',provisioningModel:'STANDARD',diskType:'pd-standard',diskGB:20,externalIPv4:false,cloudNAT:false,loadBalancer:false,ssh:'IAP',sshSource:'35.235.240.0/20'}:
+      {provider:'Oracle Cloud',region:'home region',shape:'VM.Standard.A1.Flex',architecture:'arm64',ocpus:cpus,memoryGB:ram,bootGB:50,sshSource:'operator public IP /32',faultDomain:'automatic'}),
+    prepare:'python3 deploy/prepare.py --arch '+(google?'x64':'arm64')
+  }
+}
+function changeProvider(g){
+  google=g
+  $('review').checked=false
+  draw()
+}
+$('google').onclick=()=>changeProvider(true)
+$('oracle').onclick=()=>changeProvider(false)
+$('lang').onchange=draw
+$('review').onchange=draw
+for(const field of document.querySelectorAll('.fields input, .fields select')){
+  field.oninput=()=>{ $('review').checked=false; draw() }
+}
+$('reset').onclick=()=>{
+  for(const field of document.querySelectorAll('input[type=number]')) field.value='0'
+  $('size').selectedIndex=$('region').selectedIndex=0
+  changeProvider(true)
+}
+$('export').onclick=()=>{
+  draw()
+  if(!plan) return
+  const url=URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)+'\n'],{type:'application/json'}))
+  const link=document.createElement('a')
+  link.href=url
+  link.download='oceanohub-'+(google?'google-e2':'oracle-a1')+'.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+$('lang').value=['en','es','pt'].includes(navigator.language.slice(0,2))?navigator.language.slice(0,2):'en'
+$('review').checked=false
+draw()
+</script>
+</body>
+</html>

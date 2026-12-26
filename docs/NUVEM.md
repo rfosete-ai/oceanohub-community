@@ -1,121 +1,228 @@
-# OceanoHub em Ubuntu 24.04
+# Hospede seu site na Oracle Cloud ou no Google Cloud
 
-Escolha uma VM exclusiva para a Community. O painel e o site usam as portas locais 3420 e 8080. Instalar na mesma máquina de outra edição que já ocupe essas portas causaria conflito. Use uma imagem com Python 3, systemd, tar, acesso SSH e pelo menos 400 MiB livres em /opt.
+[Início](../README.md) · [Outros idiomas](cloud/README.md) · [Galeria](GALERIA.md) · [Resultados dos testes](TESTES.md)
 
-**Para experimentar sem criar recursos**, execute `node hub.mjs demo` no computador e abra o [painel](http://127.0.0.1:3420). O [relatório do laboratório](TESTES.md) separa os testes locais da implantação nos provedores.
+Para começar com **E2**, recomendo a **e2-micro do Google**. Para usar **Arm**, prefira a **Ampere A1 da Oracle**. São ofertas diferentes. [Planeje a configuração sem criar recursos](#perfil-economico).
 
-## 1. Escolha a máquina
+Você precisa de **uma conta em um dos provedores**, uma VM Ubuntu 24.04 dedicada e um computador para enviar o site. O instalador prepara o Node.js e o serviço do sistema. Seu computador pode ser desligado depois da publicação. Enquanto a VM estiver ligada, o serviço continua em execução.
 
-| Provedor | Perfil sugerido | Arquitetura do pacote |
+| Quero… | Caminho |
+| --- | --- |
+| Usar uma VM ARM com a franquia Always Free | [Oracle Cloud](#oracle-cloud) → [instalação](#instalar) |
+| Usar uma e2-micro sem IPv4 externo | [Google Cloud](#google-cloud) → [instalação](#instalar) |
+| Divulgar a página para visitantes | [Domínio e HTTPS](#site-publico) após a instalação |
+| Experimentar sem criar uma conta | [Demonstração no computador](../README.md#prefere-conhecer-o-painel-antes-de-criar-uma-conta) |
+
+<a id="perfil-economico"></a>
+
+## Escolha o perfil econômico
+
+[Baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html) e abra o arquivo HTML no navegador. Você também o encontra em [`docs/cloud/planejador.html`](cloud/planejador.html) no [ZIP do projeto](https://github.com/rfosete-ai/oceanohub-community/archive/refs/heads/main.zip). Ele compara os recursos previstos com as franquias, sem acessar sua conta ou criar uma VM. Informe o uso das outras máquinas da mesma conta de faturamento. O resultado é uma estimativa que precisa ser conferida no console. Se o cenário ultrapassar uma franquia calculada, o planejador bloqueia a exportação do resumo. O arquivo JSON é uma referência para preenchimento manual. Ele não controla o faturamento da nuvem.
+
+| Perfil | Configuração sugerida | O que conferir |
 | --- | --- | --- |
-| Oracle Cloud | VM.Standard.A1.Flex, 1 OCPU, 2 GB de RAM, disco de 50 GB | arm64 |
-| Google Compute Engine | e2-micro comum, Ubuntu sem licença paga, 20 GB de pd-standard | x64 |
+| Google E2 · padrão | `e2-micro`, 20 GB `pd-standard`, rede privada, túnel IAP | Reserve a franquia de horas do mês para essa VM. Sem IPv4 externo, sem NAT e sem balanceador. |
+| Oracle A1 · econômico | 1 OCPU, 2 GB de RAM, 50 GB de disco | Comece aqui se você precisa de Arm. Uma VM pequena deixa margem para outros recursos. |
+| Oracle A1 · máximo de CPU e RAM | 2 OCPUs, 12 GB de RAM, 50 GB de disco | Em 31 dias são 1.488 horas de OCPU e 8.928 GB-hora de memória. Use só com a franquia disponível. |
 
-A licença MIT é gratuita. Confirme franquias, recursos já usados, preço estimado, disco, transferência de dados e endereço público antes de criar a VM. Um alerta de orçamento avisa sobre o consumo e não impede cobranças.
+A Oracle inclui até **200 GB compartilhados** entre discos de inicialização e volumes em bloco na região principal. Um disco de 50 GB deixa até 150 GB para o restante da conta, se não houver outros volumes. Espaço da VM e limite de publicação do OceanoHub são coisas diferentes. Aumentar o disco não altera o limite de 8 MiB por versão.
 
-### Oracle Cloud Infrastructure
+![Planejador em modo privado, com os limites de disco, horas e tráfego da e2-micro](planejador.png)
 
-Escolha a região principal da conta, confira a indicação Always Free e adicione sua chave SSH pública. Se não houver capacidade, tente outro domínio de disponibilidade elegível ou aguarde. Revise a utilização agregada de CPU, memória e volumes nas [regras da Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm). Instâncias ociosas podem ser recuperadas pelo provedor. Restrinja o SSH à sua origem.
+### Antes de criar recursos
 
-### Google Cloud
+**O software é gratuito, com licença MIT.** A franquia mensal depende da conta e pode mudar. O saldo promocional inicial pode mascarar o custo de um recurso pago. Confira o tipo de VM, região, licença da imagem, discos, endereço IP e tráfego de saída. Use [alertas da Oracle](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) ou [alertas do Google](https://docs.cloud.google.com/billing/docs/how-to/budgets). Um aviso por e-mail, por si só, não interrompe gastos.
 
-A [franquia do Google Cloud](https://docs.cloud.google.com/free/docs/free-cloud-features) considera a utilização mensal combinada nas regiões us-central1, us-east1 e us-west1. Verifique se selecionou disco persistente padrão. Há cobrança possível por [IPv4 externo e tráfego](https://cloud.google.com/vpc/network-pricing).
+- **Computador** — instale [Python 3.10 ou superior](https://www.python.org/downloads/) e o cliente SSH. No Windows, use `py` ou `python` se necessário no lugar de `python3` nos comandos do computador.
+- **VM** — use uma imagem oficial do Ubuntu Server 24.04 LTS com Python 3, systemd, tar e acesso sudo. Reserve pelo menos 400 MiB livres em `/opt`. Escolha uma VM separada de outros painéis, com as portas locais 3420 e 8080 livres.
+- **Privacidade** — só o conteúdo do site pode ser público. Nunca abra 3420 ou 8080 para a internet. O painel permite leitura local e exige a chave de administração para mudanças. Não compartilhe a chave do painel nem a chave privada SSH.
 
-Para o laboratório privado, selecione **Nenhum** em IPv4 externo. Evite adicionar NAT ou balanceador. Use [SSH via IAP](https://cloud.google.com/iap/docs/using-tcp-forwarding) com API e permissões adequadas, acesso SSH e uma regra TCP 22 de 35.235.240.0/20 restrita à VM. Sem saída para a internet, use o pacote offline e uma imagem com os pré-requisitos instalados.
+<a id="oracle-cloud"></a>
 
-## 2. Prepare o pacote no computador
+## A. Oracle Cloud · Ampere A1
 
-O caminho mais simples é usar Python 3.10+ em uma estação conectada. Na raiz do código-fonte escolha um comando. No Windows, substitua python3 por py se necessário.
+1. Entre no [Oracle Cloud Free Tier](https://www.oracle.com/cloud/free/) e escolha a opção de cadastro gratuito. Confirme o e-mail e a identidade. O provedor pode pedir cartão para verificação. Escolha com cuidado a **região principal**. As VMs Always Free devem ficar nela.
+2. No [console da Oracle](https://cloud.oracle.com/), abra **Compute → Instances → Create instance**. Use, por exemplo, `oceanohub` como nome. Escolha uma imagem Ubuntu 24.04 para Arm compatível com a oferta e o formato **VM.Standard.A1.Flex**. Comece com **1 OCPU, 2 GB de RAM e 50 GB de volume de inicialização**. Confira a elegibilidade do formato, da imagem e do disco antes de confirmar.
+3. Para o acesso SSH direto deste guia, use uma [rede VCN com internet](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/quickstartnetworking.htm), sub-rede pública, rota pelo Internet Gateway e um IP público cujo custo você conferiu. Nas regras de segurança dessa VM, aceite TCP 22 apenas do seu IP público com prefixo `/32`. Revise as regras padrão. Uma regra geral de SSH continua valendo mesmo se você criar uma segunda regra mais restrita. Não remova o acesso de outras máquinas em redes compartilhadas.
+4. Adicione a chave **pública** de um par SSH seu ou peça para a Oracle gerar o par. Guarde a chave **privada** no computador antes de criar a VM. Confira o resumo, crie a instância e espere o estado **Running**. Anote o IP. Veja como [criar](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/launchinginstance.htm) e [acessar](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/accessinginstance.htm) a instância.
+5. Na [franquia atual da Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm), o limite mensal compartilhado de A1 é de 1.500 horas de OCPU e 9.000 GB-hora de RAM. Os 200 GB de armazenamento incluem discos de inicialização e volumes em bloco. Some as outras máquinas da conta. Se faltar capacidade, tente outro domínio de disponibilidade elegível na mesma região ou aguarde. A Oracle pode recuperar instâncias ociosas.
+
+### Por que o Google para E2?
+
+Na Oracle, `VM.Standard.E2.1.Micro` é uma opção AMD diferente da `e2-micro` do Google. Em regiões com vários domínios de disponibilidade, a Oracle restringe seu E2 gratuito a um único domínio. Pode ser difícil encontrar capacidade. Para x86-64, a alternativa deste guia é o [Google Cloud](#google-cloud), que permite escolher entre três regiões elegíveis. A disponibilidade varia em ambos. Criar uma conta e encontrar capacidade para a VM são etapas distintas.
+
+### Se a Oracle negar a criação
+
+| Sintoma | O que fazer primeiro |
+| --- | --- |
+| Cadastro ou verificação do cartão recusados | Confira país, nome, endereço de faturamento e se o cartão é aceito. Consulte o emissor e o [suporte de cadastro](https://www.oracle.com/cloud/free/faq/). Use os dados reais da sua conta. |
+| `Out of host capacity` | Deixe o domínio de falha automático. Para A1, tente 1 OCPU e 2 GB, outro domínio de disponibilidade elegível na região principal ou aguarde. Verifique a lista de instâncias antes de repetir. [Orientação da Oracle](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm). |
+| `LimitExceeded` ou cota do compartimento | Confira **Limits, Quotas and Usage**, recursos existentes e [cotas do compartimento](https://docs.oracle.com/en-us/iaas/Content/Quotas/Concepts/resourcequotas.htm). Um aumento de limite técnico não amplia a franquia gratuita. |
+| Valor inesperado na estimativa ou no relatório | Pare antes de confirmar. Confira região, imagem, forma, outros discos, desempenho adicional, backups, endereços e tráfego. Se já provisionou, filtre o relatório de custos por serviço e compartimento. |
+
+### E se a conta já for Pay As You Go?
+
+A [Oracle explica o que muda no PAYG](https://www.oracle.com/cloud/free/faq/). Uma conta paga elegível pode aproveitar o Always Free e ter acesso a suporte ou limites diferentes. **O PAYG permite cobranças e não garante capacidade.** Não é necessário mudar de plano para seguir este guia.
+
+1. Separe o projeto em um compartimento. Reveja o consumo da conta toda, inclusive de outros compartimentos. Confira quanto resta da franquia.
+2. Configure um orçamento pequeno e alertas de consumo real e previsto. Se administrar as cotas, restrinja os recursos do compartimento aos tipos necessários. As cotas controlam recursos e não são um teto universal em dinheiro.
+3. Se o erro persistir, abra um chamado pelo console com a região, o formato, o horário e o ID da solicitação. Não envie chaves ou senhas. Se não aceitar risco de cobranças, não migre para PAYG apenas para tentar conseguir vaga.
+
+**Próximo passo** — [prepare o pacote ARM64](#instalar). Nos comandos, substitua `KEY` pelo caminho da chave privada e `HOST` pelo IP da VM. No Linux e macOS, restrinja o arquivo da chave ao seu usuário, por exemplo com `chmod 600 "KEY"`. No primeiro acesso confira a identidade do servidor.
+
+<a id="google-cloud"></a>
+
+## B. Google Cloud · Compute Engine
+
+1. Acesse o [Google Cloud Free Tier](https://cloud.google.com/free), faça o cadastro ou entre em uma conta existente. Crie um projeto para o site, confirme a conta de faturamento e anote o **ID do projeto**. A avaliação inicial usa créditos temporários. Para manter os recursos depois que a avaliação terminar, é preciso ter uma conta de faturamento paga ativa. O consumo elegível continua na franquia, e os excedentes podem ser cobrados. Se deixar a avaliação expirar sem migrar, os recursos param e os dados podem ser excluídos. [Confira as regras vigentes](https://docs.cloud.google.com/free/docs/free-cloud-features).
+2. Abra [Compute Engine → Instâncias de VM](https://console.cloud.google.com/compute/instances), ative a API do Compute Engine, escolha **Criar instância** e use uma zona de `us-central1`, `us-east1` ou `us-west1`, por exemplo `us-central1-a`. Escolha **E2 → e2-micro**, provisionamento padrão, sem Spot ou GPU. A zona de São Paulo não faz parte dessa oferta.
+3. Use Ubuntu 24.04 LTS comum, sem licença Pro, com **20 GB de disco permanente padrão** (`pd-standard`). Confira o tipo, pois o console pode sugerir um disco balanceado. A franquia combina as horas de todas as e2-micro elegíveis até o equivalente a uma VM no mês, 30 GB-mês de disco padrão e 1 GB de saída mensal da América do Norte para destinos elegíveis, exceto China e Austrália.
+4. Em **Rede → interfaces de rede**, escolha **Nenhum** para IPv4 externo. Deixe HTTP e HTTPS públicos desmarcados nesta etapa. O [IPv4 externo](https://cloud.google.com/vpc/network-pricing) tem cobrança própria. Evite criar Cloud NAT ou balanceador para instalar. Confira a estimativa e só então crie a VM.
+5. Para o acesso privado, ative a API do Identity-Aware Proxy (IAP). Permita TCP 22 da faixa `35.235.240.0/20` na rede da máquina, com uma tag de rede exclusiva aplicada à regra e à VM. Confira se outra regra não deixa SSH aberto para a internet. O operador precisa das permissões de SSH e de túnel IAP (`roles/iap.tunnelResourceAccessor`) para essa máquina. Siga o [guia oficial do IAP](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding), inclusive as permissões de OS Login se estiver ativo.
+6. No computador, [instale a CLI gcloud](https://docs.cloud.google.com/sdk/docs/install), execute `gcloud init` e selecione a conta e o projeto corretos. Substitua `PROJECT_ID`, `VM` e `ZONE` pelo ID, nome e zona reais nos comandos. A conexão passa por IAP e dispensa IP externo para administrar o servidor.
+
+**Próximo passo** — [prepare o pacote x64](#instalar). Uma VM sem saída para a internet precisa ter os pré-requisitos já instalados. O pacote leva o Node.js junto.
+
+<a id="instalar"></a>
+
+## 1. Prepare o pacote no computador
+
+Baixe o [ZIP da versão 0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip), extraia-o e abra um terminal na pasta que contém `hub.mjs`. Execute **só o comando do seu provedor**. A arquitetura é a da VM, independentemente do processador do seu computador.
+
+**Oracle Cloud**
 
 ```sh
-# Oracle A1
 python3 deploy/prepare.py --arch arm64
+```
 
-# Google e2-micro
+**Google Cloud**
+
+```sh
 python3 deploy/prepare.py --arch x64
 ```
 
-O comando baixa a distribuição oficial do Node 24 para Linux, confere o SHA-256 e cria um arquivo para o destino escolhido. Guarde o hash do pacote impresso no terminal e confira-o novamente na VM. Para usar um download existente, acrescente `--offline CAMINHO --sha256 HASH` com o nome original do arquivo e o valor do [manifesto oficial](https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt). Para gerar outro pacote sem substituir o anterior, use `--output OUTRA_PASTA`.
+O script baixa o Node.js 24 oficial para Linux e confere seu SHA-256. Guarde o SHA-256 do pacote final impresso no terminal. Se o pacote já existir, use uma pasta nova com `--output OUTRA_PASTA`. Para usar o arquivo do Node já baixado, acrescente `--offline CAMINHO --sha256 HASH` com o nome original e o valor do [manifesto oficial](https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt).
 
-## 3. Transfira e conecte
+## 2. Transfira o arquivo e entre na VM
 
-Escolha apenas o seu provedor. Substitua HOST pelo endereço do servidor, VM pelo nome da instância e ZONA pela zona. Use o projeto correto no gcloud. Execute na pasta em que o pacote foi gerado.
+No computador, abra a pasta do pacote. Cada bloco copia o arquivo como `oh-community-0.3.0.tar.gz` no diretório pessoal remoto. Se já existir ali uma cópia que você precisa preservar, mova-a antes da transferência.
 
-**Oracle** com chave SSH configurada no computador
+**Oracle Cloud**
 
 ```sh
-scp oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/
-ssh ubuntu@HOST
+scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+ssh -i "KEY" ubuntu@HOST
 ```
 
-**Google** com gcloud autenticado e IAP
+**Google Cloud**
 
 ```sh
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/ --zone=ZONA --tunnel-through-iap
-gcloud compute ssh VM --zone=ZONA --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
-## 4. Instale na VM
+## 3. Instale na VM
 
-Use uma pasta de extração vazia a cada instalação. Troque arm64 por x64 se necessário.
+Na sessão SSH, verifique o arquivo recebido e a arquitetura. Para Oracle A1, espere `aarch64`. Para a e2-micro, espere `x86_64`.
 
 ```sh
-PACOTE="$HOME/oceanohub-community-0.3.0-linux-arm64.tar.gz"
-sha256sum "$PACOTE"
+uname -m
+sha256sum "$HOME/oh-community-0.3.0.tar.gz"
 ```
 
-Só continue se o resultado for igual ao hash impresso no computador que gerou o pacote.
+**Se o SHA-256 divergir, pare.** Confira se enviou o pacote correto. Se o hash coincidir com o impresso no computador, prossiga na mesma sessão. O instalador usa uma conta de serviço chamada `oceano`.
 
 ```sh
-PASTA=$(mktemp -d)
-tar -xzf "$PACOTE" -C "$PASTA"
-cd "$PASTA/oceanohub-community"
-sudo python3 deploy/install.py --bundled --check
-sudo python3 deploy/install.py --bundled
+work=$(mktemp -d) &&
+tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+cd "$work/oceanohub-community" &&
+sudo python3 deploy/install.py --bundled --check &&
+sudo python3 deploy/install.py --bundled &&
 python3 deploy/check.py
-sudo cat /var/lib/oceanohub/admin.key
 ```
 
-O último comando exibe a chave de escrita no terminal privado. Guarde-a com segurança. O serviço usa a conta oceano, o programa fica em /opt/oceanohub e os dados ficam em /var/lib/oceanohub. Uma instalação nova publica um exemplo e inicia o serviço automaticamente com o sistema.
+Procure **OK** e o hash da página. O serviço publica o exemplo `inicio` e inicia com a VM. Somente em um terminal privado, consulte a chave de escrita com `sudo cat /var/lib/oceanohub/admin.key`. Guarde-a em local seguro. Mantenha o programa em `/opt/oceanohub` e os dados em `/var/lib/oceanohub`.
 
-**Alternativa com internet na VM**. Transfira o código-fonte confiável para uma pasta limpa. Na raiz dele, use os comandos acima a partir da verificação do instalador, retirando `--bundled`. O instalador detecta a arquitetura e precisa acessar nodejs.org via HTTPS. A opção manual `--offline ARQUIVO --sha256 HASH` continua disponível.
+<details>
+<summary>Alternativa para VM com acesso à internet</summary>
 
-## 5. Abra o painel no computador
-
-Mantenha o túnel correspondente aberto em outro terminal. Nenhuma regra pública para 3420 ou 8080 é necessária.
+Transfira uma cópia confiável do código-fonte para uma pasta vazia na VM. Na raiz do projeto execute os comandos abaixo. O instalador identifica a arquitetura e acessa nodejs.org por HTTPS.
 
 ```sh
-# Oracle
-ssh -N -L 3420:127.0.0.1:3420 -L 8080:127.0.0.1:8080 ubuntu@HOST
-
-# Google
-gcloud compute ssh VM --zone=ZONA --tunnel-through-iap -- -N -L 3420:127.0.0.1:3420 -L 8080:127.0.0.1:8080
+sudo python3 deploy/install.py --check &&
+sudo python3 deploy/install.py &&
+python3 deploy/check.py
 ```
 
-Abra o [painel](http://127.0.0.1:3420) e o [site](http://127.0.0.1:8080). Use literalmente 127.0.0.1 para o painel. Se a porta estiver ocupada no computador, encerre a demonstração local antes de abrir o túnel.
+</details>
 
-## 6. Verifique o HTTPS
+## 4. Abra o painel pelo túnel SSH
 
-### Teste local sem domínio
+Em **outro terminal no computador**, abra o túnel do seu provedor e deixe esse terminal aberto. Se estiver rodando uma demonstração local, encerre-a primeiro com Ctrl+C.
+
+**Oracle Cloud**
+
+```sh
+ssh -i "KEY" -N -L 127.0.0.1:3420:127.0.0.1:3420 -L 127.0.0.1:8080:127.0.0.1:8080 ubuntu@HOST
+```
+
+**Google Cloud**
+
+```sh
+gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap -- -N -L 127.0.0.1:3420:127.0.0.1:3420 -L 127.0.0.1:8080:127.0.0.1:8080
+```
+
+Abra o [painel](http://127.0.0.1:3420) e o [site](http://127.0.0.1:8080) no seu navegador. Use literalmente `127.0.0.1` para o painel. **A VM roda o serviço.** O túnel só traz as duas portas privadas para o seu computador. Ao fechar esse túnel, o painel deixa de abrir no computador, mas o serviço continua na VM.
+
+## 5. Publique seu primeiro site
+
+1. Use uma pasta de arquivos públicos com `index.html` na raiz. Para experimentar, copie a pasta `example` e edite o título da página. Não envie a raiz do projeto, chaves ou dados de clientes.
+2. Em **Nova publicação**, escolha a pasta e dê um nome inédito, como `portfolio-v1`. Revise a lista, informe a chave de administração e clique em **Confirmar**.
+3. Clique em **Abrir site** e confira o resultado. Se necessário, clique em **Ativar** na linha de `inicio` para restaurar o exemplo. Sua versão permanece no histórico. [Confira as telas](GALERIA.md).
+
+A Community aceita um site estático, um operador, 24 versões e até 1.000 arquivos e 8 MiB por versão. Use CSS e JavaScript em arquivos locais separados. A política padrão bloqueia scripts embutidos e recursos externos.
+
+<a id="site-publico"></a>
+
+## 6. Leve o site ao seu domínio
+
+A instalação privada só atende quem tem acesso ao túnel. Para receber visitantes, a VM precisa de um caminho de entrada público e de acesso para emitir certificados. Na configuração sem IP externo do Google, planeje essa etapa separadamente e confira o preço antes de habilitar um endereço público. O serviço de DNS, o domínio e a rede podem ter custos. **Nunca aponte o domínio para 127.0.0.1.**
+
+**Opção para economizar IPv4 no Google.** Se seus visitantes têm IPv6, avalie uma [sub-rede com IPv6 externo](https://docs.cloud.google.com/vpc/docs/ipv6-support). O [Google não cobra pelo endereço IPv6 externo atribuído à VM](https://cloud.google.com/vpc/network-pricing). O tráfego e serviços adicionais podem ser cobrados. Use DNS AAAA, confira o firewall IPv6 e valide o acesso. Pessoas em redes apenas IPv4 não conseguem acessar diretamente um site somente IPv6. Manter o acesso privado por IAP é a opção mais simples para começar.
+
+1. Instale [Caddy 2](https://caddyserver.com/docs/install) como serviço na VM. Ele não vem no pacote offline. Aponte o registro A do seu domínio para o IPv4 público da VM. Crie AAAA apenas se o IPv6 também funcionar. Libere TCP 80 e 443 no provedor e no firewall da VM. Mantenha a administração por túnel.
+2. No painel, abra **Domínio e HTTPS → Domínio próprio**. Digite seu domínio sem protocolo nem caminho. Copie o bloco para `/etc/caddy/Caddyfile`, preservando os outros sites e evitando blocos duplicados. A tela gera a configuração. A aplicação e o DNS são feitos por você.
+3. Confira o destino do proxy. Só a porta local **8080** deve receber visitantes. O exemplo a seguir usa um domínio reservado para documentação. Substitua-o pelo endereço real.
+
+```caddyfile
+site.example.org {
+    encode gzip
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+Valide o arquivo na VM. Recarregue o serviço apenas se a configuração estiver correta. O [HTTPS automático](https://caddyserver.com/docs/automatic-https) pode levar alguns minutos.
+
+```sh
+sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+```
+
+Na pasta extraída do pacote, substitua `SEU_DOMINIO` pelo nome público real, sem `https://`.
+
+```sh
+python3 deploy/check.py --domain SEU_DOMINIO
+```
+
+O diagnóstico compara o conteúdo do site, verifica o certificado e confere o isolamento de `/metrics`. Um CDN ou uma rede que bloqueie a conexão da VM ao próprio IP público pode interferir nessa verificação. Abra o site também em outro dispositivo fora da rede, sem o túnel. O painel deve continuar privado.
+
+<details>
+<summary>Conferir HTTPS localmente sem alterar DNS</summary>
 
 No mesmo ambiente em que o site responde em 127.0.0.1:8080, com o painel ativo e [Caddy 2](https://caddyserver.com/docs/install) disponível, execute `python3 deploy/local_https.py`. Para um executável fora do PATH, acrescente `--caddy CAMINHO`. O pacote offline não inclui Caddy.
 
 A verificação inicia um proxy temporário em 127.0.0.1, redireciona http://localhost:8081 para https://localhost:8443 e confia na autoridade temporária somente no cliente do teste. Confere conteúdo e isolamento de /metrics e encerra o processo. Dispensa alterações do DNS e do arquivo hosts.
 
-### Publicação opcional com domínio próprio
-
-Apenas em uma VM com entrada pública planejada, instale Caddy 2 como serviço. Aponte o registro A para o IPv4 público da VM. Só use AAAA se o endereço IPv6 também chegar ao servidor. Autorize o tráfego do site em TCP 80 e 443 tanto na nuvem quanto no firewall do sistema. Continue acessando o painel por túnel.
-
-1. Em **Domínio e HTTPS → Domínio próprio**, informe o endereço sem protocolo e copie o bloco. Você também pode usar `node hub.mjs domain www.seusite.com.br` na pasta de fontes.
-2. Edite /etc/caddy/Caddyfile. Preserve outras configurações, evite blocos duplicados e encaminhe somente para 127.0.0.1:8080. Revise o site antes de expô-lo.
-3. Substitua o nome de exemplo abaixo e recarregue apenas se a validação passar. O [HTTPS automático do Caddy](https://caddyserver.com/docs/automatic-https) depende de DNS e conectividade. A emissão pode levar alguns minutos.
-
-```sh
-sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
-python3 deploy/check.py --domain www.seusite.com.br
-```
-
-O diagnóstico compara os bytes do HTML. Um CDN que altere ou retenha o conteúdo pode causar divergência. Se necessário, confira também o site de uma rede externa.
+</details>
 
 ## 7. Atualize ou encerre
 
@@ -129,4 +236,6 @@ Pare de publicar e preserve o diretório de dados em um local privado separado. 
 | Envio falha | Confira index.html, extensões, tamanho, nome inédito e limite de 24 versões. |
 | Instalação offline incompatível | Rode `uname -m`. A saída aarch64 corresponde a arm64 e x86_64 a x64. |
 
-Ao encerrar um laboratório em nuvem, confira discos, IPs, snapshots e faturamento. Parar a VM pode deixar recursos cobrados.
+**Ao encerrar o uso**, guarde uma cópia privada dos dados e decida quais recursos manter. No painel do provedor confira a VM, os discos, IPs reservados, snapshots, NAT e balanceadores. Remova apenas os que pertencem ao projeto e não são mais necessários. Verifique o faturamento depois. Parar a VM pode deixar recursos cobrados.
+
+[Voltar ao início](../README.md) · [Outros idiomas](cloud/README.md) · [Segurança](../SECURITY.md)

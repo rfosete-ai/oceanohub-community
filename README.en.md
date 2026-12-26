@@ -1,8 +1,25 @@
 # OceanoHub Community
 
-Publish a static website on a small VM. Upload a directory, inspect CPU, memory and disk usage, and restore a previous release from the private dashboard. The interface is in Brazilian Portuguese.
+**Host a static website on your own Oracle Cloud or Google Cloud VM.** Upload a folder, check CPU, RAM and disk usage, and restore an earlier release from a private dashboard. Use it for a portfolio, a documentation site or a small project page. The dashboard is in Brazilian Portuguese.
 
-**0.3.0 · experimental · MIT** · [Português](README.md) · [Screenshots](docs/GALERIA.md) · [Cloud guide in Portuguese](docs/NUVEM.md) · [Test matrix](docs/TESTES.md)
+[English cloud guide](docs/cloud/en.md) · [Português](README.md) · [Español](docs/cloud/es.md) · [Français](docs/cloud/fr.md) · [简体中文](docs/cloud/zh-Hans.md) · [हिन्दी](docs/cloud/hi.md) · [العربية](docs/cloud/ar.md) · **[All languages](docs/cloud/README.md)**
+
+[0.3.0 preview](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.3.0) · [MIT license](LICENSE) · [Screenshots](docs/GALERIA.md) · [Test matrix](docs/TESTES.md)
+
+## Choose one provider
+
+The software is free. Check the provider's allowances for your account before creating resources. Welcome credits expire. Disks, public IPs and network traffic can lead to charges.
+
+| Provider | Suggested starting point | Get started |
+| --- | --- | --- |
+| **Oracle Cloud** | Ampere A1, 1 OCPU, 2 GB of RAM and a 50 GB boot volume in your home region, subject to capacity | [Create an account](https://www.oracle.com/cloud/free/) · [Oracle guide](docs/cloud/en.md#oracle-cloud) |
+| **Google Cloud** | One eligible e2-micro in the US with a 20 GB standard persistent disk, IAP and no external IPv4 | [Create an account](https://cloud.google.com/free) · [Google guide](docs/cloud/en.md#google-cloud) |
+
+**[Download the offline planner](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)** and open the HTML file in a browser. Compare projected account usage with the free allowances and export a JSON reference for manual setup. The planner never creates resources. For E2, start with Google Cloud. For Arm, Oracle A1 can scale to 2 OCPUs and 12 GB of RAM within the shared allowance. The storage allowance is 200 GB across boot and block volumes in the home region.
+
+[Preview the planner](docs/planejador.png)
+
+**The VM hosts the site.** A private SSH tunnel lets you open the remote dashboard at `127.0.0.1:3420` on your computer. To reach visitors, [configure a public endpoint, DNS and HTTPS](docs/cloud/en.md#https). Keep both internal ports private.
 
 ![Server metrics and releases](docs/painel.png)
 
@@ -41,7 +58,7 @@ On your computer, replace USER and HOST and keep the tunnel open.
 ssh -N -L 3420:127.0.0.1:3420 -L 8080:127.0.0.1:8080 USER@HOST
 ```
 
-Use the same local URLs as above. Keep both ports private. Read access to the dashboard is local and writes require the key. Preserve /var/lib/oceanohub before upgrading and rerun the installer from a new release directory. It checks the dashboard and the served site, then attempts to restore the previous program and systemd unit if the upgrade fails.
+Use the same local URLs as above. Keep both ports private. Read access to the dashboard is local to the server and writes require the key. Preserve /var/lib/oceanohub before upgrading and rerun the installer from a new release directory. It checks the dashboard and the served site, then attempts to restore the previous program and systemd unit if the upgrade fails.
 
 Each instance hosts one static site for one trusted operator, up to 24 releases, 1,000 files and 8 MiB per release. Review every file before uploading. Never include secrets or customer data. External resources and inline scripts are blocked by default.
 
