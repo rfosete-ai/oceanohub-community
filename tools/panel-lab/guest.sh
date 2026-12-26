@@ -13,7 +13,7 @@ start=$SECONDS
 case "$panel" in
 oceano*)
  curl -fsSL https://raw.githubusercontent.com/rfosete-ai/oceanohub-community/v0.6.0/deploy/bootstrap.sh -o go
- bash go
+ bash -x go || { tail -25 /root/install.log | sed "s/[^A-Za-z0-9 ._=-]/ /g;s/^/LAB: /" >/dev/ttyS0; log FAILED; exit 1; }
  url=http://127.0.0.1:3420/
  ;;
 hestia)
@@ -23,7 +23,7 @@ hestia)
  ;;
 cloudpanel)
  curl -fsSL https://installer.cloudpanel.io/ce/v2/install.sh -o go
- DB_ENGINE=MARIADB_10.11 bash go
+ DB_ENGINE=MARIADB_10.11 bash -x go || { tail -25 /root/install.log | sed "s/[^A-Za-z0-9 ._=-]/ /g;s/^/LAB: /" >/dev/ttyS0; log FAILED; exit 1; }
  url=https://127.0.0.1:8443/
  ;;
 aapanel)
@@ -33,7 +33,7 @@ aapanel)
  ;;
 coolify)
  curl -fsSL https://cdn.coollabs.io/coolify/install.sh -o go
- bash go
+ bash -x go || { tail -25 /root/install.log | sed "s/[^A-Za-z0-9 ._=-]/ /g;s/^/LAB: /" >/dev/ttyS0; log FAILED; exit 1; }
  url=http://127.0.0.1:8000/
  ;;
 esac

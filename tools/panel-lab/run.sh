@@ -2,8 +2,8 @@
 set -euo pipefail
 cd tools/panel-lab
 sudo apt-get update -qq
-sudo apt-get install -qq -y --no-install-recommends cloud-image-utils qemu-system-x86 qemu-utils seabios > /dev/null
-sudo chmod 666 /dev/kvm
+sudo apt-get install -qq -y --no-install-recommends acl cloud-image-utils qemu-system-x86 qemu-utils seabios > /dev/null
+sudo setfacl -m "u:$(id -un):rw" /dev/kvm
 img=debian-12-genericcloud-amd64.qcow2
 url=https://cloud.debian.org/images/cloud/bookworm/latest
 curl --retry 3 -fsSL "$url/$img" -o "$img"
@@ -21,6 +21,7 @@ for i in {1..235}; do
   if ! cmp -s result previous; then cat result; cp result previous; fi
   if grep -q 'LAB: DONE' result; then kill "$pid" || :;exit 0;fi
   if grep -q 'LAB: FAILED' result || ! kill -0 "$pid";then break;fi
+  if grep -iqE "Out of memory: Killed|Kernel panic" serial.log; then break;fi
   sleep 5
 done
 grep -aiE 'out of memory|kernel panic|failed to start' serial.log | cut -c1-120 | tail -5 || :
