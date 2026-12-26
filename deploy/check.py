@@ -35,12 +35,17 @@ def read(port, path, host='127.0.0.1', tls=False, context=None):
         client.close()
 
 
-def verify(domain=None, *, local_ca=None):
+def verify(domain=None, *, local_ca=None, expected_version=None):
     if read(3420, '/health')[:2] != (200, b'ok'):
         raise ValueError('O painel não respondeu em /health.')
     status, data, _ = read(3420, '/metrics')
-    if status != 200 or not json.loads(data).get('node'):
+    metrics = json.loads(data) if status == 200 else {}
+    # Rollback may start the previous Community 0.4 service.
+    rust = metrics.get('runtime') == 'rust' and metrics.get('version')
+    if not rust and not metrics.get('node'):
         raise ValueError('Métricas indisponíveis.')
+    if expected_version and rust != expected_version:
+        raise ValueError('O serviço em execução não é a versão esperada.')
     status, dashboard, _ = read(3420, '/')
     if status != 200 or b'OceanoHub' not in dashboard:
         raise ValueError('Painel indisponível.')

@@ -4,7 +4,7 @@ Que problema esta alteração resolve e como reproduzi-lo?
 
 ## Verificação
 
-- [ ] Executei `node --test` e `python3 tools/test_deploy.py`.
+- [ ] Executei `cargo test --locked`, `cargo build --locked`, `node --test` e `python3 tools/test_deploy.py` ou descrevi o que consegui verificar.
 - [ ] Revisei o conteúdo para evitar dados privados e arquivos temporários.
 - [ ] Descrevi os ambientes testados e o que ainda precisa de validação.
 

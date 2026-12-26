@@ -5,11 +5,10 @@ const {mkdtemp,readFile,rm}=require('node:fs/promises')
 const {join,resolve}=require('node:path')
 const {pathToFileURL}=require('node:url')
 const {tmpdir}=require('node:os')
-const {once}=require('node:events')
+const {start}=require('./test-server.cjs')
 
 async function run(){
   if(!process.env.OCEANO_BROWSER) throw Error('Select an installed Chromium browser with OCEANO_BROWSER')
-  const {demo,server,change}=await import('../hub.mjs')
   const {languages,direction,guidePath}=await import('../src/language.mjs')
   const dir=await mkdtemp(join(tmpdir(),'oceano-languages-'))
   const failures=[],outside=[],codes=Object.keys(languages)
@@ -18,11 +17,8 @@ async function run(){
   let browser,panel
   try{
     for(const code of codes) text[code]=JSON.parse(await readFile(resolve(__dirname,'../locales/'+code+'.json'),'utf8'))
-    const root=await demo(dir)
-    await change(root,'publish','edition-v2',resolve(__dirname,'../example'))
-    panel=server(root,true).listen(0,'127.0.0.1')
-    await once(panel,'listening')
-    const origin='http://127.0.0.1:'+panel.address().port
+    panel=await start(dir,'edition-v2')
+    const origin=panel.admin
     browser=await chromium.launch({executablePath:process.env.OCEANO_BROWSER,headless:true,chromiumSandbox:true})
     const ctx=await browser.newContext({locale:'fr-CA',viewport:{width:1280,height:900}})
     ctx.on('request',req=>{
@@ -184,7 +180,7 @@ async function run(){
     console.log('OK – '+codes.length+' locales, RTL, mobile, private panel, offline planner, storage, limits, JSON')
   }finally{
     await browser?.close()
-    panel?.close()
+    await panel?.close()
     await rm(dir,{recursive:true,force:true})
   }
 }

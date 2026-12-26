@@ -48,12 +48,15 @@ test('os guias mantêm os mesmos comandos de instalação e o painel privado', (
       'oceanohub-planner.html', 'https://cloud.google.com/free', 'https://www.oracle.com/cloud/free/']) {
       assert(doc.includes(text), file + ' — ' + text)
     }
+    assert.match(doc,/Cargo\.toml/)
+    assert.match(doc,/CONTRIBUTING\.md/)
+    assert.doesNotMatch(doc,/hub\.mjs|Node\.js|v0\.4\.0/)
     assert.doesNotMatch(doc, /\uFFFD|\u00a7|\bundefined\b|\^/)
   }
 })
 
 test('links locais, imagens e seções de instalação existem', () => {
-  const paths = ['README.md', 'README.en.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/NUVEM.md',
+  const paths = ['INSTALL.md','docs/TESTES.md','docs/GALERIA.md','docs/ARQUITETURA.md','README.md', 'README.en.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/NUVEM.md',
     'docs/cloud/README.md', 'deploy/profiles/README.md', ...files.map(file => 'docs/cloud/' + file)]
   for (const file of paths) {
     const dir = dirname(resolve(root, file))

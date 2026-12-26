@@ -1,6 +1,8 @@
 # OceanoHub Community · Italiano
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Pianificatore VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Schermate](../GALERIA.md) · [MIT](../../LICENSE) · [Pianificatore offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Pianificatore VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Schermate](../GALERIA.md) · [MIT](../../LICENSE) · [Pianificatore offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+
+OceanoHub Community è l’edizione Lite gratuita e open source di [OceanoHub](https://oceanohub.com/). La versione completa rimane privata. Puoi migliorare questa edizione in Rust e [proporre modifiche](../../CONTRIBUTING.md).
 
 ## Ospitare un sito statico su una piccola VM nel cloud
 
@@ -32,9 +34,9 @@ La E2 Micro di Oracle può essere limitata a un solo dominio di disponibilità. 
 
 ## 1. Prepara il pacchetto sul computer
 
-Estrai lo ZIP e apri un terminale nella cartella con `hub.mjs`. Esegui solo i comandi del provider scelto, uno alla volta. Su Windows puoi usare `py`. Conserva il valore SHA-256 mostrato. Il pacchetto include Node.js.
+Estrai lo ZIP e apri un terminale nella cartella con `Cargo.toml`. Esegui solo i comandi del provider scelto, uno alla volta. Su Windows puoi usare `py`. Conserva il valore SHA-256 mostrato. Il pacchetto include OceanoHub Lite (Rust).
 
-[Scarica ZIP · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Scarica ZIP · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Sostituisci `PROJECT_ID`, `VM` e `ZONE` con ID progetto, nome dell’istanza e zona. Per Oracle usa il percorso della chiave SSH privata per `KEY` e l’IP del server per `HOST`.
 
@@ -43,7 +45,7 @@ Sostituisci `PROJECT_ID`, `VM` e `ZONE` con ID progetto, nome dell’istanza e z
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
+scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +63,14 @@ Controlla architettura e file nella sessione SSH.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.4.0.tar.gz"
+sha256sum "$HOME/oh-community-0.5.0.tar.gz"
 ```
 
 Se il valore SHA-256 è diverso da quello sul computer, fermati. Se coincide, installa in una nuova cartella e verifica che appaia **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

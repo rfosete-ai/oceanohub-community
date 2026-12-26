@@ -1,4 +1,17 @@
-# Arquitetura da edição Community
+# Arquitetura da edição Community Lite
+
+OceanoHub Community oferece um fluxo de publicação do [OceanoHub original](https://oceanohub.com/) em uma edição livre para um site estático. O código da versão completa permanece privado. Esta árvore compila sozinha, com licença MIT e sem credenciais ou conexão a um plano de controle externo.
+
+| Componente | Responsabilidade |
+| --- | --- |
+| `src/cli.rs` | Validação dos comandos, diretório de estado e geração do bloco Caddy |
+| `src/releases.rs` e `src/files.rs` | Manifestos compatíveis com a 0.4.0, publicação, integridade e restauração |
+| `src/web.rs` | Dois servidores HTTP locais com Tokio e Hyper, limites por porta e uma escrita por vez |
+| `templates/panel.html` e `src/panel.rs` | Renderização inicial em Rust via Askama com escape de HTML |
+| `src/metrics.rs` | Leituras da máquina e do processo, com intervalo mínimo de 900 ms |
+| `src/ui.js`, `src/ui.css` e módulos do navegador | Diálogos, idioma, atualização de métricas e prévia do domínio |
+| `build.rs` | Inclui catálogos JSON de `locales/` no executável |
+| `deploy/` | Ferramentas Python para preparar o pacote, instalar o serviço e conferir o acesso |
 
 ```text
 Operador via SSH → CLI ou painel → validação → release-ID/files + release.json
@@ -13,7 +26,7 @@ Operador  → túnel SSH     → 127.0.0.1:3420 → histórico, métricas e publ
 
 - Um operador confiável em uma VM dedicada. A CLI usa permissões do sistema. O painel exige Host local, origem exata e chave para gravar em /change. Apenas upload de pasta, ativação e remoção são aceitos. A porta pública do site aceita GET e HEAD.
 - A CLI gera um manifesto com SHA-256 e verifica os bytes na ativação. A publicação usa diretório temporário, renomeação e um registro de ativação. A leitura verifica novamente o arquivo. Isso detecta inconsistências, mas não autentica um autor que possa modificar o manifesto.
-- O processo HTTP lê o disco a cada pedido, dispensando um banco e invalidação de cache. O custo cresce com a quantidade de arquivos. O painel consulta /metrics a cada cinco segundos. CPU, RAM e disco representam o sistema. RSS e tempo ativo representam o processo Node.
+- O processo HTTP lê o disco a cada pedido, dispensando um banco e invalidação de cache. O custo cresce com a quantidade de arquivos. O painel consulta /metrics a cada cinco segundos. CPU, RAM e disco representam o sistema. RSS e tempo ativo representam o processo do OceanoHub.
 - Separe fontes e estado. Arquivos ocultos, links, tipos não suportados e nomes ambíguos são recusados. Não use diretórios graváveis por terceiros.
 - Se uma escrita for interrompida, verifique se não há outro publicador. Preserve o estado antes de remover manualmente um writer.lock órfão. Rode list e activate com uma versão conhecida. A ativação recupera o registro pendente. Não edite active.json.
 - O serviço é para sites pequenos. Não há alta disponibilidade nem troca coordenada de todos os pedidos de uma página. Use nomes versionados para recursos e teste sob carga antes de receber tráfego público.
@@ -22,11 +35,11 @@ Operador  → túnel SSH     → 127.0.0.1:3420 → histórico, métricas e publ
 
 | Área | Onde fica | O que muda |
 | --- | --- | --- |
-| Programa instalado | `/opt/oceanohub` | Node e código da edição Community são substituídos em uma atualização |
+| Programa instalado | `/opt/oceanohub` | O executável Rust inclui painel, catálogos e planejador |
 | Dados na VM | `/var/lib/oceanohub` | Chave, manifestos, versões e ponteiro ativo permanecem entre atualizações |
 | Serviço | `/etc/systemd/system/oceanohub.service` | Executa como `oceano`, com limite de memória de 256 MiB |
 | CLI no computador | `OCEANO_HOME` ou `.oceano` | Dados da instância administrada pelo terminal |
-| Demonstração | `.oceano-demo` | Dados independentes, criados ao executar `node hub.mjs demo` |
+| Demonstração | `.oceano-demo` | Dados independentes, criados ao executar `oceanohub demo` |
 
 O instalador guarda o programa e a unidade anteriores durante a troca. Antes de concluir, verifica o estado do serviço e as respostas HTTP do painel e do site. Se a atualização falhar, tenta restaurar os dois componentes e repete as verificações. Mantenha uma cópia independente dos dados antes de atualizar uma instalação em uso.
 
@@ -39,7 +52,7 @@ O instalador guarda o programa e a unidade anteriores durante a troca. Antes de 
 | 8081 e 8443 | Redirecionamento HTTP e HTTPS de teste | Apenas durante `local_https.py`, em loopback |
 | 80 e 443 | Site com domínio real | Opcionais, no Caddy instalado e configurado pelo operador |
 
-O formulário de domínio e `node hub.mjs domain` usam o mesmo gerador de Caddyfile. Ele só produz texto. O DNS, o certificado do domínio real e as regras de rede são geridos fora do painel.
+O formulário de domínio e `oceanohub domain` geram o mesmo bloco de Caddyfile, em JavaScript no navegador e em Rust na CLI. Os dois geram apenas texto. O DNS, o certificado do domínio real e as regras de rede são geridos fora do painel.
 
 ## Idioma e planejador
 
@@ -51,4 +64,4 @@ O caminho `/planner` no painel compartilha a origem do painel. O HTML também fu
 
 ## Como validar uma atualização
 
-Teste publicar duas versões diferentes, reiniciar o processo, voltar para a primeira e ler o site. Confirme que o painel não responde na interface pública. Registre versão do Node, arquitetura, número de arquivos e memória em repouso e sob carga ao reportar resultados.
+Teste publicar duas versões diferentes, reiniciar o processo, voltar para a primeira e ler o site. Confirme que o painel não responde na interface pública. A ferramenta `tools/verify_upgrade.py` usa o código publicado da 0.4.0, confere o estado antes e depois de abrir a 0.5.0 e testa o caminho de volta. Registre a versão do OceanoHub, arquitetura, número de arquivos e memória em repouso e sob carga ao reportar resultados.

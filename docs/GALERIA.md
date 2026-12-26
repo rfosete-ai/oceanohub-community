@@ -2,7 +2,7 @@
 
 [Início](../README.md) · [Instalação em nuvem](NUVEM.md) · [Arquitetura](ARQUITETURA.md) · [Como testar](TESTES.md)
 
-As telas abaixo mostram a edição Community 0.4.0 em português e árabe. As versões do portfólio e os valores de CPU, memória, disco e tempo de atividade são exemplos. Para explorar no seu computador, execute `node hub.mjs demo` e abra [127.0.0.1:3420](http://127.0.0.1:3420).
+As telas abaixo mostram a edição Community 0.5.0 em português e árabe. As versões do portfólio e os valores de CPU, memória, disco e tempo de atividade são exemplos. Para explorar no seu computador, execute `./bin/oceanohub demo` no Linux ou `.\oceanohub.exe demo` no Windows e abra [127.0.0.1:3420](http://127.0.0.1:3420).
 
 ## Idioma e planejamento
 
@@ -14,7 +14,7 @@ No painel, escolha **Idioma** na barra lateral ou no topo da tela do celular. **
 
 ## Visão geral e servidor
 
-O cartão superior identifica a versão em produção. **Abrir site** mostra o que um visitante recebe. Abaixo, acompanhe os recursos da máquina e o consumo do processo Node. O horário na tabela é UTC.
+O cartão superior identifica a versão em produção. **Abrir site** mostra o que um visitante recebe. Abaixo, acompanhe os recursos da máquina e o consumo do processo Rust. O horário na tabela é UTC.
 
 ![Versão portfolio-v3, recursos do servidor e três versões disponíveis](painel.png)
 

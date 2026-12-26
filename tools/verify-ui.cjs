@@ -4,21 +4,17 @@ const assert = require('node:assert/strict')
 const {mkdtemp,readFile,rm} = require('node:fs/promises')
 const {join,resolve} = require('node:path')
 const {tmpdir} = require('node:os')
-const {once} = require('node:events')
+const {start}=require('./test-server.cjs')
 
 async function test(){
   if (!process.env.OCEANO_BROWSER) throw Error('Set OCEANO_BROWSER to the installed Chromium executable')
-  const {demo,change,server} = await import('../hub.mjs')
   const dir = await mkdtemp(join(tmpdir(),'oceano-browser-'))
   const save = process.argv.includes('--screenshots')
   let browser, panel
   try {
-    const root = await demo(dir)
-    const key = await readFile(join(root,'admin.key'),'utf8')
-    const source = resolve(__dirname,'../example')
-    await change(root,'publish','portfolio-v2',source)
-    panel = server(root,true).listen(0,'127.0.0.1')
-    await once(panel,'listening')
+    panel=await start(dir,'portfolio-v2')
+    const key=await readFile(join(dir,'admin.key'),'utf8')
+    const source=resolve(__dirname,'../example')
     browser = await chromium.launch({executablePath:process.env.OCEANO_BROWSER,headless:true,chromiumSandbox:true})
     const context = await browser.newContext({viewport:{width:1320,height:960},locale:'pt-BR'})
     const page = await context.newPage()
@@ -27,7 +23,7 @@ async function test(){
       const mib=1024**2
       await page.route('**/metrics',route=>route.fulfill({json:{
         cpu:12,ram:628*mib,memory:2048*mib,disk:4096*mib,capacity:20480*mib,
-        node:'v24.24.0',arch:'arm64',os:'linux',rss:54*mib,uptime:15060
+        runtime:'rust',version:'0.5.0',arch:'aarch64',os:'linux',rss:9*mib,uptime:15060
       }}))
     }
     const failures = []
@@ -38,7 +34,7 @@ async function test(){
       Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}})
     })
     page.setDefaultTimeout(10000)
-    await page.goto('http://127.0.0.1:'+panel.address().port)
+    await page.goto(panel.admin)
     const snapshot=async name=>{
       if(!save)return
       assert.equal(await page.inputValue('#key'),'')
@@ -65,6 +61,7 @@ async function test(){
     await confirm()
     await page.waitForSelector('.hero h2:has-text("portfolio-v3")')
     await page.waitForFunction(()=>document.querySelector('#cpu strong').textContent.includes('%'))
+    assert.match(await page.textContent('#machine'),/Rust · OceanoHub 0\.5\.0/)
     await fits()
     await snapshot('painel')
     if(save){
@@ -122,7 +119,7 @@ async function test(){
     console.log('OK - desktop, mobile, domains, upload, invalid key, rollback and removal')
   } finally {
     await browser?.close()
-    panel?.close()
+    await panel?.close()
     await rm(dir,{recursive:true,force:true})
   }
 }

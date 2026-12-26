@@ -5,37 +5,85 @@ permissions:
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        node: [22, 24]
+        include:
+          - os: ubuntu-24.04
+            rust: "1.88.0"
+            node: 22
+          - os: windows-latest
+            rust: stable
+            node: 24
+          - os: ubuntu-24.04
+            rust: stable
+            node: 24
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - run: rustup toolchain install ${{ matrix.rust }} --profile minimal
+      - run: rustup override set ${{ matrix.rust }}
+      - if: matrix.rust == 'stable'
+        run: |
+          rustup component add rustfmt clippy
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo build --locked
       - run: node --test
-      - run: python tools/test_deploy.py
+      - run: python -B tools/test_deploy.py
+      - if: runner.os == 'Linux' && matrix.rust == 'stable'
+        run: python3 -B tools/verify_upgrade.py --binary target/debug/oceanohub
+      - if: runner.os == 'Windows'
+        run: python -B tools/verify_upgrade.py --binary target/debug/oceanohub.exe
   installer:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            arch: x64
+            target: x86_64-unknown-linux-musl
+          - os: ubuntu-24.04-arm
+            arch: arm64
+            target: aarch64-unknown-linux-musl
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      TARGET: ${{ matrix.target }}
+      ARCH: ${{ matrix.arch }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
-          python3 deploy/prepare.py --arch x64 --output "$RUNNER_TEMP"
-          tar -xzf "$RUNNER_TEMP"/oceanohub-community-*-linux-x64.tar.gz -C "$RUNNER_TEMP"
+      - name: Build a standalone Linux executable
+        run: |
+          rustup target add "$TARGET"
+          cargo build --locked --release --target "$TARGET"
+          python3 -B deploy/prepare.py --arch "$ARCH" --binary "target/$TARGET/release/oceanohub" --output "$RUNNER_TEMP"
+      - name: Check a clean installation, reinstall and rollback on an isolated runner
+        run: |
+          set -euo pipefail
+          tar -xzf "$RUNNER_TEMP"/oceanohub-community-*-linux-"$ARCH".tar.gz -C "$RUNNER_TEMP"
           cd "$RUNNER_TEMP/oceanohub-community"
-          sudo python3 deploy/install.py --bundled --check
-          sudo python3 deploy/install.py --bundled
-          python3 deploy/check.py
+          sudo python3 -B deploy/install.py --bundled --check
+          sudo python3 -B deploy/install.py --bundled
+          python3 -B deploy/check.py
           curl -fsS http://127.0.0.1:8080/ | cmp - example/index.html
           fingerprint=$(sudo sha256sum /var/lib/oceanohub/admin.key)
-          sudo python3 deploy/install.py --bundled
+          sudo python3 -B deploy/install.py --bundled
           test "$fingerprint" = "$(sudo sha256sum /var/lib/oceanohub/admin.key)"
-          python3 deploy/check.py
+          python3 -B deploy/check.py
+          # Only the unpacked test unit is changed. The installer must restore the working unit.
+          sed -i 's|^ExecStart=.*|ExecStart=/usr/bin/false|' deploy/oceanohub.service
+          if sudo python3 -B deploy/install.py --bundled; then exit 1; fi
+          python3 -B deploy/check.py
+          test "$fingerprint" = "$(sudo sha256sum /var/lib/oceanohub/admin.key)"
+          sudo systemctl is-active --quiet oceanohub
           curl -fsS http://127.0.0.1:8080/ | cmp - example/index.html

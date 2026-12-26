@@ -4,13 +4,23 @@ import { mkdtemp,readFile,readdir,rm } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { server,state } from '../hub.mjs'
+import { start } from './test-server.cjs'
+import { publicHost,caddyfile } from '../src/domain.mjs'
 import { detectLanguage,direction,fromHeader,guidePath,isLanguage,languages } from '../src/language.mjs'
 import { buildPlanner } from './build-planner.mjs'
 
 const root=new URL('../',import.meta.url)
 const read=async path=>(await readFile(new URL(path,root),'utf8')).replaceAll('\r\n','\n')
 const codes=Object.keys(languages)
+
+test('domain helper only targets the public site',()=>{
+  assert.equal(publicHost(' LOJA.SEU-SITE.COM.BR '),'loja.seu-site.com.br')
+  assert.equal(caddyfile('MEUSITE.COM.BR'),'meusite.com.br {\n\tencode gzip\n\treverse_proxy 127.0.0.1:8080\n}\n')
+  for(const value of ['*.host.net','example.org','site.test','site.invalid','localhost','host:3420','host.com/path',
+      '127.0.0.1','site.com\nother.com','a..com','https://site.com','a'.repeat(64)+'.com']){
+    assert.throws(()=>caddyfile(value))
+  }
+})
 
 test('regional preferences, browser aliases, scripts and fallback',()=>{
   const cases={
@@ -29,12 +39,9 @@ test('regional preferences, browser aliases, scripts and fallback',()=>{
   for(const key of ['__proto__','constructor','../package','toString','en_US','en.json',null]) assert.equal(isLanguage(key),false)
 })
 
-test('catalogs, public guides and install manifest stay in sync',async()=>{
+test('catalogs, public guides and embedded files stay in sync',async()=>{
   const keys=Object.keys(JSON.parse(await read('locales/en.json'))).sort()
   const files=await readdir(new URL('locales/',root))
-  const installer=await read('deploy/install.py')
-  const shipped=installer.match(/LOCALES = \(([\s\S]+?)\)\.split\(\)/)[1].replaceAll("'","").split(/\s+/)
-  assert.deepEqual(shipped.sort(),[...codes].sort())
   assert.deepEqual(files.sort(),codes.map(c=>c+'.json').sort())
   assert.equal(new Set(codes.map(c=>c.split('-')[0])).size,40)
   const guides=(await readdir(new URL('docs/cloud/',root))).filter(f=>f.endsWith('.md')&&f!=='README.md')
@@ -74,19 +81,14 @@ test('the single-file planner is up to date and pins the bundled script',async()
 
 test('HTTP language negotiation and private routes',async t=>{
   const base=await mkdtemp(join(tmpdir(),'oceano-locales-'))
-  const dir=await state(join(base,'data'))
-  const servers=[]
+  let server
   t.after(async()=>{
-    await Promise.all(servers.map(app=>new Promise(resolve=>app.close(resolve))))
+    await server?.close()
     await rm(base,{recursive:true,force:true})
   })
-  async function endpoint(privatePanel){
-    const app=server(dir,privatePanel)
-    servers.push(app)
-    await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve))
-    return (path,headers={})=>fetch('http://127.0.0.1:'+app.address().port+path,{headers})
-  }
-  const panel=await endpoint(true), site=await endpoint(false)
+  server=await start(base)
+  const endpoint=url=>(path,headers={})=>fetch(url+path,{headers})
+  const panel=endpoint(server.admin), site=endpoint(server.site)
   for(const path of ['/planner','/lang/pt-BR.json','/language.mjs']){
     assert.equal((await site(path)).status,404)
     assert.equal((await panel(path)).status,200)
@@ -102,6 +104,7 @@ test('HTTP language negotiation and private routes',async t=>{
     const html=await res.text()
     assert.ok(html.includes('<html lang="'+code+'" dir="'+direction(code)+'">'),code)
     const text=await (await panel('/lang/'+code+'.json')).json()
+    assert.deepEqual(text,JSON.parse(await read('locales/'+code+'.json')),code)
     assert.ok(html.includes(text.overview),code)
     assert.ok(html.includes(text.planner),code)
     assert.ok(!html.includes('undefined'),code)

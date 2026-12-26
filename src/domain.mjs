@@ -1,4 +1,4 @@
-// Shared by the browser and CLI. Only host names are interpolated into the template.
+// Keep in sync with the Rust CLI. Only host names are interpolated into the template.
 export function publicHost(input) {
   const host = String(input ?? '').trim().toLowerCase()
   const labels = host.split('.')

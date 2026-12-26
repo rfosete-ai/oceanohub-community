@@ -1,6 +1,8 @@
 # OceanoHub Community · తెలుగు
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM ప్రణాళిక](https://oceanohub.com/apps/oceanohub-community/planejador/) · [స్క్రీన్‌షాట్‌లు](../GALERIA.md) · [MIT](../../LICENSE) · [ఆఫ్‌లైన్ ప్రణాళిక సాధనం](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM ప్రణాళిక](https://oceanohub.com/apps/oceanohub-community/planejador/) · [స్క్రీన్‌షాట్‌లు](../GALERIA.md) · [MIT](../../LICENSE) · [ఆఫ్‌లైన్ ప్రణాళిక సాధనం](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+
+OceanoHub Community అనేది [OceanoHub](https://oceanohub.com/) యొక్క ఉచిత ఓపెన్ సోర్స్ Lite ఎడిషన్. పూర్తి వెర్షన్ కోడ్ ప్రైవేట్‌గా ఉంటుంది. Rustలో రాసిన ఈ ఎడిషన్‌ను మెరుగుపరచి [మార్పులను సూచించవచ్చు](../../CONTRIBUTING.md).
 
 ## చిన్న క్లౌడ్ VMలో స్థిరమైన వెబ్‌సైట్‌ను నడపండి
 
@@ -32,9 +34,9 @@ Oracle E2 Micro ఒకే లభ్యత డొమైన్‌కు పరి�
 
 ## 1. కంప్యూటర్‌లో సిద్ధం చేయండి
 
-ZIP విప్పి `hub.mjs` ఉన్న ఫోల్డర్‌లో టెర్మినల్ తెరవండి. మీ సేవాదారు ఆదేశాలను మాత్రమే ఒక్కొక్కటిగా అమలు చేయండి. Windowsలో `py` వాడవచ్చు. చూపిన SHA-256 దాచుకోండి. ప్యాకేజీలో Node.js ఉంది.
+ZIP విప్పి `Cargo.toml` ఉన్న ఫోల్డర్‌లో టెర్మినల్ తెరవండి. మీ సేవాదారు ఆదేశాలను మాత్రమే ఒక్కొక్కటిగా అమలు చేయండి. Windowsలో `py` వాడవచ్చు. చూపిన SHA-256 దాచుకోండి. ప్యాకేజీలో OceanoHub Lite (Rust) ఉంది.
 
-[ZIP డౌన్‌లోడ్ · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP డౌన్‌లోడ్ · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 `PROJECT_ID`, `VM`, `ZONE` స్థానాల్లో ప్రాజెక్టు ID, ఇన్‌స్టాన్స్ పేరు, జోన్ ఇవ్వండి. Oracleలో `KEY` స్థానంలో ప్రైవేట్ SSH కీ పాత్, `HOST` స్థానంలో సర్వర్ IP ఇవ్వండి.
 
@@ -43,7 +45,7 @@ ZIP విప్పి `hub.mjs` ఉన్న ఫోల్డర్‌లో ట
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
+scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +63,14 @@ SSH సెషన్‌లో నిర్మాణం, పంపిన ఫైల
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.4.0.tar.gz"
+sha256sum "$HOME/oh-community-0.5.0.tar.gz"
 ```
 
 కంప్యూటర్‌లోని SHA-256తో సరిపోలకపోతే ఆపండి. సరిపోతే కొత్త ఫోల్డర్‌లో ఇన్‌స్టాల్ చేసి **OK** వచ్చిందో చూడండి.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

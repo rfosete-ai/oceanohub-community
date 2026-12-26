@@ -1,0 +1,79 @@
+<!doctype html><html lang="{{ code }}" dir="{{ direction }}"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ self.t("overview") }} · OceanoHub Community</title><link rel="stylesheet" href="/ui.css"><script type="module" src="/ui.js"></script></head>
+  <body><template id="dictionary">{{ dictionary }}</template>
+  <aside><div class="identity"><div class="logo" dir="ltr"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 16Q9 4 20 12T37 9M3 24Q9 12 20 20T37 17M3 32Q9 20 20 28T37 25"/></svg>OceanoHub</div>
+  <small dir="ltr">COMMUNITY · {{ version }} · LITE</small></div>
+  <nav><a href="#resumo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span data-t="overview">{{ self.t("overview") }}</span></a>
+    <a href="#versoes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg><span data-t="releases">{{ self.t("releases") }}</span></a>
+    <a href="#servidor"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg><span data-t="server">{{ self.t("server") }}</span></a>
+    <a href="#dominio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 15v2"/></svg><span data-t="domain">{{ self.t("domain") }}</span></a>
+    <a href="/planner"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3q-8 9 0 18 8-9 0-18"/></svg><span data-t="planner">{{ self.t("planner") }}</span></a>
+    <a href="#guia"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2 M3 17h16 M8 7h7m-7 4h4"/></svg><span data-t="guide">{{ self.t("guide") }}</span></a></nav>
+  <div class="preferences"><label for="lang"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3q-8 9 0 18 8-9 0-18"/></svg> <span data-t="language">{{ self.t("language") }}</span><bdi id="chosen"></bdi></label>
+  <select id="lang" aria-label="{{ self.t("language") }}"><option value="auto">{{ self.t("auto") }}</option></select>
+  <p id="language-error" role="alert"></p></div>
+  <footer><a href="https://oceanohub.com/" dir="ltr" target="_blank" rel="noreferrer">oceanohub.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14 M10 5H4v15h15v-6"/></svg></a></footer></aside>
+  <main><div id="resumo"><header><div><small><span data-t="hosting">{{ self.t("hosting") }}</span></small><h1><span data-t="overview">{{ self.t("overview") }}</span></h1></div>
+  <button class="primary" data-action="upload"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span data-t="new">{{ self.t("new") }}</span></button></header>
+  <section class="hero"><div class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3q-8 9 0 18 8-9 0-18"/></svg></div><div><small><span data-t="live">{{ self.t("live") }}</span></small>
+  {% if let Some(live) = live %}<h2><bdi dir="ltr">{{ live.id }}</bdi></h2><a href="http://127.0.0.1:{{ site_port }}" target="_blank" rel="noreferrer"><span data-t="open">{{ self.t("open") }}</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14 M10 5H4v15h15v-6"/></svg></a>{% else %}<h2><span data-t="empty">{{ self.t("empty") }}</span></h2><span data-t="guidePublish">{{ self.t("guidePublish") }}</span>{% endif %}</div>
+  <div class="waves"></div></section>
+  <section id="servidor"><div class="heading"><h2><span data-t="resources">{{ self.t("resources") }}</span></h2><span id="fresh"><span data-t="loading">{{ self.t("loading") }}</span></span></div>
+  <div class="cards"><article id="cpu"><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg><span data-t="cpu">{{ self.t("cpu") }}</span></div><strong>—</strong><progress max="100" value="0" data-label="cpu" aria-label="{{ self.t("cpu") }}"></progress><span class="caption"><span data-t="waiting">{{ self.t("waiting") }}</span></span></article>
+    <article id="ram"><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20v11H2z M6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2"/></svg><span data-t="memory">{{ self.t("memory") }}</span></div><strong>—</strong><progress max="100" value="0" data-label="memory" aria-label="{{ self.t("memory") }}"></progress><span class="caption"><span data-t="waiting">{{ self.t("waiting") }}</span></span></article>
+    <article id="disk"><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 14h18v6H3z M3 14l3-10h12l3 10 M6 17h1m3 0h1"/></svg><span data-t="disk">{{ self.t("disk") }}</span></div><strong>—</strong><progress max="100" value="0" data-label="disk" aria-label="{{ self.t("disk") }}"></progress><span class="caption"><span data-t="waiting">{{ self.t("waiting") }}</span></span></article></div>
+  <p id="machine"></p></section>
+  <section id="versoes"><div class="heading"><h2><span data-t="releases">{{ self.t("releases") }}</span> <span class="pill" dir="ltr"><bdi data-count="{{ rows.len() }}">{{ rows.len() }}</bdi> / <bdi data-count="24">24</bdi></span></h2>
+  <button id="reload"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7 M3 4v7h7"/></svg><span data-t="reload">{{ self.t("reload") }}</span></button></div>
+  <div class="table"><table><thead><tr><th><span data-t="version">{{ self.t("version") }}</span></th><th><span data-t="status">{{ self.t("status") }}</span></th><th><span data-t="published">{{ self.t("published") }}</span> · UTC</th><th><span data-t="files">{{ self.t("files") }}</span></th><th><span data-t="actions">{{ self.t("actions") }}</span></th></tr></thead>
+  <tbody>{% for row in rows %}
+    <tr>
+      <td><strong dir="ltr">{{ row.id }}</strong></td>
+      <td>{% if row.active %}<span class="pill green">● <span data-t="active">{{ self.t("active") }}</span></span>{% else %}<span class="pill"><span data-t="saved">{{ self.t("saved") }}</span></span>{% endif %}</td>
+      <td><time datetime="{{ row.created_at }}">{{ row.stamp() }}</time></td>
+      <td><span class="file-label"><span data-t="files">{{ self.t("files") }}</span> · </span><bdi data-count="{{ row.total }}">{{ row.total }}</bdi></td>
+      <td>{% if row.active %}<a href="http://127.0.0.1:{{ site_port }}" target="_blank" rel="noreferrer"><span data-t="open">{{ self.t("open") }}</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14 M10 5H4v15h15v-6"/></svg></a>{% else %}
+        <button data-action="activate" data-id="{{ row.id }}"><span data-t="activate">{{ self.t("activate") }}</span></button>
+        <button data-label="remove" aria-label="{{ self.t("remove") }} {{ row.id }}" data-action="remove" data-id="{{ row.id }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
+      {% endif %}</td>
+    </tr>
+    {% else %}<tr><td colspan="5"><span data-t="empty">{{ self.t("empty") }}</span></td></tr>{% endfor %}</tbody></table></div></section>
+  <details id="guia"><summary><span data-t="guide">{{ self.t("guide") }}</span></summary><p><span data-t="guidePublish">{{ self.t("guidePublish") }}</span> <span data-t="fileLimit">{{ self.t("fileLimit") }}</span></p>
+  <p><span data-t="guideUndo">{{ self.t("guideUndo") }}</span></p>
+  <p><span data-t="demo">{{ self.t("demo") }}</span> · <code>.oceano-demo/admin.key</code><br>
+  <span data-t="installed">{{ self.t("installed") }}</span> · <code>sudo cat /var/lib/oceanohub/admin.key</code><br>
+  <span data-t="development">{{ self.t("development") }}</span> · <code>oceanohub key</code></p>
+  <p><a id="install-guide" target="_blank" rel="noreferrer"><span data-t="installGuide">{{ self.t("installGuide") }}</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14 M10 5H4v15h15v-6"/></svg></a> · <a href="https://oceanohub.com/" target="_blank" rel="noreferrer" dir="ltr">OceanoHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14 M10 5H4v15h15v-6"/></svg></a></p></details></div>
+  <div id="dominio" hidden>
+    <header><div><small><span data-t="hosting">{{ self.t("hosting") }}</span></small><h1><span data-t="domain">{{ self.t("domain") }}</span></h1></div>
+      <a href="#resumo"><span data-t="back">{{ self.t("back") }}</span></a></header>
+    <section class="hero"><div class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 15v2"/></svg></div><div>
+      <h2><span data-t="safe">{{ self.t("safe") }}</span></h2><p><span data-t="proxy">{{ self.t("proxy") }}</span></p></div><div class="waves"></div></section>
+    <div class="modes" role="group" data-label="environment" aria-label="{{ self.t("environment") }}">
+      <button id="choose-local" aria-pressed="true"><span data-t="local">{{ self.t("local") }}</span></button>
+      <button id="choose-public" aria-pressed="false"><span data-t="own">{{ self.t("own") }}</span></button>
+    </div>
+    <section class="setup">
+      <div id="steps-local">
+        <h2><span data-t="local">{{ self.t("local") }}</span></h2><ol><li><strong><span data-t="prepare">{{ self.t("prepare") }}</span></strong><p><span data-t="localInfo">{{ self.t("localInfo") }}</span></p></li><li><strong><span data-t="copyCommand">{{ self.t("copyCommand") }}</span></strong><p><span data-t="terminalInfo">{{ self.t("terminalInfo") }}</span></p></li><li><strong><span data-t="validate">{{ self.t("validate") }}</span></strong><p><span data-t="testInfo">{{ self.t("testInfo") }}</span></p></li></ol>
+      </div>
+      <div id="steps-public" hidden>
+        <h2><span data-t="own">{{ self.t("own") }}</span></h2>
+        <label><span data-t="host">{{ self.t("host") }}</span><input id="host" dir="ltr" autocomplete="off" autocapitalize="none" placeholder="www.meusite.com.br" maxlength="253" aria-describedby="host-error"></label>
+        <p id="host-error" role="alert"></p>
+        <ol><li><strong><span data-t="dns">{{ self.t("dns") }}</span></strong><p><span data-t="dnsInfo">{{ self.t("dnsInfo") }}</span></p></li><li><strong><span data-t="configure">{{ self.t("configure") }}</span></strong><p><span data-t="configInfo">{{ self.t("configInfo") }}</span></p></li><li><strong><span data-t="validate">{{ self.t("validate") }}</span></strong><p><span data-t="verifyInfo">{{ self.t("verifyInfo") }}</span></p></li></ol>
+      </div>
+      <div class="preview">
+        <div class="heading"><strong id="caption"></strong><button id="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9z M15 6V3H3v12h3"/></svg><span data-t="copy">{{ self.t("copy") }}</span></button></div>
+        <pre id="snippet"></pre><p id="copy-info" role="status"></p><p id="scope"></p>
+      </div>
+    </section>
+  </div>
+  </main>
+  <dialog aria-labelledby="title" aria-describedby="hint"><form novalidate><h2 id="title"></h2><p id="hint"></p>
+  <div id="upload"><label><span data-t="version">{{ self.t("version") }}</span><input id="version" dir="ltr" maxlength="64" placeholder="site-v2"></label>
+  <label class="folder"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg> <span data-t="folder">{{ self.t("folder") }}</span><input id="folder" type="file" webkitdirectory multiple></label><output></output></div>
+  <label><span data-t="key">{{ self.t("key") }}</span><input id="key" type="password" dir="ltr" autocomplete="off" required></label>
+  <p id="error" role="alert"></p><div class="buttons"><button type="button" id="cancel"><span data-t="cancel">{{ self.t("cancel") }}</span></button><button class="primary" id="confirm"><span data-t="confirm">{{ self.t("confirm") }}</span></button></div>
+  </form></dialog></body></html>

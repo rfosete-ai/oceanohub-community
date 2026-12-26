@@ -1,6 +1,8 @@
 # OceanoHub Community · मराठी
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM नियोजक](https://oceanohub.com/apps/oceanohub-community/planejador/) · [स्क्रीनशॉट](../GALERIA.md) · [MIT](../../LICENSE) · [ऑफलाइन नियोजन साधन](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM नियोजक](https://oceanohub.com/apps/oceanohub-community/planejador/) · [स्क्रीनशॉट](../GALERIA.md) · [MIT](../../LICENSE) · [ऑफलाइन नियोजन साधन](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+
+OceanoHub Community ही [OceanoHub](https://oceanohub.com/) ची मोफत, मुक्त स्रोत Lite आवृत्ती आहे. पूर्ण आवृत्तीचा कोड खाजगी राहतो. Rust मध्ये लिहिलेली ही आवृत्ती सुधारून तुम्ही [बदल सुचवू शकता](../../CONTRIBUTING.md).
 
 ## छोट्या क्लाउड VM वर स्थिर वेबसाइट चालवा
 
@@ -32,9 +34,9 @@ Oracle E2 Micro फक्त एका उपलब्धता डोमेन�
 
 ## 1. संगणकावर पॅकेज तयार करा
 
-ZIP उघडून `hub.mjs` असलेल्या फोल्डरमध्ये टर्मिनल उघडा. फक्त आपल्या पुरवठादाराच्या आज्ञा एकेक करून चालवा. Windows वर `py` वापरू शकता. दिसलेले SHA-256 मूल्य जतन करा. पॅकेजमध्ये Node.js आहे.
+ZIP उघडून `Cargo.toml` असलेल्या फोल्डरमध्ये टर्मिनल उघडा. फक्त आपल्या पुरवठादाराच्या आज्ञा एकेक करून चालवा. Windows वर `py` वापरू शकता. दिसलेले SHA-256 मूल्य जतन करा. पॅकेजमध्ये OceanoHub Lite (Rust) आहे.
 
-[ZIP डाउनलोड करा · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP डाउनलोड करा · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 `PROJECT_ID`, `VM` आणि `ZONE` ऐवजी प्रकल्प ID, मशीनचे नाव आणि झोन लिहा. Oracle साठी `KEY` ऐवजी खाजगी SSH किल्लीचा मार्ग आणि `HOST` ऐवजी सर्व्हरचा IP द्या.
 
@@ -43,7 +45,7 @@ ZIP उघडून `hub.mjs` असलेल्या फोल्डरमध�
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
+scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +63,14 @@ SSH सत्रात संगणकाची रचना आणि पाठ
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.4.0.tar.gz"
+sha256sum "$HOME/oh-community-0.5.0.tar.gz"
 ```
 
 संगणकावरील SHA-256 जुळत नसेल तर थांबा. जुळत असेल तर नवीन फोल्डरमध्ये स्थापित करा आणि **OK** दिसते का ते पाहा.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

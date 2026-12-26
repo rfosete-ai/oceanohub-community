@@ -1,0 +1,56 @@
+[package]
+name = "oceanohub-community"
+version = "0.5.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Self-hosted static site publishing with a private multilingual dashboard"
+license = "MIT"
+repository = "https://github.com/rfosete-ai/oceanohub-community"
+homepage = "https://oceanohub.com/apps/oceanohub-community/"
+publish = false
+
+# The portable Community edition builds independently of any parent workspace.
+[workspace]
+
+[[bin]]
+name = "oceanohub"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+askama = { version = "0.14", default-features = false, features = ["derive", "std"] }
+base64 = "0.22"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "now"] }
+fs2 = "0.4"
+getrandom = "0.3"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+percent-encoding = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2"
+sysinfo = { version = "0.33", default-features = false, features = ["system"] }
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "net", "sync", "time", "macros", "signal"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process", "fs"] }
+
+[target.'cfg(windows)'.dependencies]
+winapi-util = "0.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[profile.dev]
+debug = 0

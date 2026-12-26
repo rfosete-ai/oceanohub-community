@@ -1,6 +1,8 @@
 # OceanoHub Community · 繁體中文
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [虛擬機器規劃工具](https://oceanohub.com/apps/oceanohub-community/planejador/) · [畫面截圖](../GALERIA.md) · [MIT](../../LICENSE) · [離線規劃工具](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [虛擬機器規劃工具](https://oceanohub.com/apps/oceanohub-community/planejador/) · [畫面截圖](../GALERIA.md) · [MIT](../../LICENSE) · [離線規劃工具](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+
+OceanoHub Community 是 [OceanoHub](https://oceanohub.com/) 免費開放原始碼的輕量版（Lite）。完整版的原始碼仍未公開。歡迎改進這個 Rust 版本並[提交變更](../../CONTRIBUTING.md)。
 
 ## 在小型雲端虛擬機器上架設靜態網站
 
@@ -32,9 +34,9 @@ Oracle 的 E2 Micro 可能僅適用於一個可用性網域。A1 容量不足時
 
 ## 1. 在電腦上準備安裝套件
 
-解壓縮 ZIP，在含有 `hub.mjs` 的資料夾中開啟終端機。逐行執行所選供應商的指令。Windows 可用 `py`。請記下顯示的 SHA-256。套件已包含 Node.js。
+解壓縮 ZIP，在含有 `Cargo.toml` 的資料夾中開啟終端機。逐行執行所選供應商的指令。Windows 可用 `py`。請記下顯示的 SHA-256。套件已包含 OceanoHub Lite (Rust)。
 
-[下載 ZIP · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[下載 ZIP · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 將 `PROJECT_ID`、`VM`、`ZONE` 換成專案 ID、執行個體名稱和可用區。使用 Oracle 時，將 `KEY` 換成 SSH 私密金鑰的路徑，`HOST` 換成伺服器 IP。
 
@@ -43,7 +45,7 @@ Oracle 的 E2 Micro 可能僅適用於一個可用性網域。A1 容量不足時
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
+scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +63,14 @@ ssh -i "KEY" ubuntu@HOST
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.4.0.tar.gz"
+sha256sum "$HOME/oh-community-0.5.0.tar.gz"
 ```
 
 若 SHA-256 與電腦上的值不同，請停止。若相同，請在新目錄中安裝並確認顯示 **OK**。
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.5.0 — OceanoHub Community Lite em Rust
+
+- O servidor local, a CLI, as métricas e a renderização inicial do painel passam para Rust. O executável inclui a interface, os 41 catálogos de 40 idiomas e o planejador.
+- Pacotes para Linux x64, Linux ARM64 e Windows x64. A instalação do serviço usa o executável incluído no pacote e verifica o SHA-256 e a arquitetura.
+- Uma instalação nova pode usar `init`. Use `check` para conferir integridade, chave e histórico sem alterar os dados. O formato de disco da 0.4.0 foi preservado.
+- A edição Lite é gratuita e aceita contribuições sob a [licença MIT](LICENSE). O código da versão completa do [OceanoHub](https://oceanohub.com/) permanece privado.
+- [Como instalar e atualizar](INSTALL.md) · [Testes de compatibilidade](docs/TESTES.md) · [Guias em 40 idiomas](docs/cloud/README.md)
+
 ## 0.4.0 — painel e planejador em 40 idiomas
 
 - Seleção automática pelo navegador, escolha manual e suporte à leitura da direita para a esquerda. O painel e o planejador no mesmo endereço compartilham a preferência.

@@ -1,6 +1,8 @@
 # OceanoHub Community · فارسی
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [برنامه‌ریز ماشین مجازی](https://oceanohub.com/apps/oceanohub-community/planejador/) · [تصاویر](../GALERIA.md) · [MIT](../../LICENSE) · [برنامه‌ریز آفلاین](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [برنامه‌ریز ماشین مجازی](https://oceanohub.com/apps/oceanohub-community/planejador/) · [تصاویر](../GALERIA.md) · [MIT](../../LICENSE) · [برنامه‌ریز آفلاین](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+
+OceanoHub Community نسخهٔ رایگان و متن‌باز Lite از [OceanoHub](https://oceanohub.com/) است. کد نسخهٔ کامل خصوصی می‌ماند. می‌توانید این نسخه را که با Rust نوشته شده بهبود دهید و [تغییرات خود را پیشنهاد کنید](../../CONTRIBUTING.md).
 
 ## میزبانی سایت ایستا روی یک ماشین مجازی کوچک در فضای ابری
 
@@ -32,9 +34,9 @@ E2 Micro در Oracle ممکن است به یک دامنهٔ دسترس‌پذی�
 
 ## 1. آماده‌سازی روی رایانه
 
-فایل ZIP را باز کنید و در پوشهٔ `hub.mjs` یک پایانه باز کنید. فقط فرمان‌های ارائه‌دهندهٔ خود را به‌ترتیب اجرا کنید. در ویندوز می‌توانید از `py` استفاده کنید. مقدار SHA-256 را نگه دارید. بسته شامل Node.js است.
+فایل ZIP را باز کنید و در پوشهٔ `Cargo.toml` یک پایانه باز کنید. فقط فرمان‌های ارائه‌دهندهٔ خود را به‌ترتیب اجرا کنید. در ویندوز می‌توانید از `py` استفاده کنید. مقدار SHA-256 را نگه دارید. بسته شامل OceanoHub Lite (Rust) است.
 
-[دریافت ZIP · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[دریافت ZIP · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 به جای `PROJECT_ID`، `VM` و `ZONE` شناسهٔ پروژه، نام ماشین و ناحیه را بنویسید. برای Oracle مسیر کلید خصوصی SSH را به جای `KEY` و IP سرور را به جای `HOST` بگذارید.
 
@@ -43,7 +45,7 @@ E2 Micro در Oracle ممکن است به یک دامنهٔ دسترس‌پذی�
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
+scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +63,14 @@ ssh -i "KEY" ubuntu@HOST
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.4.0.tar.gz"
+sha256sum "$HOME/oh-community-0.5.0.tar.gz"
 ```
 
 اگر SHA-256 با مقدار روی رایانه متفاوت است ادامه ندهید. اگر برابر است، در پوشهٔ تازه نصب کنید و پیام **OK** را بررسی کنید.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

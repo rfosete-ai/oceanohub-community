@@ -1,6 +1,8 @@
 # OceanoHub Community · Türkçe
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Sanal makine planlayıcı](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Ekran görüntüleri](../GALERIA.md) · [MIT](../../LICENSE) · [Çevrimdışı planlayıcı](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Sanal makine planlayıcı](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Ekran görüntüleri](../GALERIA.md) · [MIT](../../LICENSE) · [Çevrimdışı planlayıcı](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+
+OceanoHub Community, [OceanoHub](https://oceanohub.com/) projesinin ücretsiz ve açık kaynaklı Lite sürümüdür. Tam sürümün kaynak kodu gizlidir. Rust ile yazılan bu sürümü geliştirebilir ve [değişiklik önerebilirsiniz](../../CONTRIBUTING.md).
 
 ## Küçük bir bulut sunucusunda statik site barındırın
 
@@ -32,9 +34,9 @@ Oracle E2 Micro tek bir kullanılabilirlik alanıyla sınırlı olabilir. A1 kap
 
 ## 1. Bilgisayarınızda hazırlayın
 
-ZIP’i açıp `hub.mjs` dosyasının olduğu klasörde terminal çalıştırın. Yalnızca sağlayıcınıza ait komutları tek tek yürütün. Windows’ta `py` kullanabilirsiniz. Yazdırılan SHA-256 değerini saklayın. Paket Node.js içerir.
+ZIP’i açıp `Cargo.toml` dosyasının olduğu klasörde terminal çalıştırın. Yalnızca sağlayıcınıza ait komutları tek tek yürütün. Windows’ta `py` kullanabilirsiniz. Yazdırılan SHA-256 değerini saklayın. Paket OceanoHub Lite (Rust) içerir.
 
-[ZIP indir · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP indir · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 `PROJECT_ID`, `VM` ve `ZONE` yerine proje kimliği, örnek adı ve bölge alt alanını girin. Oracle’da `KEY` için özel SSH anahtarının yolunu, `HOST` için sunucu IP’sini kullanın.
 
@@ -43,7 +45,7 @@ ZIP’i açıp `hub.mjs` dosyasının olduğu klasörde terminal çalıştırın
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
+scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +63,14 @@ SSH oturumunda mimariyi ve dosyayı doğrulayın.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.4.0.tar.gz"
+sha256sum "$HOME/oh-community-0.5.0.tar.gz"
 ```
 
 SHA-256 bilgisayardaki değerden farklıysa durun. Aynıysa yeni bir dizine kurun ve **OK** çıktısını arayın.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

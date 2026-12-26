@@ -60,7 +60,7 @@ function drawMetrics(){
   meter('disk',100*m.disk/m.capacity,format(m.disk)+' / '+format(m.capacity))
   const time=[Math.floor(m.uptime/3600),Math.floor(m.uptime%3600/60),m.uptime%60]
     .map(n=>number(n,{minimumIntegerDigits:2,useGrouping:false})).join(':')
-  $('#machine').textContent='Node '+m.node+'  ·  '+messages.process+' '+format(m.rss)+'  ·  '+messages.uptime+' '+isolate(time)
+  $('#machine').textContent='Rust · OceanoHub '+m.version+'  ·  '+messages.process+' '+format(m.rss)+'  ·  '+messages.uptime+' '+isolate(time)
 }
 async function sample(){
   try{

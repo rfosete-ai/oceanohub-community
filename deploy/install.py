@@ -8,10 +8,9 @@ import re
 import shutil
 import socket
 import subprocess
-import tarfile
+import struct
 import tempfile
 import time
-import urllib.request
 from http.client import HTTPException
 
 from check import verify
@@ -20,79 +19,64 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = Path('/opt/oceanohub')
 STATE = Path('/var/lib/oceanohub')
 UNIT = Path('/etc/systemd/system/oceanohub.service')
-BASE = 'https://nodejs.org/dist/latest-v24.x/'
-FILES = ['hub.mjs', 'package.json', 'src/admin.mjs', 'src/panel.mjs', 'src/ui.js', 'src/ui.css', 'src/domain.mjs',
-         'src/protocol.mjs', 'src/site-files.mjs', 'src/site-deployments.mjs', 'src/language.mjs', 'docs/cloud/planejador.html']
-LOCALES = ('ar bn ca cs da de el en es fa fi fil fr gu he hi hu id it ja '
-           'ko mr ms nb nl pa pl pt-BR ro ru sv sw ta te th tr uk ur vi zh-Hans zh-Hant').split()
-FILES += [f'locales/{code}.json' for code in LOCALES]
+VERSION = '0.5.0'
+MAX_BINARY = 32 * 1024 * 1024
 
 
 def run(*args):
     subprocess.run(args, check=True)
 
 
-def download(folder, arch):
-    with urllib.request.urlopen(BASE + 'SHASUMS256.txt', timeout=30) as response:
-        entries = response.read().decode().splitlines()
-    for line in entries:
-        digest, name = line.split()
-        if re.fullmatch(r'node-v24\.\d+\.\d+-linux-' + arch + r'\.tar\.xz', name):
-            target = folder / name
-            with urllib.request.urlopen(BASE + name, timeout=120) as src, target.open('wb') as out:
-                shutil.copyfileobj(src, out)
-            return target, digest
-    raise SystemExit('Distribuição Node 24 indisponível')
-
-
-def verify_stream(stream, digest):
-    sha = hashlib.sha256()
-    for chunk in iter(lambda: stream.read(1024 * 1024), b''):
-        sha.update(chunk)
-    if sha.hexdigest() != digest.lower():
-        raise SystemExit('SHA-256 diferente do informado')
-
-
-def runtime_name(name, arch):
-    if not re.fullmatch(r'node-v24\.\d+\.\d+-linux-' + arch + r'\.tar\.xz', name):
-        raise SystemExit('Use o arquivo oficial Node 24 linux-' + arch + '.tar.xz')
-
-
 def bundled(root, arch):
-    manifest = root / 'runtime' / 'SHA256SUMS'
-    if not manifest.is_file():
-        raise SystemExit('Pacote offline ausente. Gere-o com deploy/prepare.py.')
+    manifest = root / 'bin' / 'SHA256SUMS'
+    if manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_size > 256:
+        raise SystemExit('Pacote offline ausente ou inválido. Use deploy/prepare.py antes de instalar.')
     parts = manifest.read_text(encoding='ascii').split()
-    if len(parts) != 2 or not re.fullmatch('[a-f0-9]{64}', parts[0]):
+    if len(parts) != 2 or not re.fullmatch('[a-f0-9]{64}', parts[0]) or parts[1] != 'oceanohub':
         raise SystemExit('Manifesto offline inválido.')
-    runtime_name(parts[1], arch)
-    return manifest.parent / parts[1], parts[0]
+    binary = manifest.parent / 'oceanohub'
+    validate_runtime(binary, parts[0], arch)
+    return binary, parts[0]
+
+
+def check_elf(data, arch):
+    """Reject another architecture or a loader dependency before stopping any service."""
+    if len(data) < 64 or data[:7] != b'\x7fELF\x02\x01\x01':
+        raise SystemExit('Esperado um executável ELF de 64 bits para Linux.')
+    kind, machine = struct.unpack_from('<HH', data, 16)
+    if kind not in (2, 3) or machine != {'x64': 62, 'arm64': 183}.get(arch):
+        raise SystemExit('Arquitetura incompatível com linux-' + arch)
+    offset, = struct.unpack_from('<Q', data, 32)
+    size, count = struct.unpack_from('<HH', data, 54)
+    if size != 56 or not count or offset < 64 or offset + size * count > len(data):
+        raise SystemExit('Cabeçalho ELF inválido.')
+    types = {struct.unpack_from('<I', data, offset + i * size)[0] for i in range(count)}
+    if 1 not in types or 3 in types:
+        raise SystemExit('Use um executável estático do alvo Linux musl.')
 
 
 def validate_runtime(package, digest, arch):
-    runtime_name(package.name, arch)
+    if package.is_symlink() or not package.is_file() or package.stat().st_size > MAX_BINARY:
+        raise SystemExit('Binário ausente ou inválido.')
     with package.open('rb') as stream:
-        verify_stream(stream, digest)
+        data = stream.read(MAX_BINARY + 1)
+    if len(data) > MAX_BINARY or hashlib.sha256(data).hexdigest() != digest.lower():
+        raise SystemExit('SHA-256 diferente do informado')
+    check_elf(data, arch)
+    return data
 
 
 def extract(package, digest, arch, dest):
-    runtime_name(package.name, arch)
-    with package.open('rb') as stream:
-        verify_stream(stream, digest)
-        stream.seek(0)
-        with tarfile.open(fileobj=stream, mode='r|xz') as archive:
-            item = next((entry for entry in archive if entry.name == package.name[:-7] + '/bin/node'), None)
-            if item is None or not item.isfile():
-                raise SystemExit('Binário inválido')
-            with archive.extractfile(item) as src, dest.open('xb') as out:
-                shutil.copyfileobj(src, out)
+    data = validate_runtime(package, digest, arch)
+    with dest.open('xb') as out:
+        out.write(data)
     dest.chmod(0o755)
 
 
 def preflight():
     if any(p.is_symlink() for p in (APP, UNIT, STATE)):
         raise SystemExit('Destino com link simbólico')
-    if APP.exists() and not (APP / '.community').is_file():
+    if APP.exists() and ((APP / '.community').is_symlink() or not (APP / '.community').is_file()):
         raise SystemExit('Instalação anterior ou pasta desconhecida em /opt/oceanohub. Migre manualmente.')
     if not APP.exists() and (UNIT.exists() or STATE.exists()):
         raise SystemExit('Dados ou serviço já existentes. Revise antes de instalar.')
@@ -109,10 +93,10 @@ def preflight():
         raise SystemExit('Reserve ao menos 400 MiB livres em /opt.')
 
 
-def wait_ready():
+def wait_ready(expected):
     for _ in range(30):
         try:
-            verify()
+            verify(expected_version=expected)
             run('systemctl', 'is-active', '--quiet', 'oceanohub')
             return
         except (ValueError, OSError, HTTPException) as exc:
@@ -121,33 +105,27 @@ def wait_ready():
     raise RuntimeError(reason + ' Confira sudo journalctl -u oceanohub -n 30')
 
 
-def start():
+def start(expected=None):
     run('systemctl', 'daemon-reload')
     run('systemctl', 'enable', '--now', 'oceanohub')
-    wait_ready()
+    wait_ready(expected)
 
 
-def initialize(account):
-    STATE.mkdir(mode=0o700, exist_ok=True)
-    STATE.chmod(0o700)
-    os.chown(STATE, account.pw_uid, account.pw_gid)
-    cli = ['runuser', '-u', 'oceano', '--', 'env', 'OCEANO_HOME=' + str(STATE), APP / 'node', APP / 'hub.mjs']
-    if not (STATE / 'admin.key').exists():
-        run(*cli, 'key')
-    if not (STATE / 'active.json').exists() and not any(STATE.glob('release-*')):
-        with tempfile.TemporaryDirectory(dir='/var/lib') as demo:
-            html = Path(demo) / 'index.html'
-            shutil.copyfile(ROOT / 'example/index.html', html)
-            os.chown(html, account.pw_uid, account.pw_gid)
-            os.chown(demo, account.pw_uid, account.pw_gid)
-            run(*cli, 'publish', 'inicio', demo)
+def initialize(account, *, upgrade):
+    cli = ['runuser', '-u', 'oceano', '--', 'env', 'OCEANO_HOME=' + str(STATE), APP / 'oceanohub']
+    if not upgrade:
+        STATE.mkdir(mode=0o700)
+        os.chown(STATE, account.pw_uid, account.pw_gid)
+        run(*cli, 'init')
+    # Never create a replacement key or publish an example during an upgrade.
+    run(*cli, 'check')
 
 
 def switch(stage, account):
     # Keep the previous program outside the disposable staging directory until verified.
     old = None
     if APP.exists():
-        if (STATE / 'writer.lock').exists():
+        if (STATE / 'writer.lock').exists() or (STATE / 'activation.json').exists():
             raise SystemExit('Publicação em andamento. Tente novamente ao terminar.')
         old = Path(tempfile.mkdtemp(prefix='.oceanohub-previous-', dir=APP.parent))
         shutil.copy2(UNIT, old / 'service')
@@ -162,8 +140,8 @@ def switch(stage, account):
         stage.rename(APP)
         shutil.copyfile(ROOT / 'deploy/oceanohub.service', UNIT)
         UNIT.chmod(0o644)
-        initialize(account)
-        start()
+        initialize(account, upgrade=old is not None)
+        start(VERSION)
     except BaseException:
         if old:
             print('Falha na atualização. Recuperando os arquivos guardados em', old)
@@ -187,14 +165,8 @@ def install(args, arch):
         folder = Path(tmp)
         stage = folder / 'new'
         stage.mkdir(mode=0o755)
-        pkg, sha = (args.offline, args.sha256) if args.offline else download(folder, arch)
-        extract(pkg, sha, arch, stage / 'node')
-        for name in FILES:
-            target = stage / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / name, target)
-            target.chmod(0o644)
-        (stage / '.community').touch()
+        extract(args.offline, args.sha256, arch, stage / 'oceanohub')
+        (stage / '.community').write_text(VERSION + '\n', encoding='ascii')
         try:
             account = pwd.getpwnam('oceano')
         except KeyError:
@@ -211,26 +183,26 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--offline', type=Path)
     parser.add_argument('--sha256')
-    parser.add_argument('--bundled', action='store_true', help='usa o Node incluído por prepare.py')
+    parser.add_argument('--bundled', action='store_true', help='verifica e usa o binário Rust incluído no pacote')
     parser.add_argument('--check', action='store_true', help='verifica pré-requisitos sem instalar')
     args = parser.parse_args()
     arch = {'x86_64': 'x64', 'aarch64': 'arm64', 'arm64': 'arm64'}.get(platform.machine().lower())
     if not arch or platform.system() != 'Linux' or not Path('/run/systemd/system').is_dir():
         raise SystemExit('Requer VM Linux x86_64 ou ARM64 com systemd')
-    if args.bundled:
+    if args.bundled or not (args.offline or args.sha256):
         if args.offline or args.sha256:
             parser.error('Escolha --bundled ou --offline com --sha256.')
         args.offline, args.sha256 = bundled(ROOT, arch)
     if bool(args.offline) != bool(args.sha256):
         parser.error('Use --offline e --sha256 juntos')
     if args.offline:
-        args.offline = args.offline.resolve(strict=True)
+        args.offline = args.offline.absolute()
         if not re.fullmatch('[a-fA-F0-9]{64}', args.sha256):
             parser.error('Informe o SHA-256 com 64 dígitos hexadecimais.')
     for cmd in ['systemctl', 'runuser', 'useradd']:
         if not shutil.which(cmd):
             raise SystemExit('Comando ausente ' + cmd)
-    for name in FILES + ['example/index.html', 'deploy/oceanohub.service']:
+    for name in ['deploy/oceanohub.service']:
         if not (ROOT / name).is_file():
             raise SystemExit('Arquivo ausente ' + name)
     if args.check:
