@@ -17,6 +17,8 @@ O OceanoHub Community é gratuito. Os dois provedores oferecem franquias que pod
 
 **[Baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)** e abra o HTML no navegador. Ele começa com o [perfil econômico](docs/NUVEM.md#perfil-economico) e compara o uso previsto da conta com as franquias. O JSON gerado serve para preencher o console manualmente. Nenhum recurso é criado.
 
+Se você usa a linha de comando, o projeto traz [perfis para gcloud e OCI CLI](deploy/profiles/README.md) com disco, tamanho da VM e rede privada predefinidos. Use uma única forma de criação para evitar máquinas duplicadas.
+
 Para E2, recomendamos o Google. Na Oracle, a Ampere A1 permite chegar a 2 OCPUs e 12 GB de RAM com até 200 GB de volumes compartilhados na região principal, dentro das franquias. Consulte as [opções se faltar capacidade](docs/NUVEM.md#se-a-oracle-negar-a-criação) antes de migrar para uma conta paga.
 
 **Onde o site fica?** O servidor roda na nuvem. O endereço `127.0.0.1:3420` abre o painel no seu computador por um túnel SSH. Para receber visitantes, [configure seu domínio e HTTPS](docs/NUVEM.md#site-publico) e exponha somente o site. A VM privada do Google precisa de uma rota pública adicional para essa etapa, que pode gerar custos.

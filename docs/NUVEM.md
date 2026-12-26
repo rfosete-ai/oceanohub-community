@@ -29,6 +29,10 @@ A Oracle inclui até **200 GB compartilhados** entre discos de inicialização e
 
 ![Planejador em modo privado, com os limites de disco, horas e tráfego da e2-micro](planejador.png)
 
+### Prefere usar a linha de comando?
+
+O [ZIP atualizado](https://github.com/rfosete-ai/oceanohub-community/archive/refs/heads/main.zip) já traz os [perfis de entrada de gcloud e OCI CLI](../deploy/profiles/README.md). Eles são opcionais. Se usar um deles, ignore a etapa de criação pelo console. Os dois começam com a rede privada. Na Oracle, o perfil da CLI requer um caminho privado de SSH já disponível. Para acesso direto por IP público, use o procedimento do console abaixo e confira o preço primeiro.
+
 ### Antes de criar recursos
 
 **O software é gratuito, com licença MIT.** A franquia mensal depende da conta e pode mudar. O saldo promocional inicial pode mascarar o custo de um recurso pago. Confira o tipo de VM, região, licença da imagem, discos, endereço IP e tráfego de saída. Use [alertas da Oracle](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) ou [alertas do Google](https://docs.cloud.google.com/billing/docs/how-to/budgets). Um aviso por e-mail, por si só, não interrompe gastos.

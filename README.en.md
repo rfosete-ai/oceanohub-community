@@ -17,7 +17,7 @@ The software is free. Check the provider's allowances for your account before cr
 
 **[Download the offline planner](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)** and open the HTML file in a browser. Compare projected account usage with the free allowances and export a JSON reference for manual setup. The planner never creates resources. For E2, start with Google Cloud. For Arm, Oracle A1 can scale to 2 OCPUs and 12 GB of RAM within the shared allowance. The storage allowance is 200 GB across boot and block volumes in the home region.
 
-[Preview the planner](docs/planejador.png)
+[Preview the planner](docs/planejador.png) · [Optional private VM settings for gcloud and OCI CLI](deploy/profiles/README.md)
 
 **The VM hosts the site.** A private SSH tunnel lets you open the remote dashboard at `127.0.0.1:3420` on your computer. To reach visitors, [configure a public endpoint, DNS and HTTPS](docs/cloud/en.md#https). Keep both internal ports private.
 

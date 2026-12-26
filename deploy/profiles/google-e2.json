@@ -1,0 +1,12 @@
+{
+  "--machine-type": "e2-micro",
+  "--provisioning-model": "STANDARD",
+  "--image-project": "ubuntu-os-cloud",
+  "--image-family": "ubuntu-2404-lts-amd64",
+  "--boot-disk-type": "pd-standard",
+  "--boot-disk-size": "20GB",
+  "--no-address": null,
+  "--no-service-account": null,
+  "--no-scopes": null,
+  "--tags": "oceanohub-iap"
+}

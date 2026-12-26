@@ -54,7 +54,7 @@ test('os guias mantêm os mesmos comandos de instalação e o painel privado', (
 
 test('links locais, imagens e seções de instalação existem', () => {
   const paths = ['README.md', 'README.en.md', 'CONTRIBUTING.md', 'docs/NUVEM.md',
-    'docs/cloud/README.md', ...files.map(file => 'docs/cloud/' + file)]
+    'docs/cloud/README.md', 'deploy/profiles/README.md', ...files.map(file => 'docs/cloud/' + file)]
   for (const file of paths) {
     const dir = dirname(resolve(root, file))
     for (const [, path, anchor] of read(file).matchAll(/\]\(([^)#]*)(?:#([^)]+))?\)/g)) {
@@ -70,4 +70,31 @@ test('links locais, imagens e seções de instalação existem', () => {
       }
     }
   }
+})
+
+test('os dois perfis começam pequenos e sem IP público', () => {
+  const google = JSON.parse(read('deploy/profiles/google-e2.json'))
+  assert.equal(google['--machine-type'], 'e2-micro')
+  assert.equal(google['--provisioning-model'], 'STANDARD')
+  assert.equal(google['--image-family'], 'ubuntu-2404-lts-amd64')
+  assert.equal(google['--image-project'], 'ubuntu-os-cloud')
+  assert.equal(google['--boot-disk-type'], 'pd-standard')
+  assert.equal(google['--boot-disk-size'], '20GB')
+  assert.equal(google['--tags'], 'oceanohub-iap')
+  for (const flag of ['--no-address', '--no-service-account', '--no-scopes']) {
+    assert.equal(google[flag], null)
+  }
+  assert.equal(Object.keys(google).length, 10)
+  const oracle = JSON.parse(read('deploy/profiles/oracle-a1.json'))
+  assert.deepEqual(oracle, {
+    shape: 'VM.Standard.A1.Flex',
+    shapeConfig: { ocpus: 1, memoryInGBs: 2 },
+    bootVolumeSizeInGbs: 50,
+    assignPublicIp: false
+  })
+  const examples = shell(read('deploy/profiles/README.md'))
+  assert.equal(examples.length, 2)
+  assert.match(examples[0], /--zone=us-central1-a .*--flags-file=deploy\/profiles\/google-e2\.json$/)
+  assert.match(examples[1], /--from-json file:\/\/deploy\/profiles\/oracle-a1\.json$/)
+  for (const command of examples) assert.doesNotMatch(command, /--quiet|--force|--assign-public-ip/)
 })
