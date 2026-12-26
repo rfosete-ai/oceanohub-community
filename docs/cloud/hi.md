@@ -14,7 +14,7 @@
 
 **[Compute Engine](https://console.cloud.google.com/compute/instances) → e2-micro · STANDARD · Ubuntu 24.04 LTS · 20 GB `pd-standard` · [IAP](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)**
 
-E2 के लिए Google चुनें। खाता बनाएँ, प्रोजेक्ट को बिलिंग खाते से जोड़ें और Compute Engine व IAP चालू करें। us-central1, us-east1 या us-west1 में एक VM बनाएँ। बाहरी IPv4, NAT और लोड बैलेंसर छोड़ दें। केवल इस VM के लिए 35.235.240.0/20 से TCP 22 की अनुमति दें। व्यवस्थापक को IAP टनल और SSH की अनुमति चाहिए। ट्रायल के बाद बिलिंग खाता सक्रिय होना ज़रूरी है।
+E2 के लिए Google चुनें। खाता बनाएँ, प्रोजेक्ट को बिलिंग खाते से जोड़ें और Compute Engine व IAP चालू करें। us-central1, us-east1 या us-west1 में एक VM बनाएँ। बाहरी IPv4, NAT और लोड बैलेंसर छोड़ दें। केवल इस VM के लिए 35.235.240.0/20 से TCP 22 की अनुमति दें। व्यवस्थापक को IAP टनल और SSH की अनुमति चाहिए। ट्रायल के बाद बिलिंग खाता सक्रिय होना ज़रूरी है। खाते के साझा मासिक कोटे में एक VM के घंटे, 30 GB-माह मानक डिस्क और उत्तरी अमेरिका से पात्र गंतव्यों के लिए 1 GB आउटबाउंड डेटा शामिल हैं। चीन और ऑस्ट्रेलिया शामिल नहीं हैं।
 
 [मुफ़्त सीमा · Google](https://docs.cloud.google.com/free/docs/free-cloud-features) · [IPv4 / IPv6](https://cloud.google.com/vpc/network-pricing) · [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install)
 
@@ -28,7 +28,7 @@ Arm के लिए Oracle खाते का मुख्य क्षेत�
 
 Oracle में E2 Micro एक ही उपलब्धता डोमेन तक सीमित हो सकता है। A1 में जगह न मिले तो फ़ॉल्ट डोमेन का चयन स्वचालित रखें, छोटी VM या उसी क्षेत्र का दूसरा पात्र डोमेन आज़माएँ या इंतज़ार करें। PAYG से सीमा और सहायता बदल सकती है। क्षमता की गारंटी नहीं है और शुल्क लग सकता है।
 
-[मुफ़्त सीमा · Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Pay As You Go](https://www.oracle.com/cloud/free/faq/) · [Out of host capacity](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm)
+[मुफ़्त सीमा · Oracle · 1 500 OCPU·h / 9 000 GB·h](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Pay As You Go](https://www.oracle.com/cloud/free/faq/) · [Out of host capacity](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm)
 
 ## 1. अपने कंप्यूटर पर पैकेज तैयार करें
 
@@ -38,7 +38,7 @@ ZIP खोलकर `hub.mjs` वाले फ़ोल्डर में ट�
 
 `PROJECT_ID`, `VM` और `ZONE` की जगह प्रोजेक्ट आईडी, मशीन का नाम और ज़ोन डालें। Oracle में `KEY` की जगह निजी कुंजी का पथ और `HOST` की जगह सर्वर का IP दें।
 
-**Google Cloud**
+**[Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install) · x86_64**
 
 ```sh
 gcloud init
@@ -47,7 +47,7 @@ gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
-**Oracle Cloud**
+**Oracle Cloud · aarch64**
 
 ```sh
 python3 deploy/prepare.py --arch arm64

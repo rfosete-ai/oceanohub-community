@@ -14,7 +14,7 @@
 
 **[Compute Engine](https://console.cloud.google.com/compute/instances) → e2-micro · STANDARD · Ubuntu 24.04 LTS · 20 GB `pd-standard` · [IAP](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)**
 
-نوصي باستخدام Google لخيار E2. أنشئ حسابًا ومشروعًا مرتبطًا بالفوترة وفعّل Compute Engine وIAP. اختر آلة واحدة في us-central1 أو us-east1 أو us-west1 دون عنوان IPv4 خارجي أو NAT أو موازن تحميل. اسمح بالاتصال على TCP 22 من 35.235.240.0/20 إلى هذه الآلة فقط وامنح المشغّل صلاحيات نفق IAP وSSH. يلزم حساب فوترة نشط بعد انتهاء التجربة.
+نوصي باستخدام Google لخيار E2. أنشئ حسابًا ومشروعًا مرتبطًا بالفوترة وفعّل Compute Engine وIAP. اختر آلة واحدة في us-central1 أو us-east1 أو us-west1 دون عنوان IPv4 خارجي أو NAT أو موازن تحميل. اسمح بالاتصال على TCP 22 من 35.235.240.0/20 إلى هذه الآلة فقط وامنح المشغّل صلاحيات نفق IAP وSSH. يلزم حساب فوترة نشط بعد انتهاء التجربة. تشمل الحصة الشهرية المشتركة ساعات تشغيل جهاز واحد و30 غيغابايت شهريًا من الأقراص العادية و1 غيغابايت من البيانات الصادرة من أمريكا الشمالية إلى الوجهات المؤهلة باستثناء الصين وأستراليا.
 
 [الحصص المجانية · Google](https://docs.cloud.google.com/free/docs/free-cloud-features) · [IPv4 / IPv6](https://cloud.google.com/vpc/network-pricing) · [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install)
 
@@ -26,9 +26,9 @@
 
 لمعمارية Arm، أنشئ حساب Oracle واختر المنطقة الرئيسية وصورة Ubuntu المؤهلة وأضف مفتاح SSH العام. تحقق من سعر عنوان IP العام واحصر TCP 22 في عنوانك للاتصال المباشر. يتشارك الحساب حصة A1 الشهرية التي تعادل حتى وحدتي OCPU وذاكرة 12 غيغابايت، مع 200 غيغابايت مشتركة بين أقراص الإقلاع ووحدات التخزين الكتلي.
 
-قد ينحصر خيار E2 Micro لدى Oracle في نطاق إتاحة واحد. إذا لم تتوفر سعة A1 فاترك اختيار نطاق الأعطال تلقائيًا وجرّب حجمًا أصغر أو نطاق إتاحة آخر مؤهلًا في المنطقة نفسها أو انتظر. قد يغيّر الدفع حسب الاستخدام حدود الحساب والدعم، لكنه لا يضمن السعة وقد تترتب عليه تكاليف.
+قد ينحصر خيار E2 Micro لدى Oracle في نطاق إتاحة واحد. إذا لم تتوفر سعة A1 فاترك اختيار نطاق الأعطال تلقائيًا وجرّب حجمًا أصغر أو نطاق إتاحة آخر مؤهلًا في المنطقة نفسها أو انتظر. قد يغيّر الدفع حسب الاستخدام (PAYG) حدود الحساب والدعم، لكنه لا يضمن السعة وقد تترتب عليه تكاليف.
 
-[الحصص المجانية · Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Pay As You Go](https://www.oracle.com/cloud/free/faq/) · [Out of host capacity](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm)
+[الحصص المجانية · Oracle · 1 500 OCPU·h / 9 000 GB·h](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Pay As You Go](https://www.oracle.com/cloud/free/faq/) · [Out of host capacity](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm)
 
 ## 1. تحضير الحزمة على حاسوبك
 
@@ -38,7 +38,7 @@
 
 استبدل `PROJECT_ID` و`VM` و`ZONE` بمعرّف المشروع واسم الآلة والنطاق. في Oracle ضع مسار المفتاح الخاص مكان `KEY` وعنوان الخادم مكان `HOST`.
 
-**Google Cloud**
+**[Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install) · x86_64**
 
 ```sh
 gcloud init
@@ -47,7 +47,7 @@ gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
-**Oracle Cloud**
+**Oracle Cloud · aarch64**
 
 ```sh
 python3 deploy/prepare.py --arch arm64

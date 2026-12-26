@@ -14,7 +14,7 @@ Choisissez un fournisseur. La VM héberge un site pour un seul administrateur et
 
 **[Compute Engine](https://console.cloud.google.com/compute/instances) → e2-micro · STANDARD · Ubuntu 24.04 LTS · 20 GB `pd-standard` · [IAP](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)**
 
-Pour E2, commencez ici. Inscrivez-vous, créez un projet avec facturation et activez Compute Engine et IAP. Choisissez une VM dans us-central1, us-east1 ou us-west1, sans IPv4 externe, NAT ni répartiteur de charge. Autorisez TCP 22 depuis 35.235.240.0/20 uniquement vers cette VM et accordez les droits SSH et de tunnel IAP. Après l’essai, la facturation doit rester active.
+Pour E2, commencez ici. Inscrivez-vous, créez un projet avec facturation et activez Compute Engine et IAP. Choisissez une VM dans us-central1, us-east1 ou us-west1, sans IPv4 externe, NAT ni répartiteur de charge. Autorisez TCP 22 depuis 35.235.240.0/20 uniquement vers cette VM et accordez les droits SSH et de tunnel IAP. Après l’essai, la facturation doit rester active. Le quota mensuel partagé couvre les heures d’une VM, 30 Go-mois de disque standard et 1 Go de trafic sortant depuis l’Amérique du Nord vers les destinations admissibles, hors Chine et Australie.
 
 [Quotas gratuits · Google](https://docs.cloud.google.com/free/docs/free-cloud-features) · [IPv4 / IPv6](https://cloud.google.com/vpc/network-pricing) · [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install)
 
@@ -26,9 +26,9 @@ Pour E2, commencez ici. Inscrivez-vous, créez un projet avec facturation et act
 
 Pour Arm, ouvrez un compte dans votre région principale. Choisissez une image Ubuntu éligible et ajoutez votre clé SSH publique. Pour une connexion directe, vérifiez le coût de l’IP publique et limitez TCP 22 à votre adresse. Les quotas A1 partagés couvrent jusqu’à 2 OCPU et 12 Go de RAM sur le mois. Les 200 Go incluent les volumes de démarrage et de stockage bloc.
 
-Chez Oracle, E2 Micro peut être limité à un seul domaine de disponibilité. Si A1 manque de capacité, laissez le domaine de panne en mode automatique, essayez une taille inférieure ou un autre domaine éligible, ou patientez. Le paiement à l’usage peut modifier les limites et l’assistance, sans garantir de place, et entraîner des frais.
+Chez Oracle, E2 Micro peut être limité à un seul domaine de disponibilité. Si A1 manque de capacité, laissez le domaine de panne en mode automatique, essayez une taille inférieure ou un autre domaine éligible, ou patientez. Le paiement à l’usage (PAYG) peut modifier les limites et l’assistance, sans garantir de place, et entraîner des frais.
 
-[Quotas gratuits · Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Pay As You Go](https://www.oracle.com/cloud/free/faq/) · [Out of host capacity](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm)
+[Quotas gratuits · Oracle · 1 500 OCPU·h / 9 000 GB·h](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Pay As You Go](https://www.oracle.com/cloud/free/faq/) · [Out of host capacity](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm)
 
 ## 1. Préparer le paquet sur votre ordinateur
 
@@ -38,7 +38,7 @@ Décompressez le ZIP et ouvrez le dossier contenant `hub.mjs` dans un terminal. 
 
 Remplacez `PROJECT_ID`, `VM` et `ZONE` par l’identifiant du projet, le nom de l’instance et sa zone. Pour Oracle, remplacez `KEY` par le chemin de la clé privée et `HOST` par l’IP du serveur.
 
-**Google Cloud**
+**[Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install) · x86_64**
 
 ```sh
 gcloud init
@@ -47,7 +47,7 @@ gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
-**Oracle Cloud**
+**Oracle Cloud · aarch64**
 
 ```sh
 python3 deploy/prepare.py --arch arm64

@@ -14,10 +14,23 @@ Choose your language and one provider. Each translated guide includes a glossary
 | --- | --- | --- |
 | **[العربية](ar.md)** | Arabic | [Google Cloud](ar.md#google-cloud) · [Oracle Cloud](ar.md#oracle-cloud) |
 | **[简体中文](zh-Hans.md)** | Chinese (Simplified) | [Google Cloud](zh-Hans.md#google-cloud) · [Oracle Cloud](zh-Hans.md#oracle-cloud) |
+| **[繁體中文](zh-Hant.md)** | Chinese (Traditional) | [Google Cloud](zh-Hant.md#google-cloud) · [Oracle Cloud](zh-Hant.md#oracle-cloud) |
+| **[Nederlands](nl.md)** | Dutch | [Google Cloud](nl.md#google-cloud) · [Oracle Cloud](nl.md#oracle-cloud) |
 | **[English](en.md)** | English | [Google Cloud](en.md#google-cloud) · [Oracle Cloud](en.md#oracle-cloud) |
 | **[Français](fr.md)** | French | [Google Cloud](fr.md#google-cloud) · [Oracle Cloud](fr.md#oracle-cloud) |
+| **[Deutsch](de.md)** | German | [Google Cloud](de.md#google-cloud) · [Oracle Cloud](de.md#oracle-cloud) |
 | **[हिन्दी](hi.md)** | Hindi | [Google Cloud](hi.md#google-cloud) · [Oracle Cloud](hi.md#oracle-cloud) |
+| **[Bahasa Indonesia](id.md)** | Indonesian | [Google Cloud](id.md#google-cloud) · [Oracle Cloud](id.md#oracle-cloud) |
+| **[Italiano](it.md)** | Italian | [Google Cloud](it.md#google-cloud) · [Oracle Cloud](it.md#oracle-cloud) |
+| **[日本語](ja.md)** | Japanese | [Google Cloud](ja.md#google-cloud) · [Oracle Cloud](ja.md#oracle-cloud) |
+| **[한국어](ko.md)** | Korean | [Google Cloud](ko.md#google-cloud) · [Oracle Cloud](ko.md#oracle-cloud) |
+| **[Bahasa Melayu](ms.md)** | Malay | [Google Cloud](ms.md#google-cloud) · [Oracle Cloud](ms.md#oracle-cloud) |
+| **[Polski](pl.md)** | Polish | [Google Cloud](pl.md#google-cloud) · [Oracle Cloud](pl.md#oracle-cloud) |
 | **[Português (Brasil)](../NUVEM.md)** | Portuguese | [Google Cloud](../NUVEM.md#google-cloud) · [Oracle Cloud](../NUVEM.md#oracle-cloud) |
+| **[Русский](ru.md)** | Russian | [Google Cloud](ru.md#google-cloud) · [Oracle Cloud](ru.md#oracle-cloud) |
 | **[Español](es.md)** | Spanish | [Google Cloud](es.md#google-cloud) · [Oracle Cloud](es.md#oracle-cloud) |
+| **[Türkçe](tr.md)** | Turkish | [Google Cloud](tr.md#google-cloud) · [Oracle Cloud](tr.md#oracle-cloud) |
+| **[Українська](uk.md)** | Ukrainian | [Google Cloud](uk.md#google-cloud) · [Oracle Cloud](uk.md#oracle-cloud) |
+| **[Tiếng Việt](vi.md)** | Vietnamese | [Google Cloud](vi.md#google-cloud) · [Oracle Cloud](vi.md#oracle-cloud) |
 
 [Contribuir / Contribute](../../CONTRIBUTING.md) · [Segurança / Security](../../SECURITY.md)

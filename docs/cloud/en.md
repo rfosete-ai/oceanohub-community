@@ -14,7 +14,7 @@ Choose one provider. The VM runs your site and keeps up to 24 releases for one o
 
 **[Compute Engine](https://console.cloud.google.com/compute/instances) → e2-micro · STANDARD · Ubuntu 24.04 LTS · 20 GB `pd-standard` · [IAP](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)**
 
-For E2, start here. Sign up, create a billing-enabled project and enable Compute Engine and IAP. Use one VM in us-central1, us-east1 or us-west1. Leave external IPv4, NAT and load balancing off. Allow SSH on TCP 22 from 35.235.240.0/20 only to this VM and grant the operator IAP tunnel and SSH permissions. An active billing account is required after the trial.
+For E2, start here. Sign up, create a billing-enabled project and enable Compute Engine and IAP. Use one VM in us-central1, us-east1 or us-west1. Leave external IPv4, NAT and load balancing off. Allow SSH on TCP 22 from 35.235.240.0/20 only to this VM and grant the operator IAP tunnel and SSH permissions. An active billing account is required after the trial. The monthly allowance shares one VM’s hours across the account, 30 GB-months of standard storage and 1 GB of outbound data from North America to eligible destinations, excluding China and Australia.
 
 [Free allowances · Google](https://docs.cloud.google.com/free/docs/free-cloud-features) · [IPv4 / IPv6](https://cloud.google.com/vpc/network-pricing) · [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install)
 
@@ -28,17 +28,17 @@ For Arm, sign up and select your home region. Choose an eligible Ubuntu image an
 
 Oracle's AMD E2 Micro can be restricted to a single availability domain. If A1 capacity is tight, leave the fault domain automatic, try a smaller size or another eligible availability domain, or wait. Pay As You Go (PAYG) may change limits and support. It cannot guarantee capacity and can incur charges.
 
-[Free allowances · Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Pay As You Go](https://www.oracle.com/cloud/free/faq/) · [Out of host capacity](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm)
+[Free allowances · Oracle · 1 500 OCPU·h / 9 000 GB·h](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Pay As You Go](https://www.oracle.com/cloud/free/faq/) · [Out of host capacity](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm)
 
 ## 1. Prepare on your computer
 
-Extract the ZIP and run only your provider's block, one command at a time, alongside `hub.mjs`. On Windows use `py` if needed. Save the printed SHA-256. The bundle includes Node.js.
+Extract the ZIP and open a terminal in the folder containing `hub.mjs`. Run only your provider's commands, one at a time. On Windows use `py` if needed. Save the printed SHA-256. The bundle includes Node.js.
 
 [Download ZIP · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Replace `PROJECT_ID`, `VM` and `ZONE` with your project ID, instance name and zone. For Oracle, replace `KEY` with the path to your private SSH key and `HOST` with the server IP.
 
-**Google Cloud**
+**[Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install) · x86_64**
 
 ```sh
 gcloud init
@@ -47,7 +47,7 @@ gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
-**Oracle Cloud**
+**Oracle Cloud · aarch64**
 
 ```sh
 python3 deploy/prepare.py --arch arm64

@@ -1,0 +1,73 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { dirname, resolve, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const read = path => readFileSync(resolve(root, path), 'utf8').replace(/\r\n/g, '\n')
+const files = readdirSync(resolve(root, 'docs/cloud')).filter(f => f.endsWith('.md') && f !== 'README.md')
+const guide = read('docs/NUVEM.md')
+const index = read('docs/cloud/README.md')
+const shell = md => [...md.matchAll(/```sh\n([\s\S]*?)\n```/g)].map(m => m[1])
+const proxy = md => md.match(/```caddyfile\n([\s\S]*?)\n```/)?.[1]
+
+test('o índice lista todos os guias e as duas nuvens', () => {
+  assert(files.includes('en.md'))
+  for (const file of ['../NUVEM.md', ...files]) {
+    for (const fragment of ['', '#google-cloud', '#oracle-cloud']) {
+      assert(index.includes('](' + file + fragment + ')'), file + fragment)
+    }
+  }
+})
+
+test('os guias mantêm os mesmos comandos de instalação e o painel privado', () => {
+  const [arm, x64, oracle, google, hash, setup, , tunnelOracle, tunnelGoogle, caddy, check] = shell(guide)
+  assert.match(arm, /--arch arm64/)
+  assert.match(x64, /--arch x64/)
+  assert.match(oracle, /linux-arm64/)
+  assert.match(google, /linux-x64/)
+  assert.match(google, /--tunnel-through-iap/)
+  assert.match(tunnelGoogle, /--tunnel-through-iap/)
+  for (const tunnel of [tunnelGoogle, tunnelOracle]) {
+    for (const port of [3420, 8080]) assert(tunnel.includes('-L 127.0.0.1:' + port + ':127.0.0.1:' + port))
+  }
+  assert.match(proxy(guide), /reverse_proxy 127\.0\.0\.1:8080/)
+  assert(!proxy(guide).includes('3420'))
+  assert.match(caddy, /caddy validate/)
+  assert.match(check, /--domain/)
+  const expected = ['gcloud init\n' + x64 + '\n' + google, arm + '\n' + oracle, hash, setup, tunnelGoogle, tunnelOracle]
+  for (const file of files) {
+    const doc = read('docs/cloud/' + file)
+    assert.deepEqual(shell(doc), expected, file)
+    assert.equal(proxy(doc), proxy(guide), file)
+    assert.equal((doc.match(/^## [1-5]\. /gm) ?? []).length, 5, file)
+    for (const text of ['us-central1', 'us-east1', 'us-west1', '35.235.240.0/20', 'pd-standard',
+      'VM.Standard.A1.Flex', '1 500 OCPU·h', '9 000 GB·h', 'PAYG',
+      'sudo cat /var/lib/oceanohub/admin.key', 'index.html', 'Nova publicação', 'Ativar',
+      'oceanohub-planner.html', 'https://cloud.google.com/free', 'https://www.oracle.com/cloud/free/']) {
+      assert(doc.includes(text), file + ' — ' + text)
+    }
+    assert.doesNotMatch(doc, /\uFFFD|\u00a7|\bundefined\b|\^/)
+  }
+})
+
+test('links locais, imagens e seções de instalação existem', () => {
+  const paths = ['README.md', 'README.en.md', 'CONTRIBUTING.md', 'docs/NUVEM.md',
+    'docs/cloud/README.md', ...files.map(file => 'docs/cloud/' + file)]
+  for (const file of paths) {
+    const dir = dirname(resolve(root, file))
+    for (const [, path, anchor] of read(file).matchAll(/\]\(([^)#]*)(?:#([^)]+))?\)/g)) {
+      if (/^https?:\/\//.test(path)) continue
+      const dest = path ? resolve(dir, path) : resolve(root, file)
+      const msg = file + ' → ' + path + (anchor ? '#' + anchor : '')
+      assert(dest.startsWith(resolve(root) + sep) && existsSync(dest), msg)
+      if (anchor) {
+        const md = read(dest)
+        const headings = [...md.matchAll(/^#+ (.+)$/gm)].map(m =>
+          m[1].toLowerCase().replace(/[^\p{Letter}\p{Number} _-]/gu, '').replace(/ /g, '-'))
+        assert(md.includes('id="' + anchor + '"') || headings.includes(decodeURIComponent(anchor)), msg)
+      }
+    }
+  }
+})

@@ -14,7 +14,7 @@
 
 **[Compute Engine](https://console.cloud.google.com/compute/instances) → e2-micro · STANDARD · Ubuntu 24.04 LTS · 20 GB `pd-standard` · [IAP](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)**
 
-如需 E2，建议选择 Google。注册后创建已关联结算账户的项目，启用 Compute Engine 和 IAP。在 us-central1、us-east1 或 us-west1 选择一台虚拟机，不分配外部 IPv4，不启用 NAT 或负载均衡。只允许 35.235.240.0/20 通过 TCP 22 访问该虚拟机，为管理员授予 IAP 隧道和 SSH 权限。试用期结束后须保持结算账户有效。
+如需 E2，建议选择 Google。注册后创建已关联结算账户的项目，启用 Compute Engine 和 IAP。在 us-central1、us-east1 或 us-west1 选择一台虚拟机，不分配外部 IPv4，不启用 NAT 或负载均衡。只允许 35.235.240.0/20 通过 TCP 22 访问该虚拟机，为管理员授予 IAP 隧道和 SSH 权限。试用期结束后须保持结算账户有效。共享月度额度为一台虚拟机的运行时数、30 GB·月标准磁盘和 1 GB 从北美发往符合条件目的地的出站流量（不含中国和澳大利亚）。
 
 [免费额度 · Google](https://docs.cloud.google.com/free/docs/free-cloud-features) · [IPv4 / IPv6](https://cloud.google.com/vpc/network-pricing) · [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install)
 
@@ -28,7 +28,7 @@
 
 Oracle 的 E2 Micro 可能仅限一个可用域。若 A1 容量不足，请让系统自动选择故障域，尝试较小规格或主区域内其他符合条件的可用域，或稍后再试。按量付费（PAYG）可能改变配额和支持级别，但不保证有资源，也可能产生费用。
 
-[免费额度 · Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Pay As You Go](https://www.oracle.com/cloud/free/faq/) · [Out of host capacity](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm)
+[免费额度 · Oracle · 1 500 OCPU·h / 9 000 GB·h](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Pay As You Go](https://www.oracle.com/cloud/free/faq/) · [Out of host capacity](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm)
 
 ## 1. 在自己的电脑上准备安装包
 
@@ -38,7 +38,7 @@ Oracle 的 E2 Micro 可能仅限一个可用域。若 A1 容量不足，请让�
 
 将 `PROJECT_ID`、`VM`、`ZONE` 替换为项目 ID、实例名称和可用区。Oracle 用户将 `KEY` 替换为 SSH 私钥路径，将 `HOST` 替换为服务器 IP。
 
-**Google Cloud**
+**[Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install) · x86_64**
 
 ```sh
 gcloud init
@@ -47,7 +47,7 @@ gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
-**Oracle Cloud**
+**Oracle Cloud · aarch64**
 
 ```sh
 python3 deploy/prepare.py --arch arm64

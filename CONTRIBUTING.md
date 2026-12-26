@@ -21,6 +21,14 @@ Veja a [matriz de testes](docs/TESTES.md) para conferir o navegador, o instalado
 
 Inclua um teste de regressão para a falha corrigida. Ao alterar a interface, confira telas pequenas e teclado. Revise as imagens antes do envio e exclua chaves, logs, arquivos de instalação, diretórios de dados e informações de clientes.
 
+## Traduções dos guias de nuvem
+
+Encontre seu idioma no [índice de guias](docs/cloud/README.md). Para propor outro, use o [guia em inglês](docs/cloud/en.md) como modelo e o [guia em português](docs/NUVEM.md) como referência técnica. Preserve os nomes das opções do console, os comandos e o texto original dos botões na primeira coluna. Inclua a tradução no índice e verifique os links com `node --test tools/guides.test.mjs`. Se um provedor mudar a franquia, atualize também o planejador e cite a documentação oficial.
+
+### Help translate the guides
+
+Pick your language in the [cloud guide index](docs/cloud/README.md). For a new language, copy [the English guide](docs/cloud/en.md), keep shell commands and dashboard labels intact, then link it from the index. Check the examples with `node --test tools/guides.test.mjs`. Corrections from native speakers are welcome. You can review the documentation without creating a cloud account.
+
 ## Ideias para começar
 
 - Testar a navegação por teclado e descrever qual controle precisou de mouse.
