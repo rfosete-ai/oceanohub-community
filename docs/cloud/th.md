@@ -1,6 +1,6 @@
 # OceanoHub Community · ไทย
 
-[🌐 Languages](README.md) · [ภาพหน้าจอ](../GALERIA.md) · [MIT](../../LICENSE) · [เครื่องมือวางแผนออฟไลน์ · PT / EN / ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [เครื่องมือวางแผน VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [ภาพหน้าจอ](../GALERIA.md) · [MIT](../../LICENSE) · [เครื่องมือวางแผนออฟไลน์](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
 
 ## โฮสต์เว็บไซต์แบบสแตติกบน VM ขนาดเล็กในคลาวด์
 
@@ -34,7 +34,7 @@ Oracle E2 Micro อาจจำกัดอยู่ใน Availability Domain �
 
 แตกไฟล์ ZIP แล้วเปิดเทอร์มินัลในโฟลเดอร์ที่มี `hub.mjs` รันเฉพาะคำสั่งของผู้ให้บริการที่เลือกทีละบรรทัด Windows ใช้ `py` ได้ จดค่า SHA-256 ที่แสดง แพ็กเกจรวม Node.js แล้ว
 
-[ดาวน์โหลด ZIP · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ดาวน์โหลด ZIP · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 แทน `PROJECT_ID`, `VM` และ `ZONE` ด้วยรหัสโปรเจกต์ ชื่ออินสแตนซ์ และโซน สำหรับ Oracle ใช้พาธกุญแจ SSH ส่วนตัวแทน `KEY` และ IP เซิร์ฟเวอร์แทน `HOST`
 
@@ -43,7 +43,7 @@ Oracle E2 Micro อาจจำกัดอยู่ใน Availability Domain �
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +51,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +61,14 @@ ssh -i "KEY" ubuntu@HOST
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 หาก SHA-256 ต่างจากค่าบนคอมพิวเตอร์ให้หยุด หากตรงกัน ให้ติดตั้งในไดเรกทอรีใหม่และตรวจว่าขึ้น **OK**
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -99,10 +99,13 @@ ssh -i "KEY" -N -L 127.0.0.1:3420:127.0.0.1:3420 -L 127.0.0.1:8080:127.0.0.1:808
 
 | Português (Brasil) | ไทย |
 | --- | --- |
-| Nova publicação | เผยแพร่เวอร์ชันใหม่ |
+| Nova publicação | เผยแพร่รุ่นใหม่ |
 | Abrir site | เปิดเว็บไซต์ |
-| Ativar | เปิดใช้เวอร์ชันที่บันทึกไว้ |
+| Ativar | เปิดใช้งาน |
 | Domínio e HTTPS | โดเมนและ HTTPS |
+| Planejador de VM | เครื่องมือวางแผน VM |
+| Idioma | ภาษา |
+| Automático | อัตโนมัติ |
 
 <a id="https"></a>
 

@@ -1,6 +1,6 @@
 # OceanoHub Community · Русский
 
-[🌐 Languages](README.md) · [Снимки экрана](../GALERIA.md) · [MIT](../../LICENSE) · [Офлайн-калькулятор · PT / EN / ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Планировщик ВМ](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Снимки экрана](../GALERIA.md) · [MIT](../../LICENSE) · [Офлайн-калькулятор](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
 
 ## Статический сайт на небольшой облачной ВМ
 
@@ -34,7 +34,7 @@ E2 Micro в Oracle бывает доступна только в одном до
 
 Распакуйте ZIP и откройте терминал в каталоге с `hub.mjs`. Выполняйте по одной команде только для своего провайдера. В Windows можно использовать `py`. Сохраните выведенный SHA-256. В пакет входит Node.js.
 
-[Скачать ZIP · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Скачать ZIP · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Замените `PROJECT_ID`, `VM` и `ZONE` идентификатором проекта, именем ВМ и зоной. В Oracle укажите вместо `KEY` путь к закрытому ключу SSH, вместо `HOST` — IP сервера.
 
@@ -43,7 +43,7 @@ E2 Micro в Oracle бывает доступна только в одном до
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +51,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +61,14 @@ ssh -i "KEY" ubuntu@HOST
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 Если SHA-256 отличается от значения на компьютере, остановитесь. Если совпадает, установите в новый каталог и проверьте наличие **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -101,8 +101,11 @@ ssh -i "KEY" -N -L 127.0.0.1:3420:127.0.0.1:3420 -L 127.0.0.1:8080:127.0.0.1:808
 | --- | --- |
 | Nova publicação | Новая публикация |
 | Abrir site | Открыть сайт |
-| Ativar | Активировать сохранённую версию |
+| Ativar | Активировать |
 | Domínio e HTTPS | Домен и HTTPS |
+| Planejador de VM | Планировщик ВМ |
+| Idioma | Язык |
+| Automático | Автоматически |
 
 <a id="https"></a>
 

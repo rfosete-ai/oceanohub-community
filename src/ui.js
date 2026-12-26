@@ -1,30 +1,77 @@
 import { caddyfile } from './domain.mjs'
+import { bindLanguage, guidePath } from './language.mjs'
 const $=s=>document.querySelector(s)
+const dialog=$('dialog'),form=$('form'),folder=$('#folder')
+const cache=new Map([[document.documentElement.lang,JSON.parse($('#dictionary').content.textContent)]])
+let locale=document.documentElement.lang, messages=cache.get(locale)
+let command,id,errorCode='',copyStatus='',localMode=true,reading,lastUpdate,offline=false
+
+async function load(code){
+  if(cache.has(code)) return cache.get(code)
+  const response=await fetch('/lang/'+code+'.json',{signal:AbortSignal.timeout(10000)})
+  if(!response.ok) throw Error()
+  const result=await response.json()
+  if(!Object.keys(messages).every(key=>typeof result[key]==='string')) throw Error()
+  cache.set(code,result)
+  return result
+}
+function paint(code,copy){
+  locale=code
+  messages=copy
+  $('#language-error').textContent=''
+  $('#chosen').textContent=$('#lang').value==='auto'?code:''
+  for(const element of document.querySelectorAll('[data-t]')) element.textContent=copy[element.dataset.t]
+  for(const element of document.querySelectorAll('[data-label]')){
+    const {label,id}=element.dataset
+    element.setAttribute('aria-label',copy[label]+(id?' '+id:''))
+  }
+  const date=new Intl.DateTimeFormat(code,{dateStyle:'short',timeStyle:'short',timeZone:'UTC'})
+  for(const time of document.querySelectorAll('time')) time.textContent=date.format(new Date(time.dateTime))
+  for(const el of document.querySelectorAll('[data-count]')) el.textContent=number(+el.dataset.count)
+  $('#install-guide').href='https://github.com/rfosete-ai/oceanohub-community/blob/main/docs/'+guidePath(code)
+  document.title=($('#dominio').hidden?copy.overview:copy.domain)+' · OceanoHub'
+  drawMetrics()
+  snippet(localMode,true)
+  if(dialog.open) drawDialog()
+}
+const number=(value,options)=>new Intl.NumberFormat(locale,options).format(value)
+const isolate=text=>'\u2068'+text+'\u2069'
 function format(n){
-  if(n>=1073741824) return (n/1073741824).toFixed(1)+' GiB'
-  if(n>=1048576) return Math.round(n/1048576)+' MiB'
-  return n>=1024?(n/1024).toFixed(1)+' KiB':n+' B'
+  const scale=n>=1073741824?3:n>=1048576?2:n>=1024?1:0
+  return isolate(number(n/1024**scale,{maximumFractionDigits:scale%2})+' '+['B','KiB','MiB','GiB'][scale])
 }
 function meter(k,n,caption){
   const card=$('#'+k)
-  card.querySelector('strong').textContent=n===null?'—':Math.round(n)+'%'
+  card.querySelector('strong').textContent=n===null?'—':number(n/100,{style:'percent'})
   card.querySelector('progress').value=n??0
-  card.querySelector('span').textContent=caption
+  const sub=card.querySelector('.caption')
+  sub.dir=n===null?'auto':'ltr'
+  sub.textContent=caption
+}
+function drawMetrics(){
+  $('#fresh').textContent=offline?messages.offline:!reading?messages.loading:'● '+messages.updated+' · '+lastUpdate.toLocaleTimeString(locale)
+  if(!reading){
+    for(const element of document.querySelectorAll('.caption')) element.textContent=messages.waiting
+    return
+  }
+  const m=reading
+  meter('cpu',m.cpu,m.cpu===null?messages.waiting:m.arch+' · '+m.os)
+  meter('ram',100*m.ram/m.memory,format(m.ram)+' / '+format(m.memory))
+  meter('disk',100*m.disk/m.capacity,format(m.disk)+' / '+format(m.capacity))
+  const time=[Math.floor(m.uptime/3600),Math.floor(m.uptime%3600/60),m.uptime%60]
+    .map(n=>number(n,{minimumIntegerDigits:2,useGrouping:false})).join(':')
+  $('#machine').textContent='Node '+m.node+'  ·  '+messages.process+' '+format(m.rss)+'  ·  '+messages.uptime+' '+isolate(time)
 }
 async function sample(){
   try{
-    const m=await (await fetch('/metrics',{signal:AbortSignal.timeout(4000)})).json()
-    meter('cpu',m.cpu,m.cpu===null?'Aguardando a segunda amostra':m.arch+' · '+m.os)
-    meter('ram',100*m.ram/m.memory,format(m.ram)+' de '+format(m.memory))
-    meter('disk',100*m.disk/m.capacity,format(m.disk)+' de '+format(m.capacity))
-    $('#machine').textContent='Node '+m.node+'  ·  Processo '+format(m.rss)+'  ·  Ativo há '+Math.floor(m.uptime/3600)+'h '+Math.floor(m.uptime%3600/60)+'min'
-    $('#fresh').textContent='● Atualizado às '+new Date().toLocaleTimeString('pt-BR')
-  }catch{$('#fresh').textContent='Sem conexão · dados anteriores'}
+    const res=await fetch('/metrics',{signal:AbortSignal.timeout(4000)})
+    if(!res.ok) throw Error()
+    reading=await res.json()
+    lastUpdate=new Date()
+    offline=false
+  }catch{offline=true}
+  drawMetrics()
 }
-sample()
-setInterval(sample,5000)
-const dialog=$('dialog'),form=$('form'),folder=$('#folder')
-let command,id
 function navigate(){
   const hash=location.hash||'#resumo'
   document.querySelectorAll('nav a').forEach(a=>{
@@ -34,92 +81,111 @@ function navigate(){
   })
   $('#resumo').hidden=hash==='#dominio'
   $('#dominio').hidden=hash!=='#dominio'
-  document.title=(hash==='#dominio'?'Domínio e HTTPS':'Visão geral')+' · OceanoHub'
+  document.title=(hash==='#dominio'?messages.domain:messages.overview)+' · OceanoHub'
   if(hash==='#guia') $('#guia').open=true
   if(['#guia','#versoes','#servidor'].includes(hash)) $(hash).scrollIntoView()
   else window.scrollTo(0,0)
 }
-navigate()
 window.addEventListener('hashchange',navigate)
 $('#reload').onclick=()=>location.reload()
-function snippet(local){
+function snippet(local,repaint=false){
+  localMode=local
   $('#steps-local').hidden=!local
   $('#steps-public').hidden=local
   $('#choose-local').setAttribute('aria-pressed',String(local))
   $('#choose-public').setAttribute('aria-pressed',String(!local))
-  $('#scope').textContent=local?'O teste usa localhost. Nenhuma alteração de DNS ou de confiança do sistema.':'Revise o bloco antes de usá-lo em /etc/caddy/Caddyfile. O endereço digitado fica neste navegador.'
-  $('#caption').textContent=local?'Terminal':'Caddyfile'
-  $('#copy-info').textContent=$('#host-error').textContent=''
+  $('#scope').textContent=local?messages.testScope:messages.publicScope
+  $('#caption').textContent=local?messages.copyCommand:'Caddyfile'
+  if(!repaint) copyStatus=''
+  $('#copy-info').textContent=messages[copyStatus]||''
+  $('#host-error').textContent=''
   $('#copy').disabled=false
   $('#host').removeAttribute('aria-invalid')
   try{
+    $('#snippet').dir='ltr'
     $('#snippet').textContent=local?'python3 deploy/local_https.py':caddyfile($('#host').value)
-  }catch(err){
+  }catch{
     $('#copy').disabled=true
-    $('#snippet').textContent='Informe um domínio válido para gerar o bloco.'
+    $('#snippet').dir='auto'
+    $('#snippet').textContent=$('#host').value?'—':messages.invalidHost
     if($('#host').value){
-      $('#host-error').textContent=err.message
+      $('#host-error').textContent=messages.invalidHost
       $('#host').setAttribute('aria-invalid','true')
     }
   }
 }
-snippet(true)
 $('#choose-local').onclick=()=>snippet(true)
 $('#choose-public').onclick=()=>{snippet(false);$('#host').focus()}
 $('#host').oninput=()=>snippet(false)
 $('#copy').onclick=async()=>{
   try{
     await navigator.clipboard.writeText($('#snippet').textContent)
-    $('#copy-info').textContent='Copiado.'
-  }catch{
-    $('#copy-info').textContent='Selecione e copie o texto acima.'
-  }
+    copyStatus='copied'
+  }catch{copyStatus='manualCopy'}
+  $('#copy-info').textContent=messages[copyStatus]
 }
 $('#cancel').onclick=()=>dialog.close()
-dialog.onclose=()=>{form.reset();$('output').textContent='';$('#error').textContent=''}
-for(const button of document.querySelectorAll('[data-action]'))button.onclick=()=>{
-  command=button.dataset.action
-  id=button.dataset.id
+dialog.onclose=()=>{form.reset();errorCode='';$('output').textContent='';$('#error').textContent=''}
+function drawDialog(){
   const upload=command==='upload'
   $('#upload').hidden=!upload
   folder.required=$('#version').required=upload
-  $('#title').textContent=upload?'Nova publicação':(command==='activate'?'Ativar ':'Excluir ')+id
-  $('#hint').textContent=upload?'A pasta será publicada imediatamente. Confira se contém apenas arquivos públicos.':command==='activate'?'Os visitantes passarão a ver esta versão.':'A exclusão desta versão é definitiva.'
-  $('#confirm').textContent=upload?'Publicar':command==='activate'?'Ativar':'Excluir'
+  $('#title').textContent=upload?messages.new:messages[command]+' '+isolate(id)
+  $('#hint').textContent=messages[command+'Hint']
+  $('#confirm').textContent=upload?messages.publish:messages[command]
+  $('#error').textContent=messages[errorCode]||''
+  drawFiles()
+}
+for(const button of document.querySelectorAll('[data-action]')) button.onclick=()=>{
+  command=button.dataset.action
+  id=button.dataset.id
+  drawDialog()
   dialog.showModal()
 }
 const selected=()=>Array.from(folder.files,f=>({path:f.webkitRelativePath.split('/').slice(1).join('/'),file:f}))
-folder.onchange=()=>{
+function drawFiles(){
   const files=selected()
-  $('output').textContent=files.length+(files.length===1?' arquivo · ':' arquivos · ')+format(files.reduce((n,f)=>n+f.file.size,0))+'\n'+files.slice(0,1000).map(f=>f.path).join('\n')
+  $('output').textContent=!files.length?'':messages.files+' · '+number(files.length)+' · '+format(files.reduce((n,f)=>n+f.file.size,0))+'\n'+files.slice(0,1000).map(f=>isolate(f.path)).join('\n')
 }
+folder.onchange=drawFiles
 form.onsubmit=async e=>{
   e.preventDefault()
   $('#confirm').disabled=true
   $('#cancel').disabled=true
   dialog.oncancel=e=>e.preventDefault()
+  errorCode=''
   $('#error').textContent=''
   try{
+    if(!$('#key').value.trim()) throw Error('badKey')
     const data={command,id}
     if(command==='upload'){
+      if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test($('#version').value)) throw Error('badId')
       const list=selected()
-      if(!list.some(f=>f.path==='index.html')) throw Error('A pasta precisa ter index.html na raiz.')
-      if(list.length>1000||list.reduce((s,f)=>s+f.file.size,0)>8388608) throw Error('Limite de 8 MiB e 1.000 arquivos.')
+      if(!list.some(f=>f.path==='index.html')) throw Error('missingIndex')
+      if(list.length>1000||list.reduce((s,f)=>s+f.file.size,0)>8388608) throw Error('fileLimit')
       data.id=$('#version').value
       data.files=[]
       for(const {path,file} of list){
         const contentBase64=await new Promise((ok,fail)=>{
           const reader=new FileReader()
           reader.onload=()=>ok(reader.result.split(',')[1])
-          reader.onerror=()=>fail(Error('Falha ao ler arquivo'))
+          reader.onerror=()=>fail(Error('fileRead'))
           reader.readAsDataURL(file)
         })
         data.files.push({path,contentBase64})
       }
     }
     const response=await fetch('/change',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+$('#key').value.trim()},body:JSON.stringify(data)})
-    if(!response.ok) throw Error(await response.text())
+    if(!response.ok) throw Error(response.headers.get('X-Oceano-Error')||'failed')
     location.reload()
-  }catch(err){$('#error').textContent=err.message}
+  }catch(err){
+    errorCode=Object.hasOwn(messages,err.message)?err.message:'failed'
+    $('#error').textContent=messages[errorCode]
+  }
   finally{$('#confirm').disabled=false;$('#cancel').disabled=false;dialog.oncancel=null;$('#key').value=''}
 }
+
+navigate()
+bindLanguage($('#lang'),load,paint,()=>{ $('#language-error').textContent=messages.failed })
+sample()
+setInterval(sample,5000)

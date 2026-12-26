@@ -1,8 +1,14 @@
-# Como verificar a edição 0.3.0
+# Como verificar a edição 0.4.0
 
 [Voltar ao início](../README.md) · [Galeria](GALERIA.md) · [Instalação](NUVEM.md)
 
-## O que foi validado
+## Validação da versão 0.4.0
+
+No Windows 11 rodamos as suítes de Node.js e Python e os testes de interface no Chrome com perfil temporário e isolamento do navegador ativado. Conferimos as 41 opções de 40 idiomas, incluindo chinês simplificado e tradicional. A verificação cobre troca manual, detecção automática, escrita da direita para a esquerda, telas estreitas, persistência entre abas, armazenamento bloqueado, uso offline, limites dos dois provedores e exportação do JSON.
+
+As verificações comparam os textos da interface com os catálogos e os guias. Contribuições de falantes nativos são bem-vindas para aprimorar a redação. As estimativas do planejador usam dados de exemplo, sem criar recursos na nuvem.
+
+## Laboratório anterior da versão 0.3.0
 
 O laboratório usou duas máquinas virtuais locais emuladas com QEMU. Cada uma recebeu uma imagem Ubuntu Server minimal 24.04.5 LTS, uma CPU virtual, disco virtual de 6 GiB, um pacote offline do OceanoHub com Node.js 24.24.0 e o Caddy 2.11.9.
 
@@ -35,7 +41,9 @@ Os testes usam pastas temporárias. A suíte Python simula operações privilegi
 O teste opcional usa o pacote `playwright` disponível no ambiente de desenvolvimento e um navegador Chromium já instalado. O servidor de demonstração usa uma porta efêmera, um perfil descartável e uma chave temporária. Os testes foram executados no Windows 11 com Chrome nas larguras de 320, 390, 768, 1.024 e 1.320 pixels.
 
 ```sh
-OCEANO_BROWSER=/caminho/do/navegador node tools/verify-ui.cjs
+export OCEANO_BROWSER=/caminho/do/navegador
+node tools/verify-ui.cjs
+node tools/verify-languages.cjs
 ```
 
 No PowerShell, use o caminho do seu executável.
@@ -43,9 +51,10 @@ No PowerShell, use o caminho do seu executável.
 ```powershell
 $env:OCEANO_BROWSER = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 node tools/verify-ui.cjs
+node tools/verify-languages.cjs
 ```
 
-A execução normal consulta as métricas do processo local. Acrescente `--screenshots` somente para atualizar as imagens em `docs/` com dados de exemplo. O script valida que o campo da chave está vazio antes de salvar as imagens.
+A execução normal consulta as métricas do processo local. Acrescente `--screenshots` a `node tools/verify-ui.cjs` somente para atualizar as imagens em `docs/` com dados de exemplo. O script valida que o campo da chave está vazio antes de salvar as imagens.
 
 ## Serviço e HTTPS
 

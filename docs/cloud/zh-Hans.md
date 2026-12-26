@@ -1,6 +1,6 @@
 # OceanoHub Community · 简体中文
 
-[🌐 Languages](README.md) · [界面截图](../GALERIA.md) · [MIT](../../LICENSE) · [离线规划工具 · PT / EN / ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [虚拟机规划器](https://oceanohub.com/apps/oceanohub-community/planejador/) · [界面截图](../GALERIA.md) · [MIT](../../LICENSE) · [离线规划工具](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
 
 ## 在云端小型虚拟机上托管静态网站
 
@@ -34,7 +34,7 @@ Oracle 的 E2 Micro 可能仅限一个可用域。若 A1 容量不足，请让�
 
 解压 ZIP，在包含 `hub.mjs` 的目录打开终端。逐行运行所选服务商对应的命令。Windows 可用 `py`。保存输出的 SHA-256。安装包内含 Node.js。
 
-[下载 ZIP · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[下载 ZIP · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 将 `PROJECT_ID`、`VM`、`ZONE` 替换为项目 ID、实例名称和可用区。Oracle 用户将 `KEY` 替换为 SSH 私钥路径，将 `HOST` 替换为服务器 IP。
 
@@ -43,7 +43,7 @@ Oracle 的 E2 Micro 可能仅限一个可用域。若 A1 容量不足，请让�
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +51,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +61,14 @@ ssh -i "KEY" ubuntu@HOST
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 若 SHA-256 与电脑上的值不同，请停止。若一致，请在新目录中安装，并确认输出 **OK**。
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -99,10 +99,13 @@ ssh -i "KEY" -N -L 127.0.0.1:3420:127.0.0.1:3420 -L 127.0.0.1:8080:127.0.0.1:808
 
 | Português (Brasil) | 简体中文 |
 | --- | --- |
-| Nova publicação | 新建发布 |
+| Nova publicação | 发布新版本 |
 | Abrir site | 打开网站 |
-| Ativar | 激活已保存的版本 |
-| Domínio e HTTPS | 域名与 HTTPS |
+| Ativar | 启用 |
+| Domínio e HTTPS | 域名和 HTTPS |
+| Planejador de VM | 虚拟机规划器 |
+| Idioma | 语言 |
+| Automático | 自动 |
 
 <a id="https"></a>
 

@@ -1,6 +1,6 @@
 # OceanoHub Community · Deutsch
 
-[🌐 Languages](README.md) · [Bildschirmfotos](../GALERIA.md) · [MIT](../../LICENSE) · [Offline-Planer · PT / EN / ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM-Planer](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Bildschirmfotos](../GALERIA.md) · [MIT](../../LICENSE) · [Offline-Planer](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
 
 ## Eine statische Website auf einer kleinen Cloud-VM betreiben
 
@@ -34,7 +34,7 @@ Oracles E2 Micro steht unter Umständen nur in einer Verfügbarkeitsdomain zur V
 
 Entpacke die ZIP-Datei und öffne ein Terminal im Ordner mit `hub.mjs`. Führe nur die Befehle deines Anbieters einzeln aus. Unter Windows kannst du `py` verwenden. Notiere die SHA-256-Prüfsumme. Das Paket enthält Node.js.
 
-[ZIP herunterladen · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP herunterladen · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Ersetze `PROJECT_ID`, `VM` und `ZONE` durch Projekt-ID, Instanznamen und Zone. Bei Oracle steht `KEY` für den Pfad zum privaten SSH-Schlüssel und `HOST` für die Server-IP.
 
@@ -43,7 +43,7 @@ Ersetze `PROJECT_ID`, `VM` und `ZONE` durch Projekt-ID, Instanznamen und Zone. B
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +51,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +61,14 @@ Prüfe Architektur und Datei in der SSH-Sitzung.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 Bei abweichender SHA-256-Prüfsumme brich ab. Stimmen die Werte überein, installiere in einem neuen Ordner und achte auf **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -99,10 +99,13 @@ Lies den Schreibschlüssel im privaten SSH-Terminal mit `sudo cat /var/lib/ocean
 
 | Português (Brasil) | Deutsch |
 | --- | --- |
-| Nova publicação | Neue Version veröffentlichen |
+| Nova publicação | Neue Version |
 | Abrir site | Website öffnen |
-| Ativar | Gespeicherte Version aktivieren |
+| Ativar | Aktivieren |
 | Domínio e HTTPS | Domain und HTTPS |
+| Planejador de VM | VM-Planer |
+| Idioma | Sprache |
+| Automático | Automatisch |
 
 <a id="https"></a>
 

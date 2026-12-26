@@ -1,6 +1,6 @@
 # OceanoHub Community · 日本語
 
-[🌐 Languages](README.md) · [画面例](../GALERIA.md) · [MIT](../../LICENSE) · [オフライン計算ツール · PT / EN / ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM プランナー](https://oceanohub.com/apps/oceanohub-community/planejador/) · [画面例](../GALERIA.md) · [MIT](../../LICENSE) · [オフライン計算ツール](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
 
 ## 小さなクラウド VM で静的サイトを公開する
 
@@ -34,7 +34,7 @@ Oracle の E2 Micro は利用可能な可用性ドメインが 1 つに限られ
 
 ZIP を展開し、`hub.mjs` があるフォルダーで端末を開きます。選んだ事業者のコマンドだけを 1 行ずつ実行します。Windows では必要に応じて `py` を使います。表示された SHA-256 を控えてください。パッケージには Node.js が含まれます。
 
-[ZIP をダウンロード · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP をダウンロード · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 `PROJECT_ID`、`VM`、`ZONE` をプロジェクト ID、インスタンス名、ゾーンに置き換えます。Oracle では `KEY` に SSH 秘密鍵のパス、`HOST` にサーバーの IP を指定します。
 
@@ -43,7 +43,7 @@ ZIP を展開し、`hub.mjs` があるフォルダーで端末を開きます。
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +51,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +61,14 @@ SSH セッションで CPU アーキテクチャと転送したファイルを�
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 SHA-256 が手元の値と違う場合は中止します。一致したら新しいディレクトリにインストールし、**OK** を確認します。
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -101,8 +101,11 @@ ssh -i "KEY" -N -L 127.0.0.1:3420:127.0.0.1:3420 -L 127.0.0.1:8080:127.0.0.1:808
 | --- | --- |
 | Nova publicação | 新しい版を公開 |
 | Abrir site | サイトを開く |
-| Ativar | 保存済みの版を有効化 |
+| Ativar | 有効化 |
 | Domínio e HTTPS | ドメインと HTTPS |
+| Planejador de VM | VM プランナー |
+| Idioma | 言語 |
+| Automático | 自動 |
 
 <a id="https"></a>
 

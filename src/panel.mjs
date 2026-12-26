@@ -1,3 +1,4 @@
+import { direction } from './language.mjs'
 import pkg from '../package.json' with {type:'json'}
 
 const paths={
@@ -15,77 +16,86 @@ const paths={
   trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7'
 }
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`
-export function render(list){
+
+const escape=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+export function render(list,code,copy){
   for(const r of list) if(!/^[A-Za-z0-9_-]+$/.test(r.releaseId)) throw Error()
+  const t=k=>`<span data-t="${k}">${escape(copy[k])}</span>`
+  const label=k=>`data-label="${k}" aria-label="${escape(copy[k])}"`
+  const open=`<a href="http://127.0.0.1:8080" target="_blank" rel="noreferrer">${t('open')} ${icon('out')}</a>`
   const live=list.find(r=>r.status==='active')
   const rows=list.map(r=>{
-    const active=r===live,id=r.releaseId
-    return `<tr><td><strong>${id}</strong></td><td><span class="pill ${active?'green':''}">${active?'● Ativa':'Guardada'}</span></td>
-    <td>${new Date(r.createdAt).toISOString().slice(0,16).replace('T',' ')}</td><td>${Number(r.totalFiles)}</td>
-    <td>${active?'<a href="http://127.0.0.1:8080" target="_blank" rel="noreferrer">Abrir site '+icon('out')+'</a>':
-    '<button data-action="activate" data-id="'+id+'">Ativar</button> <button aria-label="Excluir '+id+'" data-action="remove" data-id="'+id+'">'+icon('trash')+'</button>'}</td></tr>`
+    const active=r===live,id=r.releaseId,stamp=new Date(r.createdAt).toISOString()
+    const controls=`<button data-action="activate" data-id="${id}">${t('activate')}</button>
+      <button data-label="remove" aria-label="${escape(copy.remove)} ${id}" data-action="remove" data-id="${id}">${icon('trash')}</button>`
+    return `<tr><td><strong dir="ltr">${id}</strong></td><td><span class="pill ${active?'green':''}">${active?'● ':''}${t(active?'active':'saved')}</span></td>
+      <td><time datetime="${stamp}">${stamp.slice(0,16).replace('T',' ')}</time></td><td><span class="file-label">${t('files')} · </span><bdi data-count="${Number(r.totalFiles)}">${Number(r.totalFiles)}</bdi></td>
+      <td>${active?open:controls}</td></tr>`
   }).join('')
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>OceanoHub · Community</title><link rel="stylesheet" href="/ui.css"><script type="module" src="/ui.js"></script></head>
-  <body><aside><div class="logo"><svg viewBox="0 0 40 40"><path d="M3 16Q9 4 20 12T37 9M3 24Q9 12 20 20T37 17M3 32Q9 20 20 28T37 25"/></svg>OceanoHub</div>
-  <small>COMMUNITY · ${pkg.version}</small>
-  <nav aria-label="Seções"><a href="#resumo">${icon('grid')}Visão geral</a><a href="#versoes">${icon('stack')}Publicações</a><a href="#servidor">${icon('cpu')}Servidor</a><a href="#dominio">${icon('lock')}Domínio e HTTPS</a><a href="#guia">${icon('book')}Guia rápido</a></nav>
-  <footer>Instalação própria<br>1 servidor · 1 site</footer></aside>
-  <main><div id="resumo"><header><div><small>MEU ESPAÇO / SITE LOCAL</small><h1>Visão geral</h1></div>
-  <button class="primary" data-action="upload">${icon('plus')}Nova publicação</button></header>
-  <section class="hero"><div class="symbol">${icon('globe')}</div><div><small>VERSÃO EM PRODUÇÃO</small><h2>${live?.releaseId??'Nenhuma publicação'}</h2>
-  ${live?'<a href="http://127.0.0.1:8080" target="_blank" rel="noreferrer">Abrir site '+icon('out')+'</a>':'Escolha uma pasta com index.html.'}</div>
+  function step(title,description){
+    return `<li><strong>${t(title)}</strong><p>${t(description)}</p></li>`
+  }
+  const links=[['#resumo','grid','overview'],['#versoes','stack','releases'],['#servidor','cpu','server'],
+    ['#dominio','lock','domain'],['/planner','globe','planner'],['#guia','book','guide']]
+  return `<!doctype html><html lang="${code}" dir="${direction(code)}"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>${escape(copy.overview)} · OceanoHub</title><link rel="stylesheet" href="/ui.css"><script type="module" src="/ui.js"></script></head>
+  <body><template id="dictionary">${escape(JSON.stringify(copy))}</template>
+  <aside><div class="identity"><div class="logo" dir="ltr"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 16Q9 4 20 12T37 9M3 24Q9 12 20 20T37 17M3 32Q9 20 20 28T37 25"/></svg>OceanoHub</div>
+  <small dir="ltr">COMMUNITY · ${pkg.version}</small></div>
+  <nav>${links.map(([href,pic,k])=>`<a href="${href}">${icon(pic)}${t(k)}</a>`).join('')}</nav>
+  <div class="preferences"><label for="lang">${icon('globe')} ${t('language')}<bdi id="chosen"></bdi></label>
+  <select id="lang" aria-label="${escape(copy.language)}"><option value="auto">${escape(copy.auto)}</option></select>
+  <p id="language-error" role="alert"></p></div>
+  <footer><a href="https://oceanohub.com/" dir="ltr" target="_blank" rel="noreferrer">oceanohub.com ${icon('out')}</a></footer></aside>
+  <main><div id="resumo"><header><div><small>${t('hosting')}</small><h1>${t('overview')}</h1></div>
+  <button class="primary" data-action="upload">${icon('plus')}${t('new')}</button></header>
+  <section class="hero"><div class="symbol">${icon('globe')}</div><div><small>${t('live')}</small>
+  <h2>${live?'<bdi dir="ltr">'+live.releaseId+'</bdi>':t('empty')}</h2>${live?open:t('guidePublish')}</div>
   <div class="waves"></div></section>
-  <section id="servidor"><div class="heading"><h2>Recursos do servidor</h2><span id="fresh" role="status">Consultando…</span></div>
-  <div class="cards">${[['cpu','Processador'],['ram','Memória RAM'],['disk','Disco']].map(([k,v])=>`<article id="${k}"><div>${icon(k)}${v}</div><strong>—</strong><progress max="100" value="0" aria-label="${v}"></progress><span>Coletando dados</span></article>`).join('')}</div>
+  <section id="servidor"><div class="heading"><h2>${t('resources')}</h2><span id="fresh">${t('loading')}</span></div>
+  <div class="cards">${[['cpu','cpu'],['ram','memory'],['disk','disk']].map(([k,v])=>`<article id="${k}"><div>${icon(k)}${t(v)}</div><strong>—</strong><progress max="100" value="0" ${label(v)}></progress><span class="caption">${t('waiting')}</span></article>`).join('')}</div>
   <p id="machine"></p></section>
-  <section id="versoes"><div class="heading"><h2>Publicações <span class="pill">${list.length} / 24</span></h2><button id="reload">${icon('refresh')}Atualizar</button></div>
-  <div class="table"><table><thead><tr><th>Versão</th><th>Estado</th><th>Publicação · UTC</th><th>Arquivos</th><th>Ações</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Nenhuma versão. Publique a pasta example para começar.</td></tr>'}</tbody></table></div></section>
-  <details id="guia"><summary>Guia rápido</summary><p>Selecione a pasta pública do site, confira os arquivos e informe a chave de administração. Use apenas conteúdo que possa ficar público. Limite de 1.000 arquivos e 8 MiB.</p>
-  <p>Para recuperar uma versão, clique em Ativar. A versão anterior continua guardada. Para liberar espaço, exclua somente versões que não precisará recuperar.</p>
-  <p>Na demonstração, abra <code>.oceano-demo/admin.key</code>. No servidor instalado, use <code>sudo cat /var/lib/oceanohub/admin.key</code>. Em desenvolvimento, gere a chave uma vez com <code>node hub.mjs key</code>.</p></details></div>
+  <section id="versoes"><div class="heading"><h2>${t('releases')} <span class="pill" dir="ltr"><bdi data-count="${list.length}">${list.length}</bdi> / <bdi data-count="24">24</bdi></span></h2>
+  <button id="reload">${icon('refresh')}${t('reload')}</button></div>
+  <div class="table"><table><thead><tr><th>${t('version')}</th><th>${t('status')}</th><th>${t('published')} · UTC</th><th>${t('files')}</th><th>${t('actions')}</th></tr></thead>
+  <tbody>${rows||'<tr><td colspan="5">'+t('empty')+'</td></tr>'}</tbody></table></div></section>
+  <details id="guia"><summary>${t('guide')}</summary><p>${t('guidePublish')} ${t('fileLimit')}</p>
+  <p>${t('guideUndo')}</p>
+  <p>${t('demo')} · <code>.oceano-demo/admin.key</code><br>
+  ${t('installed')} · <code>sudo cat /var/lib/oceanohub/admin.key</code><br>
+  ${t('development')} · <code>node hub.mjs key</code></p>
+  <p><a id="install-guide" target="_blank" rel="noreferrer">${t('installGuide')} ${icon('out')}</a> · <a href="https://oceanohub.com/" target="_blank" rel="noreferrer" dir="ltr">OceanoHub ${icon('out')}</a></p></details></div>
   <div id="dominio" hidden>
-    <header><div><small>MEU ESPAÇO / CONFIGURAÇÃO</small><h1>Domínio e HTTPS</h1></div>
-      <a href="#resumo">Voltar ao painel</a></header>
-    <section class="hero"><div class="symbol">${icon('lock')}</div><div><small>ACESSO AO SITE</small>
-      <h2>Uma entrada segura para o seu site</h2>
-      <p>O Caddy encaminha visitas ao site na porta 8080.<br>O painel fica privado na porta 3420.</p></div><div class="waves"></div></section>
-    <div class="modes" role="group" aria-label="Ambiente">
-      <button id="choose-local" aria-pressed="true">Teste local</button>
-      <button id="choose-public" aria-pressed="false">Domínio próprio</button>
+    <header><div><small>${t('hosting')}</small><h1>${t('domain')}</h1></div>
+      <a href="#resumo">${t('back')}</a></header>
+    <section class="hero"><div class="symbol">${icon('lock')}</div><div>
+      <h2>${t('safe')}</h2><p>${t('proxy')}</p></div><div class="waves"></div></section>
+    <div class="modes" role="group" ${label('environment')}>
+      <button id="choose-local" aria-pressed="true">${t('local')}</button>
+      <button id="choose-public" aria-pressed="false">${t('own')}</button>
     </div>
     <section class="setup">
       <div id="steps-local">
-        <h2>Teste no seu computador</h2>
-        <ol>
-          <li><strong>Prepare o ambiente</strong><p>Use Python 3 e Caddy 2. Mantenha o painel em execução e um site publicado.</p></li>
-          <li><strong>Copie o comando</strong><p>Na pasta do projeto, use outro terminal. No Windows, troque python3 por py se necessário.</p></li>
-          <li><strong>Confira o resultado</strong><p>O teste verifica o certificado, o redirecionamento e o conteúdo. As portas temporárias são fechadas ao terminar.</p></li>
-        </ol>
+        <h2>${t('local')}</h2><ol>${step('prepare','localInfo')}${step('copyCommand','terminalInfo')}${step('validate','testInfo')}</ol>
       </div>
       <div id="steps-public" hidden>
-        <h2>Prepare seu endereço</h2>
-        <label>Domínio do site<input id="host" autocomplete="off" autocapitalize="none" placeholder="www.seusite.com.br" maxlength="253" aria-describedby="host-error"></label>
+        <h2>${t('own')}</h2>
+        <label>${t('host')}<input id="host" dir="ltr" autocomplete="off" autocapitalize="none" placeholder="www.meusite.com.br" maxlength="253" aria-describedby="host-error"></label>
         <p id="host-error" role="alert"></p>
-        <ol>
-          <li><strong>Aponte o DNS</strong><p>Configure o registro A para o IPv4 público da VM. Confira o custo antes de reservar um IP.</p></li>
-          <li><strong>Configure o Caddy</strong><p>Libere apenas 80 e 443 para o site. Adicione o bloco ao Caddyfile sem apagar outros domínios.</p></li>
-          <li><strong>Valide antes de recarregar</strong><p>Confira o guia de nuvem em docs/NUVEM.md. O painel gera apenas o texto da configuração.</p></li>
-        </ol>
+        <ol>${step('dns','dnsInfo')}${step('configure','configInfo')}${step('validate','verifyInfo')}</ol>
       </div>
       <div class="preview">
-        <div class="heading"><strong id="caption">Terminal</strong><button id="copy">${icon('copy')}Copiar</button></div>
-        <pre id="snippet"></pre>
-        <p id="copy-info" role="status"></p>
-        <p id="scope">O teste usa localhost. Nenhuma alteração de DNS ou de confiança do sistema.</p>
+        <div class="heading"><strong id="caption"></strong><button id="copy">${icon('copy')}${t('copy')}</button></div>
+        <pre id="snippet"></pre><p id="copy-info" role="status"></p><p id="scope"></p>
       </div>
     </section>
   </div>
   </main>
-  <dialog aria-labelledby="title" aria-describedby="hint"><form><h2 id="title"></h2><p id="hint"></p>
-  <div id="upload"><label>Nome da versão<input id="version" maxlength="64" pattern="[a-zA-Z0-9][a-zA-Z0-9_\\-]{0,63}" placeholder="Ex. site-v2"></label>
-  <label>Pasta pública<input id="folder" type="file" webkitdirectory multiple></label><output></output></div>
-  <label>Chave de administração<input id="key" type="password" autocomplete="off" required></label>
-  <p id="error" role="alert"></p><div class="buttons"><button type="button" id="cancel">Cancelar</button><button class="primary" id="confirm">Confirmar</button></div>
+  <dialog aria-labelledby="title" aria-describedby="hint"><form novalidate><h2 id="title"></h2><p id="hint"></p>
+  <div id="upload"><label>${t('version')}<input id="version" dir="ltr" maxlength="64" placeholder="site-v2"></label>
+  <label class="folder">${icon('plus')} ${t('folder')}<input id="folder" type="file" webkitdirectory multiple></label><output></output></div>
+  <label>${t('key')}<input id="key" type="password" dir="ltr" autocomplete="off" required></label>
+  <p id="error" role="alert"></p><div class="buttons"><button type="button" id="cancel">${t('cancel')}</button><button class="primary" id="confirm">${t('confirm')}</button></div>
   </form></dialog></body></html>`
 }

@@ -1,6 +1,6 @@
 # OceanoHub Community · Kiswahili
 
-[🌐 Languages](README.md) · [Picha za skrini](../GALERIA.md) · [MIT](../../LICENSE) · [Kikokotoo cha nje ya mtandao · PT / EN / ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Kipangaji cha VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Picha za skrini](../GALERIA.md) · [MIT](../../LICENSE) · [Kikokotoo cha nje ya mtandao](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
 
 ## Endesha tovuti tuli kwenye mashine ndogo ya wingu
 
@@ -34,7 +34,7 @@ Oracle E2 Micro inaweza kupatikana katika kikoa kimoja tu cha upatikanaji. A1 ik
 
 Fungua ZIP na uanzishe terminali kwenye folda yenye `hub.mjs`. Tekeleza amri za mtoa huduma wako tu, moja baada ya nyingine. Katika Windows unaweza kutumia `py`. Hifadhi thamani ya SHA-256. Kifurushi kina Node.js.
 
-[Pakua ZIP · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Pakua ZIP · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Badilisha `PROJECT_ID`, `VM` na `ZONE` kwa kitambulisho cha mradi, jina la mashine na kanda. Kwa Oracle weka njia ya ufunguo binafsi wa SSH badala ya `KEY` na IP ya seva badala ya `HOST`.
 
@@ -43,7 +43,7 @@ Badilisha `PROJECT_ID`, `VM` na `ZONE` kwa kitambulisho cha mradi, jina la mashi
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +51,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +61,14 @@ Kagua usanifu wa mashine na faili uliyotuma kupitia SSH.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 Simama ikiwa SHA-256 inatofautiana na ya kompyuta. Ikilingana, sakinisha katika folda mpya na uhakikishe unaona **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -101,8 +101,11 @@ Soma ufunguo kupitia `sudo cat /var/lib/oceanohub/admin.key` katika terminali bi
 | --- | --- |
 | Nova publicação | Toleo jipya |
 | Abrir site | Fungua tovuti |
-| Ativar | Washa toleo lililohifadhiwa |
+| Ativar | Washa |
 | Domínio e HTTPS | Kikoa na HTTPS |
+| Planejador de VM | Kipangaji cha VM |
+| Idioma | Lugha |
+| Automático | Otomatiki |
 
 <a id="https"></a>
 

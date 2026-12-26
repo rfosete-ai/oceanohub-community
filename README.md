@@ -1,12 +1,20 @@
 # OceanoHub Community
 
+[OceanoHub original](https://oceanohub.com/) · [Página oficial da Community](https://oceanohub.com/apps/oceanohub-community/) · [Planejar uma VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Baixar ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip)
+
 *Deploy a static website to a small Oracle Cloud or Google Cloud VM and roll back releases from a private dashboard.* [English quick start](docs/cloud/en.md) · [Cloud guides in 40 languages](docs/cloud/README.md)
 
 **Hospede um site estático na sua própria VM da Oracle Cloud ou do Google Cloud.** Publique uma pasta de HTML, CSS e JavaScript, acompanhe CPU, memória e disco e volte à versão anterior pelo painel. Um portfólio, uma página de projeto ou um site de documentação cabem nessa proposta.
 
 [Português](docs/NUVEM.md) · [English](README.en.md) · [Español](docs/cloud/es.md) · [Français](docs/cloud/fr.md) · [简体中文](docs/cloud/zh-Hans.md) · [हिन्दी](docs/cloud/hi.md) · [العربية](docs/cloud/ar.md) · **[Todos os 40 idiomas](docs/cloud/README.md)**
 
-[Prévia 0.3.0](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.3.0) · [Licença MIT](LICENSE) · [Galeria](docs/GALERIA.md) · [Arquitetura](docs/ARQUITETURA.md) · [Testes](docs/TESTES.md)
+[Prévia 0.4.0](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.4.0) · [Licença MIT](LICENSE) · [Galeria](docs/GALERIA.md) · [Arquitetura](docs/ARQUITETURA.md) · [Testes](docs/TESTES.md)
+
+## Escolha seu idioma
+
+O painel, o planejador e os [guias de instalação](docs/cloud/README.md) estão disponíveis em **40 idiomas**, com opções separadas para chinês simplificado e tradicional. Na primeira visita, o navegador indica o idioma. Se nenhum dos idiomas preferidos estiver disponível, a interface abre em inglês.
+
+Escolha **Idioma** para trocar sem recarregar a tela. **Automático** volta a seguir o navegador. O painel e o planejador aberto pelo menu compartilham a escolha no mesmo endereço. O site oficial e o HTML baixado têm armazenamento separado. Se o navegador bloquear o armazenamento, a troca vale para a página aberta.
 
 ## Use as franquias gratuitas da nuvem
 
@@ -17,7 +25,7 @@ O OceanoHub Community é gratuito. Os dois provedores oferecem franquias que pod
 | **Oracle Cloud** | Ampere A1, 1 OCPU, 2 GB de RAM e 50 GB de disco na região principal, se houver capacidade | [Criar conta](https://www.oracle.com/cloud/free/) · [Seguir o guia da Oracle](docs/NUVEM.md#oracle-cloud) |
 | **Google Cloud** | Uma `e2-micro` em região elegível dos EUA, disco padrão de 20 GB, acesso privado por IAP sem IPv4 externo | [Criar conta](https://cloud.google.com/free) · [Seguir o guia do Google](docs/NUVEM.md#google-cloud) |
 
-**[Baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)** e abra o HTML no navegador. Ele começa com o [perfil econômico](docs/NUVEM.md#perfil-economico) e compara o uso previsto da conta com as franquias. O JSON gerado serve para preencher o console manualmente. Nenhum recurso é criado.
+[Abra o planejador no site oficial](https://oceanohub.com/apps/oceanohub-community/planejador/) ou **[baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)** e abra o HTML no navegador. Ele começa com o [perfil econômico](docs/NUVEM.md#perfil-economico) e compara o uso previsto da conta com as franquias. O JSON gerado serve para preencher o console manualmente. Nenhum recurso é criado.
 
 Se você usa a linha de comando, o projeto traz [perfis para gcloud e OCI CLI](deploy/profiles/README.md) com disco, tamanho da VM e rede privada predefinidos. Use uma única forma de criação para evitar máquinas duplicadas.
 
@@ -33,7 +41,7 @@ Para E2, recomendamos o Google. Na Oracle, a Ampere A1 permite chegar a 2 OCPUs 
 
 ## Prefere conhecer o painel antes de criar uma conta?
 
-Baixe o [código-fonte em ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/heads/main.zip), extraia e abra o terminal na pasta que contém `hub.mjs`. Com [Node.js](https://nodejs.org/) 22.17+ ou 24, execute o comando abaixo. Não é preciso instalar pacotes npm, Docker ou banco de dados.
+Baixe o [código-fonte em ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip), extraia e abra o terminal na pasta que contém `hub.mjs`. Com [Node.js](https://nodejs.org/) 22.17+ ou 24, execute o comando abaixo. Não é preciso instalar pacotes npm, Docker ou banco de dados.
 
 ```sh
 node hub.mjs demo
@@ -78,3 +86,7 @@ Gere a chave uma vez. Nos próximos inícios use apenas `serve`. Em outro termin
 - Esta edição adapta os módulos de arquivos e publicação do Agent Node do OceanoHub. Funciona sem assinatura, plano de controle externo, terminal remoto ou orquestração de máquinas.
 
 [Como contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md) · [Licença](LICENSE) · [Histórico](CHANGELOG.md)
+
+## Créditos
+
+A edição Community é um projeto do [OceanoHub](https://oceanohub.com/). O produto original reúne a administração de sites, APIs e servidores. Esta edição concentra a publicação de um site estático em um único servidor e tem [licença MIT](LICENSE). [Conheça o projeto no site oficial](https://oceanohub.com/apps/oceanohub-community/).

@@ -41,6 +41,14 @@ O instalador guarda o programa e a unidade anteriores durante a troca. Antes de 
 
 O formulário de domínio e `node hub.mjs domain` usam o mesmo gerador de Caddyfile. Ele só produz texto. O DNS, o certificado do domínio real e as regras de rede são geridos fora do painel.
 
+## Idioma e planejador
+
+O painel privado usa `Accept-Language` para a primeira resposta e `navigator.languages` para acompanhar as preferências do navegador. O módulo `src/language.mjs` seleciona um catálogo permitido de `locales/`. Quando não há correspondência, usa inglês. A direção muda junto com o idioma. Os erros de gravação usam códigos para traduzir a mensagem sem expor detalhes do servidor.
+
+Ao mudar o idioma, apenas o código da preferência é salvo em `oceanohub.language.v1` no navegador. A opção automática remove essa chave. Na falta de armazenamento persistente, a preferência pode durar uma sessão ou somente a página atual.
+
+O caminho `/planner` no painel compartilha a origem do painel. O HTML também funciona aberto do disco e contém todo o código de cálculo e os textos de que precisa. O gerador `tools/build-planner.mjs` calcula o hash do script para a política de segurança da página. O site publicado pelo usuário continua isolado das rotas internas do painel.
+
 ## Como validar uma atualização
 
 Teste publicar duas versões diferentes, reiniciar o processo, voltar para a primeira e ler o site. Confirme que o painel não responde na interface pública. Registre versão do Node, arquitetura, número de arquivos e memória em repouso e sob carga ao reportar resultados.

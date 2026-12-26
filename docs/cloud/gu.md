@@ -1,6 +1,6 @@
 # OceanoHub Community · ગુજરાતી
 
-[🌐 Languages](README.md) · [સ્ક્રીનશૉટ](../GALERIA.md) · [MIT](../../LICENSE) · [ઑફલાઇન આયોજન સાધન · PT / EN / ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM આયોજન](https://oceanohub.com/apps/oceanohub-community/planejador/) · [સ્ક્રીનશૉટ](../GALERIA.md) · [MIT](../../LICENSE) · [ઑફલાઇન આયોજન સાધન](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
 
 ## નાના ક્લાઉડ VM પર સ્થિર વેબસાઇટ ચલાવો
 
@@ -34,7 +34,7 @@ Oracle E2 Micro એક જ ઉપલબ્ધતા ડોમેનમાં મ
 
 ZIP ખોલીને `hub.mjs` ધરાવતા ફોલ્ડરમાં ટર્મિનલ ખોલો. ફક્ત તમારા પ્રદાતાના આદેશો એક પછી એક ચલાવો. Windowsમાં `py` વાપરી શકાય છે. દેખાતું SHA-256 સાચવો. પેકેજમાં Node.js છે.
 
-[ZIP ડાઉનલોડ · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP ડાઉનલોડ · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 `PROJECT_ID`, `VM` અને `ZONE`ની જગ્યાએ પ્રોજેક્ટ ID, ઇન્સ્ટન્સનું નામ અને ઝોન નાખો. Oracleમાં `KEY`ને બદલે ખાનગી SSH કીનો પાથ અને `HOST`ને બદલે સર્વરનો IP આપો.
 
@@ -43,7 +43,7 @@ ZIP ખોલીને `hub.mjs` ધરાવતા ફોલ્ડરમાં 
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +51,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +61,14 @@ SSH સત્રમાં આર્કિટેક્ચર અને મોક�
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 કમ્પ્યુટરનું SHA-256 ન મળે તો અટકો. સરખું હોય તો નવા ફોલ્ડરમાં ઇન્સ્ટોલ કરી **OK** જુઓ.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -99,10 +99,13 @@ ssh -i "KEY" -N -L 127.0.0.1:3420:127.0.0.1:3420 -L 127.0.0.1:8080:127.0.0.1:808
 
 | Português (Brasil) | ગુજરાતી |
 | --- | --- |
-| Nova publicação | નવું પ્રકાશન |
+| Nova publicação | નવી આવૃત્તિ |
 | Abrir site | સાઇટ ખોલો |
-| Ativar | સાચવેલી આવૃત્તિ સક્રિય કરો |
+| Ativar | સક્રિય કરો |
 | Domínio e HTTPS | ડોમેન અને HTTPS |
+| Planejador de VM | VM આયોજન |
+| Idioma | ભાષા |
+| Automático | આપમેળે |
 
 <a id="https"></a>
 

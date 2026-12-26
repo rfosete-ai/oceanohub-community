@@ -1,11 +1,12 @@
 # Histórico
 
-## Guias e perfis de nuvem após a versão 0.3.0
+## 0.4.0 — painel e planejador em 40 idiomas
 
-- [Instalação do cadastro ao domínio](docs/NUVEM.md), com acesso privado, limites mensais e alternativas para falta de capacidade.
-- [Guias em 40 idiomas](docs/cloud/README.md), com uma tabela dos controles em português e comandos verificados em conjunto.
-- [Planejador offline](docs/cloud/planejador.html) para comparar cenários com as franquias de uso e [perfis de VM](deploy/profiles/README.md) para gcloud e OCI CLI.
-- Sem mudanças no programa da versão 0.3.0. Para obter os novos arquivos, use o [ZIP atualizado](https://github.com/rfosete-ai/oceanohub-community/archive/refs/heads/main.zip).
+- Seleção automática pelo navegador, escolha manual e suporte à leitura da direita para a esquerda. O painel e o planejador no mesmo endereço compartilham a preferência.
+- [Planejador de VM](https://oceanohub.com/apps/oceanohub-community/planejador/) disponível no menu do painel, no site do OceanoHub e em [um único HTML para uso offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html).
+- [Guias de instalação](docs/cloud/README.md) com os nomes dos controles em cada idioma, comandos para a versão 0.4.0 e acesso aos [perfis de VM](deploy/profiles/README.md) para gcloud e OCI CLI.
+- [Galeria atualizada](docs/GALERIA.md) e [página oficial da edição Community](https://oceanohub.com/apps/oceanohub-community/) com créditos ao [OceanoHub](https://oceanohub.com/).
+- O instalador inclui os catálogos e o planejador. A chave, as versões publicadas e o formato dos dados permanecem os mesmos.
 
 ## 0.3.0 — instalação e HTTPS
 

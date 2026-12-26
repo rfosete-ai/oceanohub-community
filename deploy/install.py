@@ -22,7 +22,10 @@ STATE = Path('/var/lib/oceanohub')
 UNIT = Path('/etc/systemd/system/oceanohub.service')
 BASE = 'https://nodejs.org/dist/latest-v24.x/'
 FILES = ['hub.mjs', 'package.json', 'src/admin.mjs', 'src/panel.mjs', 'src/ui.js', 'src/ui.css', 'src/domain.mjs',
-         'src/protocol.mjs', 'src/site-files.mjs', 'src/site-deployments.mjs']
+         'src/protocol.mjs', 'src/site-files.mjs', 'src/site-deployments.mjs', 'src/language.mjs', 'docs/cloud/planejador.html']
+LOCALES = ('ar bn ca cs da de el en es fa fi fil fr gu he hi hu id it ja '
+           'ko mr ms nb nl pa pl pt-BR ro ru sv sw ta te th tr uk ur vi zh-Hans zh-Hant').split()
+FILES += [f'locales/{code}.json' for code in LOCALES]
 
 
 def run(*args):
@@ -188,7 +191,7 @@ def install(args, arch):
         extract(pkg, sha, arch, stage / 'node')
         for name in FILES:
             target = stage / name
-            target.parent.mkdir(exist_ok=True)
+            target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
             target.chmod(0o644)
         (stage / '.community').touch()

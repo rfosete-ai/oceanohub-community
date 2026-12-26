@@ -1,6 +1,6 @@
 {
   "name": "oceanohub-community",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "node --test",
+    "build:planner": "node tools/build-planner.mjs",
     "start": "node hub.mjs serve",
     "demo": "node hub.mjs demo"
   }

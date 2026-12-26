@@ -1,6 +1,6 @@
 # OceanoHub Community · Čeština
 
-[🌐 Languages](README.md) · [Snímky obrazovky](../GALERIA.md) · [MIT](../../LICENSE) · [Offline plánovač · PT / EN / ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Plánovač VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Snímky obrazovky](../GALERIA.md) · [MIT](../../LICENSE) · [Offline plánovač](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
 
 ## Provoz statického webu na malém virtuálním serveru
 
@@ -34,7 +34,7 @@ Oracle může E2 Micro nabízet jen v jedné doméně dostupnosti. Pokud není k
 
 Rozbalte ZIP, otevřete terminál ve složce s `hub.mjs` a spusťte postupně jen příkazy pro svého poskytovatele. Ve Windows lze použít `py`. Uložte zobrazený otisk SHA-256. Balíček obsahuje Node.js.
 
-[Stáhnout ZIP · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Stáhnout ZIP · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Nahraďte `PROJECT_ID`, `VM` a `ZONE` identifikátorem projektu, názvem instance a zónou. U Oracle místo `KEY` zadejte cestu k soukromému klíči SSH a místo `HOST` IP serveru.
 
@@ -43,7 +43,7 @@ Nahraďte `PROJECT_ID`, `VM` a `ZONE` identifikátorem projektu, názvem instanc
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +51,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +61,14 @@ V relaci SSH zkontrolujte architekturu a přenesený soubor.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 Pokud se SHA-256 liší od hodnoty na počítači, zastavte. Při shodě instalujte do nové složky a ověřte výpis **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -99,10 +99,13 @@ V soukromém terminálu SSH načtěte klíč pomocí `sudo cat /var/lib/oceanohu
 
 | Português (Brasil) | Čeština |
 | --- | --- |
-| Nova publicação | Nové vydání |
+| Nova publicação | Nová verze |
 | Abrir site | Otevřít web |
-| Ativar | Aktivovat uloženou verzi |
+| Ativar | Aktivovat |
 | Domínio e HTTPS | Doména a HTTPS |
+| Planejador de VM | Plánovač VM |
+| Idioma | Jazyk |
+| Automático | Automaticky |
 
 <a id="https"></a>
 

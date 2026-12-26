@@ -2,6 +2,10 @@
 
 [Início](../README.md) · [Outros idiomas](cloud/README.md) · [Galeria](GALERIA.md) · [Resultados dos testes](TESTES.md)
 
+[OceanoHub original](https://oceanohub.com/) · [Community](https://oceanohub.com/apps/oceanohub-community/) · [Abrir o planejador](https://oceanohub.com/apps/oceanohub-community/planejador/)
+
+O painel e o planejador seguem os idiomas do navegador. Em **Idioma**, selecione **Português (Brasil)** para ver os nomes deste guia ou **Automático** para seguir o navegador. A opção **Planejador de VM** abre a ferramenta no próprio painel, inclusive em uma instalação privada.
+
 Para começar com **E2**, recomendo a **e2-micro do Google**. Para usar **Arm**, prefira a **Ampere A1 da Oracle**. São ofertas diferentes. [Planeje a configuração sem criar recursos](#perfil-economico).
 
 Você precisa de **uma conta em um dos provedores**, uma VM Ubuntu 24.04 dedicada e um computador para enviar o site. O instalador prepara o Node.js e o serviço do sistema. Seu computador pode ser desligado depois da publicação. Enquanto a VM estiver ligada, o serviço continua em execução.
@@ -17,7 +21,7 @@ Você precisa de **uma conta em um dos provedores**, uma VM Ubuntu 24.04 dedicad
 
 ## Escolha o perfil econômico
 
-[Baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html) e abra o arquivo HTML no navegador. Você também o encontra em [`docs/cloud/planejador.html`](cloud/planejador.html) no [ZIP do projeto](https://github.com/rfosete-ai/oceanohub-community/archive/refs/heads/main.zip). Ele compara os recursos previstos com as franquias, sem acessar sua conta ou criar uma VM. Informe o uso das outras máquinas da mesma conta de faturamento. O resultado é uma estimativa que precisa ser conferida no console. Se o cenário ultrapassar uma franquia calculada, o planejador bloqueia a exportação do resumo. O arquivo JSON é uma referência para preenchimento manual. Ele não controla o faturamento da nuvem.
+[Baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html) e abra o arquivo HTML no navegador. Você também o encontra em [`docs/cloud/planejador.html`](cloud/planejador.html) no [ZIP do projeto](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip). Ele compara os recursos previstos com as franquias, sem acessar sua conta ou criar uma VM. Informe o uso das outras máquinas da mesma conta de faturamento. O resultado é uma estimativa que precisa ser conferida no console. Se o cenário ultrapassar uma franquia calculada, o planejador bloqueia a exportação do resumo. O arquivo JSON é uma referência para preenchimento manual. Ele não controla o faturamento da nuvem.
 
 | Perfil | Configuração sugerida | O que conferir |
 | --- | --- | --- |
@@ -31,7 +35,7 @@ A Oracle inclui até **200 GB compartilhados** entre discos de inicialização e
 
 ### Prefere usar a linha de comando?
 
-O [ZIP atualizado](https://github.com/rfosete-ai/oceanohub-community/archive/refs/heads/main.zip) já traz os [perfis de entrada de gcloud e OCI CLI](../deploy/profiles/README.md). Eles são opcionais. Se usar um deles, ignore a etapa de criação pelo console. Os dois começam com a rede privada. Na Oracle, o perfil da CLI requer um caminho privado de SSH já disponível. Para acesso direto por IP público, use o procedimento do console abaixo e confira o preço primeiro.
+O [ZIP atualizado](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) já traz os [perfis de entrada de gcloud e OCI CLI](../deploy/profiles/README.md). Eles são opcionais. Se usar um deles, ignore a etapa de criação pelo console. Os dois começam com a rede privada. Na Oracle, o perfil da CLI requer um caminho privado de SSH já disponível. Para acesso direto por IP público, use o procedimento do console abaixo e confira o preço primeiro.
 
 ### Antes de criar recursos
 
@@ -91,7 +95,7 @@ A [Oracle explica o que muda no PAYG](https://www.oracle.com/cloud/free/faq/). U
 
 ## 1. Prepare o pacote no computador
 
-Baixe o [ZIP da versão 0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip), extraia-o e abra um terminal na pasta que contém `hub.mjs`. Execute **só o comando do seu provedor**. A arquitetura é a da VM, independentemente do processador do seu computador.
+Baixe o [ZIP da versão 0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip), extraia-o e abra um terminal na pasta que contém `hub.mjs`. Execute **só o comando do seu provedor**. A arquitetura é a da VM, independentemente do processador do seu computador.
 
 **Oracle Cloud**
 
@@ -109,19 +113,19 @@ O script baixa o Node.js 24 oficial para Linux e confere seu SHA-256. Guarde o S
 
 ## 2. Transfira o arquivo e entre na VM
 
-No computador, abra a pasta do pacote. Cada bloco copia o arquivo como `oh-community-0.3.0.tar.gz` no diretório pessoal remoto. Se já existir ali uma cópia que você precisa preservar, mova-a antes da transferência.
+No computador, abra a pasta do pacote. Cada bloco copia o arquivo como `oh-community-0.4.0.tar.gz` no diretório pessoal remoto. Se já existir ali uma cópia que você precisa preservar, mova-a antes da transferência.
 
 **Oracle Cloud**
 
 ```sh
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
 **Google Cloud**
 
 ```sh
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -131,14 +135,14 @@ Na sessão SSH, verifique o arquivo recebido e a arquitetura. Para Oracle A1, es
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 **Se o SHA-256 divergir, pare.** Confira se enviou o pacote correto. Se o hash coincidir com o impresso no computador, prossiga na mesma sessão. O instalador usa uma conta de serviço chamada `oceano`.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

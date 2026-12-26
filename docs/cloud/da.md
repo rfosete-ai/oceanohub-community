@@ -1,6 +1,6 @@
 # OceanoHub Community · Dansk
 
-[🌐 Languages](README.md) · [Skærmbilleder](../GALERIA.md) · [MIT](../../LICENSE) · [Offlineplanlægger · PT / EN / ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM-planlægger](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Skærmbilleder](../GALERIA.md) · [MIT](../../LICENSE) · [Offlineplanlægger](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
 
 ## Kør et statisk websted på en lille virtuel server
 
@@ -34,7 +34,7 @@ Oracles E2 Micro kan være begrænset til ét tilgængelighedsdomæne. Mangler d
 
 Pak ZIP-filen ud, og åbn en terminal i mappen med `hub.mjs`. Kør kun din udbyders kommandoer én ad gangen. På Windows kan du bruge `py`. Gem den viste SHA-256-værdi. Node.js følger med.
 
-[Hent ZIP · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Hent ZIP · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Erstat `PROJECT_ID`, `VM` og `ZONE` med projekt-id, instansnavn og zone. Til Oracle er `KEY` stien til din private SSH-nøgle og `HOST` serverens IP.
 
@@ -43,7 +43,7 @@ Erstat `PROJECT_ID`, `VM` og `ZONE` med projekt-id, instansnavn og zone. Til Ora
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +51,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +61,14 @@ Kontrollér arkitekturen og filen i SSH-sessionen.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 Stop, hvis SHA-256 afviger fra værdien på computeren. Hvis den passer, så installér i en ny mappe, og se efter **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -101,8 +101,11 @@ Læs skrivenøglen med `sudo cat /var/lib/oceanohub/admin.key` i en privat SSH-t
 | --- | --- |
 | Nova publicação | Ny udgivelse |
 | Abrir site | Åbn websted |
-| Ativar | Aktivér gemt version |
+| Ativar | Aktivér |
 | Domínio e HTTPS | Domæne og HTTPS |
+| Planejador de VM | VM-planlægger |
+| Idioma | Sprog |
+| Automático | Automatisk |
 
 <a id="https"></a>
 

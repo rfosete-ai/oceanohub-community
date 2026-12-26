@@ -1,6 +1,6 @@
 # OceanoHub Community · Bahasa Indonesia
 
-[🌐 Languages](README.md) · [Tangkapan layar](../GALERIA.md) · [MIT](../../LICENSE) · [Perencana luring · PT / EN / ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Perencana VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Tangkapan layar](../GALERIA.md) · [MIT](../../LICENSE) · [Perencana luring](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html)
 
 ## Menjalankan situs statis di VM cloud kecil
 
@@ -34,7 +34,7 @@ E2 Micro Oracle bisa terbatas pada satu domain ketersediaan. Jika kapasitas A1 h
 
 Ekstrak ZIP dan buka terminal di folder `hub.mjs`. Jalankan perintah penyedia Anda satu per satu. Di Windows gunakan `py` jika perlu. Simpan SHA-256 yang ditampilkan. Paket sudah mencakup Node.js.
 
-[Unduh ZIP · v0.3.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.3.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Unduh ZIP · v0.4.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.4.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Ganti `PROJECT_ID`, `VM`, dan `ZONE` dengan ID proyek, nama instance, dan zona. Untuk Oracle, ganti `KEY` dengan lokasi kunci SSH privat dan `HOST` dengan IP server.
 
@@ -43,7 +43,7 @@ Ganti `PROJECT_ID`, `VM`, dan `ZONE` dengan ID proyek, nama instance, dan zona. 
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.3.0-linux-x64.tar.gz VM:~/oh-community-0.3.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.4.0-linux-x64.tar.gz VM:~/oh-community-0.4.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -51,7 +51,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.3.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.3.0.tar.gz
+scp -i "KEY" oceanohub-community-0.4.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.4.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -61,14 +61,14 @@ Periksa arsitektur dan berkas yang dikirim dalam sesi SSH.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.3.0.tar.gz"
+sha256sum "$HOME/oh-community-0.4.0.tar.gz"
 ```
 
 Berhenti jika SHA-256 berbeda dari nilai di komputer. Jika cocok, pasang di direktori baru dan pastikan **OK** muncul.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.3.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.4.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -99,10 +99,13 @@ Baca kunci tulis dengan `sudo cat /var/lib/oceanohub/admin.key` di terminal SSH 
 
 | Português (Brasil) | Bahasa Indonesia |
 | --- | --- |
-| Nova publicação | Publikasi baru |
+| Nova publicação | Rilis baru |
 | Abrir site | Buka situs |
-| Ativar | Aktifkan versi tersimpan |
+| Ativar | Aktifkan |
 | Domínio e HTTPS | Domain dan HTTPS |
+| Planejador de VM | Perencana VM |
+| Idioma | Bahasa |
+| Automático | Otomatis |
 
 <a id="https"></a>
 

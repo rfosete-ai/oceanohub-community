@@ -2,13 +2,27 @@
 
 [Início](../README.md) · [Instalação em nuvem](NUVEM.md) · [Arquitetura](ARQUITETURA.md) · [Como testar](TESTES.md)
 
-As telas abaixo mostram a edição Community 0.3.0 em português. As versões do portfólio e os valores de CPU, memória, disco e tempo de atividade são exemplos. Para explorar no seu computador, execute `node hub.mjs demo` e abra [127.0.0.1:3420](http://127.0.0.1:3420).
+As telas abaixo mostram a edição Community 0.4.0 em português e árabe. As versões do portfólio e os valores de CPU, memória, disco e tempo de atividade são exemplos. Para explorar no seu computador, execute `node hub.mjs demo` e abra [127.0.0.1:3420](http://127.0.0.1:3420).
+
+## Idioma e planejamento
+
+No painel, escolha **Idioma** na barra lateral ou no topo da tela do celular. **Automático** usa as preferências do navegador. A mudança preserva os dados preenchidos. O painel e o planejador têm [40 idiomas](cloud/README.md), com duas formas de escrita do chinês.
+
+[Abra o planejador no site oficial](https://oceanohub.com/apps/oceanohub-community/planejador/) ou use **Planejador de VM** no painel. A previsão é local e o resumo JSON serve para consulta durante a instalação.
+
+![Planejador com estimativa de uso mensal](planejador.png)
 
 ## Visão geral e servidor
 
 O cartão superior identifica a versão em produção. **Abrir site** mostra o que um visitante recebe. Abaixo, acompanhe os recursos da máquina e o consumo do processo Node. O horário na tabela é UTC.
 
 ![Versão portfolio-v3, recursos do servidor e três versões disponíveis](painel.png)
+
+### Leitura da direita para a esquerda
+
+A interface acompanha a direção do idioma. O nome da versão e os comandos preservam a ordem de leitura original.
+
+![Painel em árabe, com o menu à direita e os mesmos dados de exemplo](painel-ar.png)
 
 ## Nova publicação
 

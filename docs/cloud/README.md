@@ -4,11 +4,11 @@
 
 **[Português](../NUVEM.md) · [English](en.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh-Hans.md) · [हिन्दी](hi.md) · [العربية](ar.md)**
 
-[Baixar planejador / Download offline planner · PT, EN, ES](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.3.0/oceanohub-planner.html) · [Source](planejador.html) · [CLI profiles · Google / Oracle](../../deploy/profiles/README.md)
+[OceanoHub](https://oceanohub.com/) · [Community](https://oceanohub.com/apps/oceanohub-community/) · [Planejador / VM planner](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Offline HTML](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.4.0/oceanohub-planner.html) · [Source](planejador.html) · [CLI profiles · Google / Oracle](../../deploy/profiles/README.md)
 
-Escolha um dos 40 idiomas e um provedor. Há 41 versões, incluindo chinês simplificado e tradicional. O painel está em português do Brasil. Cada tradução inclui os nomes dos botões, os limites da edição Community e os comandos para Ubuntu 24.04. O planejador funciona no computador, sem acessar contas. Confira preços e franquias antes de criar recursos.
+O painel, o planejador e os guias estão disponíveis em **40 idiomas**. São 41 opções com chinês simplificado e tradicional. O navegador define o idioma inicial. Use **Idioma** para escolher outra opção ou **Automático** para voltar às preferências do navegador. A escolha fica no navegador, quando o armazenamento está disponível. Confira preços, cotas e uso da conta antes de criar recursos.
 
-Pick one of 40 languages and one provider. There are 41 editions, including Simplified and Traditional Chinese. Each translated guide includes a glossary for the Portuguese dashboard, Community edition limits and Ubuntu 24.04 commands. The offline planner exports settings for manual entry. Check prices and allowances before creating resources.
+The dashboard, VM planner and guides support **40 languages** and 41 options including Simplified and Traditional Chinese. Your browser sets the initial language. Use **Language** to change it, or **Automatic** to follow your browser again. Your choice stays in the browser when storage is available. Check prices, quotas and account usage before creating resources.
 
 | Idioma / Language | English name | VM |
 | --- | --- | --- |

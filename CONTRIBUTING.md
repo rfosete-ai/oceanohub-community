@@ -21,11 +21,19 @@ Veja a [matriz de testes](docs/TESTES.md) para conferir o navegador, o instalado
 
 Inclua um teste de regressão para a falha corrigida. Ao alterar a interface, confira telas pequenas e teclado. Revise as imagens antes do envio e exclua chaves, logs, arquivos de instalação, diretórios de dados e informações de clientes.
 
+## Traduções do painel e do planejador
+
+Use `locales/en.json` como referência das chaves. Ao incluir um idioma, registre o código e o nome nativo em `src/language.mjs` e no campo `LOCALES` de `deploy/install.py`. Confira a direção da escrita, a detecção das variantes regionais e o caminho do guia. Mantenha as unidades, os nomes dos programas, os endereços e os limites técnicos.
+
+Edite o modelo `tools/planejador.template.html` para mudar a estrutura do planejador. Sempre que alterar o modelo, o módulo de idioma ou os catálogos, execute `node tools/build-planner.mjs` e inclua o HTML gerado. Rode `node --test` e os [testes de navegador](docs/TESTES.md#navegador). Se o número de idiomas mudar, atualize a contagem na documentação e nos testes.
+
 ## Traduções dos guias de nuvem
 
-Encontre seu idioma no [índice de guias](docs/cloud/README.md). Para propor outro, use o [guia em inglês](docs/cloud/en.md) como modelo e o [guia em português](docs/NUVEM.md) como referência técnica. Preserve os nomes das opções do console, os comandos e o texto original dos botões na primeira coluna. Inclua a tradução no índice e verifique os links com `node --test tools/guides.test.mjs`. Se um provedor mudar a franquia, atualize também o planejador e cite a documentação oficial.
+Encontre seu idioma no [índice de guias](docs/cloud/README.md). Para propor outro, use o [guia em inglês](docs/cloud/en.md) como modelo e o [guia em português](docs/NUVEM.md) como referência técnica. Preserve os nomes das opções do console, os comandos e o texto original dos botões na primeira coluna. Use na segunda coluna os mesmos rótulos do catálogo. Inclua a tradução no índice e verifique os links com `node --test tools/guides.test.mjs`. Se um provedor mudar a franquia, atualize também o planejador e cite a documentação oficial.
 
-### Help translate the guides
+### Help translate the dashboard, planner and guides
+
+Compare the keys with `locales/en.json` and check the translated buttons in the corresponding guide. After changing any catalog, run `node tools/build-planner.mjs` and `node --test`. Include the generated HTML in the same change.
 
 Pick your language in the [cloud guide index](docs/cloud/README.md). For a new language, copy [the English guide](docs/cloud/en.md), keep shell commands and dashboard labels intact, then link it from the index. Check the examples with `node --test tools/guides.test.mjs`. Corrections from native speakers are welcome. You can review the documentation without creating a cloud account.
 
