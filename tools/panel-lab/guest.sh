@@ -1,4 +1,4 @@
-set -eu
+set -Eeu
 if [[ ${1:-} != ready ]];then
   systemd-run --no-block --property=After=cloud-final.service /bin/bash "$0" ready
   exit 0
@@ -68,14 +68,18 @@ for i in range(6):
 print('LAB: HTTP-ms='+str(statistics.median(times)),file=open('/dev/ttyS0','w'))
 PY
 if [[ $panel == oceano* ]];then
+  log publishing
+  umask 022
   cd /tmp
   mkdir /tmp/web
   chmod 755 /tmp/web
-  hub(){ runuser -u oceano -- env OCEANO_HOME=/var/lib/oceanohub /opt/oceanohub/oceanohub "$@"; }
+  hub(){ runuser -u oceano -- env OCEANO_HOME=/var/lib/oceanohub /opt/oceanohub/oceanohub "$@" || { tail -1 /root/install.log | sed "s/[^A-Za-z0-9 ._=-]/ /g;s/^/LAB: /" >/dev/ttyS0; log FAILED-cli;exit 1; }; }
   echo base >/tmp/web/index.html
+  chown -R oceano:oceano /tmp/web
   hub publish base /tmp/web
   for i in {1..6};do
     head -c 1048576 /dev/zero | tr '\0' "$i" >/tmp/web/index.html
+    log publish-$i
     hub publish "sample-$i" /tmp/web
     python3 -c "import urllib.request as u; assert u.urlopen('http://127.0.0.1:8080/').read()==open('/tmp/web/index.html','rb').read()"
     hub activate base
