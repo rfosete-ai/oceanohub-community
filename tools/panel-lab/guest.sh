@@ -5,15 +5,20 @@ exec >/root/install.log 2>&1
 export DEBIAN_FRONTEND=noninteractive
 log boot
 swapoff -a
+if [[ $panel != oceano* ]];then
 apt-get update -qq
 apt-get install -y curl ca-certificates wget
+fi
 mem(){ awk '/^MemTotal:/{t=$2}/^MemAvailable:/{print int((t-$2)/1024)}' /proc/meminfo; }
 log before-MiB=$(mem)
 start=$SECONDS
 case "$panel" in
 oceano*)
- curl -fsSL https://raw.githubusercontent.com/rfosete-ai/oceanohub-community/v0.6.0/deploy/bootstrap.sh -o go
- bash -x go || { tail -25 /root/install.log | sed "s/[^A-Za-z0-9 ._=-]/ /g;s/^/LAB: /" >/dev/ttyS0; log FAILED; exit 1; }
+ mount -o ro /dev/vdc /mnt
+ tar -xzf /mnt/hub.tgz -C /opt
+ cd /opt/oceanohub-community
+ python3 -Es deploy/install.py --bundled --check
+ python3 -Es deploy/install.py --bundled
  url=http://127.0.0.1:3420/
  ;;
 hestia)
@@ -53,6 +58,7 @@ for i in range(6):
 print('LAB: HTTP-ms='+str(statistics.median(times)),file=open('/dev/ttyS0','w'))
 PY
 if [[ $panel == oceano* ]];then
+  cd /tmp
   mkdir /tmp/web
   chmod 755 /tmp/web
   hub(){ runuser -u oceano -- env OCEANO_HOME=/var/lib/oceanohub /opt/oceanohub/oceanohub "$@"; }
@@ -61,9 +67,9 @@ if [[ $panel == oceano* ]];then
   for i in {1..6};do
     head -c 1048576 /dev/zero | tr '\0' "$i" >/tmp/web/index.html
     hub publish "sample-$i" /tmp/web
-    curl -fsS http://127.0.0.1:8080/ | cmp - /tmp/web/index.html
+    python3 -c "import urllib.request as u; assert u.urlopen('http://127.0.0.1:8080/').read()==open('/tmp/web/index.html','rb').read()"
     hub activate base
-    test "$(curl -fsS http://127.0.0.1:8080/)" = base
+    python3 -c "import urllib.request as u; assert u.urlopen('http://127.0.0.1:8080/').read().strip()==b'base'"
   done
   log rollback-ok
 fi

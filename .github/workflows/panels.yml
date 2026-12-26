@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        panel: [oceano192, oceano512]
+        panel: [oceano192, oceano256, oceano384, oceano512, oceano2048]
     steps:
       - uses: actions/checkout@v6
         with:
