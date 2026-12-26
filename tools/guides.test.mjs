@@ -124,7 +124,8 @@ test('os READMEs localizados preservam a medição e as fontes dos sete painéis
     const headline = doc.match(/^> \*\*(.+208 MiB.*)\*\*$/m)?.[1]
     assert.ok(headline, path)
     headings.add(headline)
-    for (const text of ['Debian 12', '360', '1 MiB', 'job/160560658401', 'SpamAssassin', 'ClamAV']) {
+    assert.match(doc, /Debian(?:em)?[ -]12/, path)
+    for (const text of ['360', '1 MiB', 'job/160560658401', 'SpamAssassin', 'ClamAV']) {
       assert.ok(doc.includes(text), path + ' ' + text)
     }
     const panelRows = rows(doc)
