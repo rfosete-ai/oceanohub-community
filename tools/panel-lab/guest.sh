@@ -42,6 +42,11 @@ aapanel)
  d=/www/server/panel/data
  scheme=http
  if test -f "$d/ssl.pl"; then scheme=https;fi
+ port=$(cat "$d/port.pl")
+ if ! curl -ksS -o /dev/null --max-time 5 "$scheme://127.0.0.1:$port/";then
+   if [[ $scheme == https ]];then scheme=http;else scheme=https;fi
+ fi
+ log "$scheme"
  url=$scheme://127.0.0.1:$(cat "$d/port.pl")$(cat "$d/admin_path.pl")
  ;;
 coolify)
@@ -55,6 +60,9 @@ sleep 20
 log after-MiB=$(mem)
 python3 - "$url" <<'PY'
 import urllib.request,sys,ssl,statistics,time
+def status(kind, value):
+    with open('/dev/ttyS0','w') as stream:
+        print('LAB:',kind,value,file=stream)
 sslctx=ssl._create_unverified_context()
 import http.cookiejar
 opener=urllib.request.build_opener(urllib.request.HTTPSHandler(context=sslctx),urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -62,8 +70,14 @@ times=[]
 for i in range(6):
     start=time.monotonic()
     for j in range(60):
-        with opener.open(sys.argv[1],timeout=10) as r:
-            assert r.status==200 and len(r.read())>100
+        try:
+            with opener.open(sys.argv[1],timeout=10) as r:
+                if r.status!=200 or len(r.read())<=100:
+                    raise ValueError('Not a login page')
+        except Exception as exc:
+            status('completed',i*60+j)
+            status(type(exc).__name__,getattr(exc,'code',0))
+            raise
     if i: times.append(round((time.monotonic()-start)*1000,2))
 print('LAB: HTTP-ms='+str(statistics.median(times)),file=open('/dev/ttyS0','w'))
 PY
