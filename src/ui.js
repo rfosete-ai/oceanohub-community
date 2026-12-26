@@ -1,5 +1,10 @@
+import { caddyfile } from './domain.mjs'
 const $=s=>document.querySelector(s)
-const format=n=>n>=1073741824?(n/1073741824).toFixed(1)+' GiB':Math.round(n/1048576)+' MiB'
+function format(n){
+  if(n>=1073741824) return (n/1073741824).toFixed(1)+' GiB'
+  if(n>=1048576) return Math.round(n/1048576)+' MiB'
+  return n>=1024?(n/1024).toFixed(1)+' KiB':n+' B'
+}
 function meter(k,n,caption){
   const card=$('#'+k)
   card.querySelector('strong').textContent=n===null?'—':Math.round(n)+'%'
@@ -22,12 +27,54 @@ const dialog=$('dialog'),form=$('form'),folder=$('#folder')
 let command,id
 function navigate(){
   const hash=location.hash||'#resumo'
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===hash))
+  document.querySelectorAll('nav a').forEach(a=>{
+    a.classList.toggle('active',a.hash===hash)
+    if(a.hash===hash) a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  })
+  $('#resumo').hidden=hash==='#dominio'
+  $('#dominio').hidden=hash!=='#dominio'
+  document.title=(hash==='#dominio'?'Domínio e HTTPS':'Visão geral')+' · OceanoHub'
   if(hash==='#guia') $('#guia').open=true
+  if(['#guia','#versoes','#servidor'].includes(hash)) $(hash).scrollIntoView()
+  else window.scrollTo(0,0)
 }
 navigate()
 window.addEventListener('hashchange',navigate)
 $('#reload').onclick=()=>location.reload()
+function snippet(local){
+  $('#steps-local').hidden=!local
+  $('#steps-public').hidden=local
+  $('#choose-local').setAttribute('aria-pressed',String(local))
+  $('#choose-public').setAttribute('aria-pressed',String(!local))
+  $('#scope').textContent=local?'O teste usa localhost. Nenhuma alteração de DNS ou de confiança do sistema.':'Revise o bloco antes de usá-lo em /etc/caddy/Caddyfile. O endereço digitado fica neste navegador.'
+  $('#caption').textContent=local?'Terminal':'Caddyfile'
+  $('#copy-info').textContent=$('#host-error').textContent=''
+  $('#copy').disabled=false
+  $('#host').removeAttribute('aria-invalid')
+  try{
+    $('#snippet').textContent=local?'python3 deploy/local_https.py':caddyfile($('#host').value)
+  }catch(err){
+    $('#copy').disabled=true
+    $('#snippet').textContent='Informe um domínio válido para gerar o bloco.'
+    if($('#host').value){
+      $('#host-error').textContent=err.message
+      $('#host').setAttribute('aria-invalid','true')
+    }
+  }
+}
+snippet(true)
+$('#choose-local').onclick=()=>snippet(true)
+$('#choose-public').onclick=()=>{snippet(false);$('#host').focus()}
+$('#host').oninput=()=>snippet(false)
+$('#copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('#snippet').textContent)
+    $('#copy-info').textContent='Copiado.'
+  }catch{
+    $('#copy-info').textContent='Selecione e copie o texto acima.'
+  }
+}
 $('#cancel').onclick=()=>dialog.close()
 dialog.onclose=()=>{form.reset();$('output').textContent='';$('#error').textContent=''}
 for(const button of document.querySelectorAll('[data-action]'))button.onclick=()=>{
@@ -44,7 +91,7 @@ for(const button of document.querySelectorAll('[data-action]'))button.onclick=()
 const selected=()=>Array.from(folder.files,f=>({path:f.webkitRelativePath.split('/').slice(1).join('/'),file:f}))
 folder.onchange=()=>{
   const files=selected()
-  $('output').textContent=files.length+' arquivos · '+format(files.reduce((n,f)=>n+f.file.size,0))+'\n'+files.map(f=>f.path).join('\n')
+  $('output').textContent=files.length+(files.length===1?' arquivo · ':' arquivos · ')+format(files.reduce((n,f)=>n+f.file.size,0))+'\n'+files.slice(0,1000).map(f=>f.path).join('\n')
 }
 form.onsubmit=async e=>{
   e.preventDefault()

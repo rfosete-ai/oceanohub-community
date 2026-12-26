@@ -86,3 +86,46 @@ h1{font-size:25px}
 .primary{padding:12px}
 main{padding:16px}
 section{margin-top:18px}}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #148bca;outline-offset:3px}
+#resumo,#dominio{scroll-margin-top:32px}
+.hero>div:not(.waves){position:relative;z-index:1;min-width:0}
+.hero .symbol{flex:none}
+#dominio .hero p{color:#d1f4ee;max-width:460px;line-height:1.6}
+.modes{display:inline-flex;gap:3px;padding:4px;border-radius:12px;background:#e2ebf4;margin-top:26px}
+.modes button{background:transparent;color:#415971;border:none}
+.modes [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #223c5117}
+.setup{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;background:white;border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:16px}
+.setup>*{min-width:0}
+.setup p{font-size:14px;color:#51677a;line-height:1.55;margin-top:5px}
+.setup ol{list-style:none;padding:0;margin-bottom:0;counter-reset:step}
+.setup li{position:relative;padding-left:43px;margin-top:22px;counter-increment:step}
+.setup li:before{content:counter(step);position:absolute;left:0;top:-2px;border-radius:50%;display:grid;place-items:center;width:30px;height:30px;background:#def6ef;font-weight:700;color:#007062}
+.setup strong{font-size:16px}
+.setup label{margin-bottom:4px}
+#host-error{color:#a2233c}
+.preview{background:#f3f7fa;padding:18px;border-radius:12px;align-self:start}
+.preview pre{font:14px/1.65 Consolas,monospace;background:#102a42;color:#a4f4df;padding:18px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;user-select:all}
+#copy-info{color:var(--teal);font-weight:600}
+#copy{padding:7px 11px}
+@media(max-height:540px){footer{display:none}aside{overflow-y:auto}}
+@media(max-width:1100px){.setup{grid-template-columns:1fr;gap:20px}}
+@media(max-width:640px){
+.setup,.preview{padding:16px}
+.modes button{padding:10px 12px;font-size:13px}
+nav a{font-size:12px}
+#dominio .symbol{display:none}
+.table table,tbody{display:block;white-space:normal}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 14px;gap:8px}
+tr+tr{border-top:1px solid var(--line)}
+td{padding:0;border:0;overflow-wrap:anywhere;min-width:0}
+td:nth-child(even){text-align:right}
+td:nth-child(3),td:nth-child(4){font-size:12px;color:#56697c}
+td:nth-child(3)::after{content:' UTC'}
+td:nth-child(4)::after{content:' arq.'}
+td:last-child{grid-column:1/-1}
+td:only-child{text-align:left}
+td button,td a{min-height:42px}
+td button{min-width:44px;justify-content:center}
+}

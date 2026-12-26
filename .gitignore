@@ -1,4 +1,5 @@
 .oceano/
+.oceano-demo/
 .env*
 *.key
 *.pem
@@ -8,3 +9,12 @@ node_modules/
 .DS_Store
 __pycache__/
 *.tar.gz
+*.tar.xz
+*.qcow2
+*.img
+*.iso
+*.exe
+*.py[cod]
+runtime/
+test-results/
+playwright-report/

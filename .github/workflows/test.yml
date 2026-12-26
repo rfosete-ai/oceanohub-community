@@ -18,6 +18,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: node --test
+      - run: python tools/test_deploy.py
   installer:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -26,11 +27,15 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          python3 deploy/install.py --check
-          sudo python3 deploy/install.py
-          curl -fsS http://127.0.0.1:3420/health
+          python3 deploy/prepare.py --arch x64 --output "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP"/oceanohub-community-*-linux-x64.tar.gz -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/oceanohub-community"
+          sudo python3 deploy/install.py --bundled --check
+          sudo python3 deploy/install.py --bundled
+          python3 deploy/check.py
           curl -fsS http://127.0.0.1:8080/ | cmp - example/index.html
           fingerprint=$(sudo sha256sum /var/lib/oceanohub/admin.key)
-          sudo python3 deploy/install.py
+          sudo python3 deploy/install.py --bundled
           test "$fingerprint" = "$(sudo sha256sum /var/lib/oceanohub/admin.key)"
+          python3 deploy/check.py
           curl -fsS http://127.0.0.1:8080/ | cmp - example/index.html

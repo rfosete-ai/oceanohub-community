@@ -1,8 +1,8 @@
 import { adminRequest } from './src/admin.mjs'
-import { randomBytes } from 'node:crypto'
+import { caddyfile } from './src/domain.mjs'
+import { randomBytes, createHash } from 'node:crypto'
 import { createServer } from 'node:http'
-import { createHash } from 'node:crypto'
-import { mkdir, readdir, rm, open, unlink } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, open, unlink } from 'node:fs/promises'
 import { resolve, join, extname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { manageDeployments } from './src/site-deployments.mjs'
@@ -114,17 +114,37 @@ export function server(root,admin=false) {
     } catch { res.writeHead(404).end('Indisponível') }
   })
 }
+async function generateKey(root){
+  const handle=await open(join(root,'admin.key'),'wx',0o600)
+  try { await handle.writeFile(randomBytes(32).toString('hex')) } finally { await handle.close() }
+  console.log('Chave criada em',join(root,'admin.key'))
+}
+export async function demo(folder){
+  const root=await state(folder)
+  const names=await readdir(root)
+  if(!names.includes('admin.key')) await generateKey(root)
+  if(!names.includes('active.json')&&!names.some(n=>n.startsWith('release-'))){
+    const html=await readFile(new URL('./example/index.html',import.meta.url))
+    await change(root,'upload','inicio',[{path:'index.html',contentBase64:html.toString('base64')}])
+  }
+  return root
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   try {
     const [command,id,source]=process.argv.slice(2)
-    const root=await state(resolve(process.env.OCEANO_HOME||'.oceano'))
-    if(command==='key'){
-      const handle=await open(join(root,'admin.key'),'wx',0o600)
-      try { await handle.writeFile(randomBytes(32).toString('hex')) } finally { await handle.close() }
-      console.log('Chave criada em',join(root,'admin.key'))
-    } else if(command==='serve'){
-      for(const [admin,port] of [[true,3420],[false,8080]])
-        server(root,admin).listen(port,'127.0.0.1',()=>console.log((admin?'Painel':'Site')+' http://127.0.0.1:'+port))
-    } else console.table(command==='list'?await history(root):[await change(root,command,id,source)])
+    if(command==='domain'){
+      process.stdout.write(caddyfile(id))
+    } else {
+      const root=command==='demo'?await demo(resolve('.oceano-demo')):await state(resolve(process.env.OCEANO_HOME||'.oceano'))
+      if(command==='key'){
+        await generateKey(root)
+      } else if(command==='serve'||command==='demo'){
+        for(const [admin,port] of [[true,3420],[false,8080]])
+          server(root,admin).once('error',err=>{
+            console.error('Não foi possível abrir a porta',port,err.code)
+            process.exit(1)
+          }).listen(port,'127.0.0.1',()=>console.log((admin?'Painel':'Site')+' http://127.0.0.1:'+port))
+      } else console.table(command==='list'?await history(root):[await change(root,command,id,source)])
+    }
   } catch(err){console.error(err.message);process.exitCode=1}
 }

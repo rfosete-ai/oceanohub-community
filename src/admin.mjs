@@ -49,8 +49,8 @@ export async function adminRequest(req,res,root,actions){
   if(req.url==='/favicon.ico') return res.writeHead(204).end()
   if(req.url==='/health') return res.writeHead(200).end('ok')
   if(req.url==='/metrics') return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(await metrics(root)))
-  if(req.url==='/ui.js'||req.url==='/ui.css'){
-    const type=req.url.endsWith('.js')?'text/javascript':'text/css'
+  if(['/ui.js','/ui.css','/domain.mjs'].includes(req.url)){
+    const type=req.url.endsWith('.css')?'text/css':'text/javascript'
     const body=await readFile(new URL('.'+req.url,import.meta.url))
     return res.writeHead(200,{'Content-Type':type+'; charset=utf-8'}).end(body)
   }

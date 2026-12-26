@@ -90,3 +90,36 @@ test('métricas e interface só no painel',async t=>{
   assert.equal((await panel('/admin.key')).status,404)
   assert.ok((await (await panel('/metrics')).json()).memory>0)
 })
+
+test('domínio próprio gera apenas a entrada pública do site',async()=>{
+  const {publicHost,caddyfile}=await import('./src/domain.mjs')
+  assert.equal(publicHost(' LOJA.SEU-SITE.COM.BR '),'loja.seu-site.com.br')
+  assert.equal(caddyfile('MEUSITE.COM.BR'),'meusite.com.br {\n\tencode gzip\n\treverse_proxy 127.0.0.1:8080\n}\n')
+  for(const value of ['*.host.net','example.org','site.test','site.invalid','localhost','host:3420','host.com/path',
+      '127.0.0.1','site.com\nother.com','a..com','https://site.com','a'.repeat(64)+'.com']){
+    assert.throws(()=>caddyfile(value))
+  }
+})
+test('demonstração preserva chave e publicação ao reiniciar',async t=>{
+  const {demo}=await import('./hub.mjs')
+  const {readFile}=await import('node:fs/promises')
+  const {root,site}=await fixture(t)
+  await demo(root)
+  const key=await readFile(join(root,'admin.key'),'utf8')
+  assert.match(key,/^[0-9a-f]{64}$/)
+  await change(root,'publish','nova',site)
+  await demo(root)
+  assert.equal(await readFile(join(root,'admin.key'),'utf8'),key)
+  const list=await history(root)
+  assert.equal(list.length,2)
+  assert.equal(list.find(v=>v.status==='active').releaseId,'nova')
+})
+test('uma publicação interrompida não troca o conteúdo ativo',async t=>{
+  const {root,site}=await fixture(t)
+  await change(root,'publish','v1',site)
+  await writeFile(join(root,'writer.lock'),'')
+  await assert.rejects(change(root,'publish','v2',site),e=>e.code==='EEXIST')
+  const get=await endpoint(t,root)
+  assert.equal(await (await get()).text(),'primeira')
+  assert.deepEqual((await history(root)).map(v=>v.releaseId),['v1'])
+})

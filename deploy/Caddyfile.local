@@ -1,0 +1,17 @@
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+}
+
+http://localhost:8081 {
+	bind 127.0.0.1
+	redir https://localhost:8443{uri} 308
+}
+
+https://localhost:8443 {
+	bind 127.0.0.1
+	tls internal
+	encode gzip
+	reverse_proxy 127.0.0.1:8080
+}
