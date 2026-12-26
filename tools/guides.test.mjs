@@ -110,7 +110,8 @@ test('os dois perfis começam pequenos e sem IP público', () => {
 
 test('os READMEs localizados preservam a medição e as fontes dos sete painéis', () => {
   const main = read('README.md')
-  const rows = doc => doc.split('\n').filter(line => line.startsWith('| ')).slice(2, 9)
+  // Both compact and spaced Markdown separators are valid. Read the first table as a block.
+  const rows = doc => doc.split('\n\n').find(block => block.startsWith('|')).split('\n').slice(2)
   const sources = rows(read('docs/COMPARE.md'))
   assert.equal(sources.length, 7)
   const headings = new Set()
