@@ -12,6 +12,7 @@ qemu-img resize "$img" 24G
 ram=2048
 if [[ $1 == oceano* ]]; then ram=${1#oceano}; fi
 mkdir bundle
+touch bundle/info
 if [[ $1 == oceano* ]];then
   curl -fsSL --retry 3 https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-x64.tar.gz -o bundle/hub.tgz
   echo "25674f5233bd77ef68df740133a9330833d40008bcbdf3e6f4699495ebd80b70  bundle/hub.tgz" | sha256sum -c -
@@ -22,7 +23,7 @@ printf 'instance-id: lab\nlocal-hostname: panel.example.org\n' > meta-data
 cloud-localds seed.img user-data meta-data
 timeout 1200 qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m "$ram" -display none -serial file:serial.log -no-reboot -drive file="$img",if=virtio,format=qcow2 -drive file=seed.img,format=raw,if=virtio -drive file=pkg.iso,format=raw,if=virtio,readonly=on -nic user,model=virtio-net-pci &
 pid=$!
-limit=235
+limit=120
 if [[ $1 == oceano* ]];then limit=35;fi
 for ((i=0;i<limit;i++)); do
   grep -aoE 'LAB: [A-Za-z0-9 ._=-]+' serial.log 2>/dev/null > result || :

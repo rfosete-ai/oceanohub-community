@@ -1,4 +1,9 @@
 set -eu
+if [[ ${1:-} != ready ]];then
+  systemd-run --no-block --property=After=cloud-final.service /bin/bash "$0" ready
+  exit 0
+fi
+cd /root
 log(){ echo "LAB: $*" >/dev/ttyS0; }
 trap 'log FAILED-line-$LINENO' ERR
 exec >/root/install.log 2>&1
@@ -34,7 +39,10 @@ cloudpanel)
 aapanel)
  curl -fsSL https://www.aapanel.com/script/install_6.0_en.sh -o go
  printf 'y\nn\n' | bash go aapanel
- url=https://127.0.0.1:$(cat /www/server/panel/data/port.pl)$(cat /www/server/panel/data/admin_path.pl)
+ d=/www/server/panel/data
+ scheme=http
+ if test -f "$d/ssl.pl"; then scheme=https;fi
+ url=$scheme://127.0.0.1:$(cat "$d/port.pl")$(cat "$d/admin_path.pl")
  ;;
 coolify)
  curl -fsSL https://cdn.coollabs.io/coolify/install.sh -o go
@@ -48,11 +56,13 @@ log after-MiB=$(mem)
 python3 - "$url" <<'PY'
 import urllib.request,sys,ssl,statistics,time
 sslctx=ssl._create_unverified_context()
+import http.cookiejar
+opener=urllib.request.build_opener(urllib.request.HTTPSHandler(context=sslctx),urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 times=[]
 for i in range(6):
     start=time.monotonic()
     for j in range(60):
-        with urllib.request.urlopen(sys.argv[1],context=sslctx,timeout=10) as r:
+        with opener.open(sys.argv[1],timeout=10) as r:
             assert r.status==200 and len(r.read())>100
     if i: times.append(round((time.monotonic()-start)*1000,2))
 print('LAB: HTTP-ms='+str(statistics.median(times)),file=open('/dev/ttyS0','w'))

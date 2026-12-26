@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        panel: [oceano192, oceano256, oceano384, oceano512, oceano2048]
+        panel: [oceano256, oceano512, oceano2048, aapanel, cloudpanel, hestia, coolify]
     steps:
       - uses: actions/checkout@v6
         with:
