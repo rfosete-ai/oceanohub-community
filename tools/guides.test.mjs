@@ -56,7 +56,7 @@ test('os guias mantêm os mesmos comandos de instalação e o painel privado', (
 })
 
 test('links locais, imagens e seções de instalação existem', () => {
-  const paths = ['INSTALL.md','docs/TESTES.md','docs/GALERIA.md','docs/ARQUITETURA.md','README.md', 'README.en.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/NUVEM.md',
+  const paths = ['INSTALL.md','docs/TESTES.md','docs/GALERIA.md','docs/ARQUITETURA.md','README.md', 'README.en.md','README.pt-BR.md','docs/COMPARE.md','ROADMAP.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/NUVEM.md',
     'docs/cloud/README.md', 'deploy/profiles/README.md', ...files.map(file => 'docs/cloud/' + file)]
   for (const file of paths) {
     const dir = dirname(resolve(root, file))

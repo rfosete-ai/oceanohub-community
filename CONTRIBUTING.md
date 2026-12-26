@@ -1,3 +1,7 @@
+## English
+
+Read the [community standards](CODE_OF_CONDUCT.md) and [roadmap](ROADMAP.md). Open a focused pull request against main. Explain the problem, list tests and include before/after images for UI changes. Run cargo test --locked and node --test after building the server. Keep all 41 catalogs in sync across 40 languages. Report security issues following SECURITY.md.
+
 # Como contribuir
 
 A edição Community é o projeto Lite, gratuito e independente do [OceanoHub](https://oceanohub.com/). O código da edição completa permanece privado. Para contribuir, crie um fork, trabalhe em uma branch e envie um [pull request](https://github.com/rfosete-ai/oceanohub-community/compare). Você pode começar por uma tradução, teste, melhoria do painel ou correção em Rust.

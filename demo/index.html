@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>OceanoHub Community · Demo</title>
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><strong dir="ltr">◒ OceanoHub</strong><span class="badge" data-t="demo">Demo</span><select id="lang" aria-label="Language"></select></div></header>
+<main class="wrap">
+<div class="row"><h1 data-t="overview">Overview</h1><button id="publish" class="primary" data-t="new" disabled>New release</button></div>
+<section class="hero">
+<div><small data-t="live"></small><h2 id="live" aria-live="polite" dir="ltr"></h2>
+<button id="open" data-t="open"></button></div>
+<div id="preview" aria-hidden="true"><b>● ● ●</b><strong>Atlas</strong><span></span><span></span></div>
+</section>
+<div class="row"><h2 data-t="resources"></h2><span class="badge" data-t="demo"></span></div>
+<div id="metrics"></div>
+<div class="row"><h2 data-t="releases"></h2><button id="reset" data-t="reset"></button></div>
+<p data-t="guideUndo"></p>
+<section id="list"></section>
+<footer><a href="../planejador/" data-t="planner"></a><a id="guide" data-t="installGuide"></a><a href="https://github.com/rfosete-ai/oceanohub-community">GitHub ↗</a></footer>
+</main>
+<dialog aria-labelledby="title"><form method="dialog"><h2 id="title"></h2>
+<label id="field"><span data-t="version"></span><input dir="ltr" required maxlength="48" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,47}" autocomplete="off"></label>
+<p id="error" role="alert"></p><div class="row"><button type="button" id="cancel" data-t="cancel"></button><button class="primary" id="confirm"></button></div></form></dialog>
+</body></html>

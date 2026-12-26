@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement for the single-server edition
+title: "[Feature] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe your workflow without keys or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What should change and how would we test it?
+    validations:
+      required: true

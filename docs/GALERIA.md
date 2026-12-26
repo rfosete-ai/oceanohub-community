@@ -2,7 +2,7 @@
 
 [Início](../README.md) · [Instalação em nuvem](NUVEM.md) · [Arquitetura](ARQUITETURA.md) · [Como testar](TESTES.md)
 
-As telas abaixo mostram a edição Community 0.5.0 em português e árabe. As versões do portfólio e os valores de CPU, memória, disco e tempo de atividade são exemplos. Para explorar no seu computador, execute `./bin/oceanohub demo` no Linux ou `.\oceanohub.exe demo` no Windows e abra [127.0.0.1:3420](http://127.0.0.1:3420).
+As telas abaixo mostram a edição Community 0.6.0 em português e árabe. As versões do portfólio e os valores de CPU, memória, disco e tempo de atividade são exemplos. Para explorar no seu computador, execute `./bin/oceanohub demo` no Linux ou `.\oceanohub.exe demo` no Windows e abra [127.0.0.1:3420](http://127.0.0.1:3420).
 
 ## Idioma e planejamento
 

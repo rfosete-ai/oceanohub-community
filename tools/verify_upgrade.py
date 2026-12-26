@@ -116,7 +116,7 @@ def verify(root, exe, benchmark):
         html = get(3420, '/')
         assert b'example-v1' in html and b'example-v2' in html and key not in html
         if benchmark:
-            measure('0.5.0')
+            measure('0.6.0')
         assert original == fingerprint(data)
         invoke(new, 'activate', 'example-v1')
         assert get(8080, '/') == b'first'
@@ -132,7 +132,7 @@ def verify(root, exe, benchmark):
     invoke(new, 'check')
     assert (data / 'admin.key').read_bytes() == key
     assert len(list(data.glob('release-*'))) == 3
-    print('OK 0.4.0 -> 0.5.0 -> 0.4.0, same key, manifests, active site and rollback')
+    print('OK 0.4.0 -> 0.6.0 -> 0.4.0, same key, manifests, active site and rollback')
 
 
 if __name__ == '__main__':

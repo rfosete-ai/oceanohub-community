@@ -1,6 +1,6 @@
 # OceanoHub Community · Norsk bokmål
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM-planlegger](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Skjermbilder](../GALERIA.md) · [MIT](../../LICENSE) · [Frakoblet planlegger](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM-planlegger](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Skjermbilder](../GALERIA.md) · [MIT](../../LICENSE) · [Frakoblet planlegger](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)
 
 OceanoHub Community er den gratis Lite-utgaven av [OceanoHub](https://oceanohub.com/) med åpen kildekode. Kildekoden til fullversjonen forblir privat. Du kan forbedre denne Rust-utgaven og [foreslå endringer](../../CONTRIBUTING.md).
 
@@ -36,7 +36,7 @@ Oracle E2 Micro kan være begrenset til ett tilgjengelighetsdomene. Hvis det man
 
 Pakk ut ZIP-filen og åpne en terminal i mappen med `Cargo.toml`. Kjør bare kommandoene for leverandøren din, én om gangen. På Windows kan du bruke `py`. Ta vare på SHA-256-verdien som vises. OceanoHub Lite (Rust) følger med.
 
-[Last ned ZIP · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Last ned ZIP · v0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Erstatt `PROJECT_ID`, `VM` og `ZONE` med prosjekt-ID, instansnavn og sone. For Oracle er `KEY` banen til den private SSH-nøkkelen og `HOST` serverens IP.
 
@@ -45,7 +45,7 @@ Erstatt `PROJECT_ID`, `VM` og `ZONE` med prosjekt-ID, instansnavn og sone. For O
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -53,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
+scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -63,14 +63,14 @@ Kontroller arkitekturen og filen i SSH-økten.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.5.0.tar.gz"
+sha256sum "$HOME/oh-community-0.6.0.tar.gz"
 ```
 
 Stopp hvis SHA-256 avviker fra verdien på datamaskinen. Hvis verdiene stemmer, installer i en ny mappe og se etter **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

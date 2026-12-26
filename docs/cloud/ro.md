@@ -1,6 +1,6 @@
 # OceanoHub Community · Română
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Planificator VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Capturi de ecran](../GALERIA.md) · [MIT](../../LICENSE) · [Planificator offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Planificator VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Capturi de ecran](../GALERIA.md) · [MIT](../../LICENSE) · [Planificator offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)
 
 OceanoHub Community este ediția Lite gratuită și cu sursă deschisă a [OceanoHub](https://oceanohub.com/). Codul versiunii complete rămâne privat. Poți îmbunătăți această ediție scrisă în Rust și [propune modificări](../../CONTRIBUTING.md).
 
@@ -36,7 +36,7 @@ E2 Micro de la Oracle poate fi limitată la un domeniu de disponibilitate. Dacă
 
 Dezarhivează fișierul ZIP și deschide un terminal în folderul cu `Cargo.toml`. Rulează pe rând doar comenzile furnizorului ales. Pe Windows poți folosi `py`. Păstrează valoarea SHA-256 afișată. Pachetul include OceanoHub Lite (Rust).
 
-[Descarcă ZIP · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Descarcă ZIP · v0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Înlocuiește `PROJECT_ID`, `VM` și `ZONE` cu ID-ul proiectului, numele instanței și zona. Pentru Oracle pune calea către cheia SSH privată în loc de `KEY` și IP-ul serverului în loc de `HOST`.
 
@@ -45,7 +45,7 @@ Dezarhivează fișierul ZIP și deschide un terminal în folderul cu `Cargo.toml
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -53,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
+scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -63,14 +63,14 @@ Verifică arhitectura și fișierul în sesiunea SSH.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.5.0.tar.gz"
+sha256sum "$HOME/oh-community-0.6.0.tar.gz"
 ```
 
 Oprește-te dacă SHA-256 diferă de valoarea de pe calculator. Dacă se potrivește, instalează într-un director nou și caută **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

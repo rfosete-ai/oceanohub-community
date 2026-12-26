@@ -1,105 +1,101 @@
 # OceanoHub Community · Lite
 
-**Edição gratuita e de código aberto do [OceanoHub](https://oceanohub.com/).** A versão completa é proprietária e seu código permanece privado. A comunidade pode estudar, modificar e distribuir esta edição sob a [licença MIT](LICENSE) e propor melhorias por [pull request](CONTRIBUTING.md).
+The free, open-source Lite edition of [OceanoHub](https://oceanohub.com/) runs on a single server. The full edition remains proprietary and private. This repository is available under the [MIT license](LICENSE). [Contributions are welcome](CONTRIBUTING.md).
 
-[OceanoHub original](https://oceanohub.com/) · [Página oficial da Community](https://oceanohub.com/apps/oceanohub-community/) · [Planejar uma VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Código-fonte em ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip)
+[Original OceanoHub](https://oceanohub.com/) · [Official Community page](https://oceanohub.com/apps/oceanohub-community/) · [Plan a VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Download ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip)
 
-*Deploy a static website to a small Oracle Cloud or Google Cloud VM and roll back releases from a private dashboard.* [English quick start](docs/cloud/en.md) · [Cloud guides in 40 languages](docs/cloud/README.md)
+**Host a static website on your own Oracle Cloud or Google Cloud VM.** Upload a folder, check CPU, RAM and disk usage, and restore an earlier release from a private dashboard. Use it for a portfolio, a documentation site or a small project page.
 
-**Hospede um site estático na sua própria VM da Oracle Cloud ou do Google Cloud.** Publique uma pasta de HTML, CSS e JavaScript, acompanhe CPU, memória e disco e volte à versão anterior pelo painel. Um portfólio, uma página de projeto ou um site de documentação cabem nessa proposta.
+[English cloud guide](docs/cloud/en.md) · [Português](README.pt-BR.md) · [Español](docs/cloud/es.md) · [Français](docs/cloud/fr.md) · [简体中文](docs/cloud/zh-Hans.md) · [हिन्दी](docs/cloud/hi.md) · [العربية](docs/cloud/ar.md) · **[All 40 languages](docs/cloud/README.md)**
 
-[Português](docs/NUVEM.md) · [English](README.en.md) · [Español](docs/cloud/es.md) · [Français](docs/cloud/fr.md) · [简体中文](docs/cloud/zh-Hans.md) · [हिन्दी](docs/cloud/hi.md) · [العربية](docs/cloud/ar.md) · **[Todos os 40 idiomas](docs/cloud/README.md)**
+[0.6.0 preview](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.6.0) · [MIT license](LICENSE) · [Screenshots](docs/GALERIA.md) · [Test matrix](docs/TESTES.md)
 
-[Prévia 0.5.0](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.5.0) · [Licença MIT](LICENSE) · [Galeria](docs/GALERIA.md) · [Arquitetura](docs/ARQUITETURA.md) · [Testes](docs/TESTES.md)
+![OceanoHub Community dashboard preview](docs/cover.png)
 
-## Baixe a versão 0.5.0
+[![CI](https://github.com/rfosete-ai/oceanohub-community/actions/workflows/test.yml/badge.svg)](https://github.com/rfosete-ai/oceanohub-community/actions/workflows/test.yml) ![Version](https://img.shields.io/badge/version-0.6.0--preview-146674) ![License](https://img.shields.io/badge/license-MIT-146674) ![Downloads](https://img.shields.io/github/downloads/rfosete-ai/oceanohub-community/total)
 
-O servidor, a CLI e a renderização inicial do painel são escritos em Rust. O executável inclui a interface e o planejador. Para rodar o painel, basta o executável. A instalação como serviço usa Python 3 e systemd. O HTTPS é opcional e usa Caddy.
+**[Try the live demo](https://oceanohub.com/apps/oceanohub-community/demo/)** · [Compare tools and timings](docs/COMPARE.md) · [Discussions](https://github.com/rfosete-ai/oceanohub-community/discussions) · [Roadmap](ROADMAP.md)
 
-| Plataforma | Download | Depois de extrair |
-| --- | --- | --- |
-| Oracle Cloud Ampere A1 | [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-community-0.5.0-linux-arm64.tar.gz) | [Instalar na VM](docs/NUVEM.md#instalar) |
-| Google Cloud e2-micro | [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-community-0.5.0-linux-x64.tar.gz) | [Instalar na VM](docs/NUVEM.md#instalar) |
-| Windows 10 ou 11 | [Windows x64 portátil](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-community-0.5.0-windows-x64.zip) | Abra o PowerShell e rode `.\oceanohub.exe demo` |
+Publish a sample release, switch back and reset. The demo uses simulated data in your browser. No account, cloud VM or uploads required.
 
-Confira o [SHA-256 do arquivo](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/SHA256SUMS) antes de extrair. [Instalação e atualização](INSTALL.md) · [Compilar com Cargo](docs/TESTES.md#compilar).
+![Simulated publication and rollback](docs/demo.gif)
 
-![Painel de controle com recursos do servidor e histórico de publicações](docs/painel.png)
+## Quick install
 
-*Demonstração com indicadores ilustrativos.* [Publicar uma pasta](docs/publicar.png) · [Restaurar uma versão](docs/restaurar.png) · [Configurar HTTPS](docs/caddy.png) · [Ver no celular](docs/celular.png)
+On an existing Linux x64 or ARM64 server with systemd, Bash, Python 3, curl, tar and sha256sum, review [the script](deploy/bootstrap.sh) and [installation requirements](INSTALL.md#english) first. This installs or updates the service as root. Save your data and key before updating. Cloud providers may charge for infrastructure and traffic.
 
-## Escolha seu idioma
-
-O painel, o planejador e os [guias de instalação](docs/cloud/README.md) estão disponíveis em **40 idiomas**, com opções separadas para chinês simplificado e tradicional. Na primeira visita, o navegador indica o idioma. Se nenhum dos idiomas preferidos estiver disponível, a interface abre em inglês.
-
-Escolha **Idioma** para trocar sem recarregar a tela. **Automático** volta a seguir o navegador. O painel e o planejador aberto pelo menu compartilham a escolha no mesmo endereço. O site oficial e o HTML baixado têm armazenamento separado. Se o navegador bloquear o armazenamento, a troca vale para a página aberta.
-
-## Use as franquias gratuitas da nuvem
-
-O OceanoHub Community é gratuito. Os dois provedores oferecem franquias que podem cobrir uma VM pequena. **Escolha apenas um.** Confira na sua conta o custo de IP público, disco e tráfego antes de criar recursos. Créditos de boas-vindas expiram.
-
-| Onde instalar | Configuração sugerida para a faixa gratuita | Primeiro passo |
-| --- | --- | --- |
-| **Oracle Cloud** | Ampere A1, 1 OCPU, 2 GB de RAM e 50 GB de disco na região principal, se houver capacidade | [Franquias](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Criar conta](https://www.oracle.com/cloud/free/) · [Seguir o guia da Oracle](docs/NUVEM.md#oracle-cloud) |
-| **Google Cloud** | Uma `e2-micro` em região elegível dos EUA, disco padrão de 20 GB, acesso privado por IAP sem IPv4 externo | [Franquias](https://cloud.google.com/free/docs/free-cloud-features) · [Criar conta](https://cloud.google.com/free) · [Seguir o guia do Google](docs/NUVEM.md#google-cloud) |
-
-[Abra o planejador no site oficial](https://oceanohub.com/apps/oceanohub-community/planejador/) ou **[baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)** e abra o HTML no navegador. Ele começa com o [perfil econômico](docs/NUVEM.md#perfil-economico) e compara o uso previsto da conta com as franquias. O JSON gerado serve para preencher o console manualmente. Nenhum recurso é criado.
-
-Se você usa a linha de comando, o projeto traz [perfis para gcloud e OCI CLI](deploy/profiles/README.md) com disco, tamanho da VM e rede privada predefinidos. Use uma única forma de criação para evitar máquinas duplicadas.
-
-Para E2, recomendamos o Google. Na Oracle, a Ampere A1 permite chegar a 2 OCPUs e 12 GB de RAM com até 200 GB de volumes compartilhados na região principal, dentro das franquias. Consulte as [opções se faltar capacidade](docs/NUVEM.md#se-a-oracle-negar-a-criação) antes de migrar para uma conta paga.
-
-**Onde o site fica?** O servidor roda na nuvem. O endereço `127.0.0.1:3420` abre o painel no seu computador por um túnel SSH. Para receber visitantes, [configure seu domínio e HTTPS](docs/NUVEM.md#site-publico) e exponha somente o site. A VM privada do Google precisa de uma rota pública adicional para essa etapa, que pode gerar custos.
-
-**Como instalar?** O [passo a passo](docs/NUVEM.md) vai do cadastro até a primeira publicação em Ubuntu 24.04. Há um pacote offline para cada arquitetura. A versão Community atende um operador e um site por VM.
-
-## Prefere conhecer o painel antes de criar uma conta?
-
-Extraia o pacote da sua plataforma em uma pasta vazia. Use `.\oceanohub.exe demo` no Windows ou `./bin/oceanohub demo` no Linux. Se preferir compilar a partir do código-fonte, rode `cargo run --locked --release -- demo` na pasta do `Cargo.toml`.
-
-1. Abra o [painel](http://127.0.0.1:3420) e clique em **Abrir site**.
-2. Edite uma cópia de `example/index.html`. Clique em **Nova publicação** e escolha a pasta que contém o arquivo. Dê à versão um nome como `meu-site-v2`.
-3. Abra o arquivo privado `.oceano-demo/admin.key` em um editor local, copie a chave e confirme a publicação. Não a compartilhe.
-4. Para voltar, clique em **Ativar** na linha de `inicio`. O site muda imediatamente. Atualize a página para vê-lo.
-
-Para encerrar, use Ctrl+C. Execute o mesmo comando na mesma pasta para retomar a demonstração com a chave e o histórico intactos. A demonstração usa `.oceano-demo`, independentemente de `OCEANO_HOME`.
-
-## Teste opcional de HTTPS no computador
-
-No painel, escolha **Domínio e HTTPS → Teste local**. Com Python 3.10+ e [Caddy 2](https://caddyserver.com/docs/install) disponíveis, execute em outro terminal na pasta do projeto.
-
-```sh
-python3 deploy/local_https.py
+```bash
+curl -fsSL https://raw.githubusercontent.com/rfosete-ai/oceanohub-community/v0.6.0/deploy/bootstrap.sh | sudo bash
 ```
 
-O teste cria um certificado temporário para localhost, confere o redirecionamento e compara a página HTTPS com a original. Ao terminar, fecha o proxy e remove os arquivos temporários. A confiança do sistema permanece inalterada. No Windows, use `py` no lugar de `python3` se necessário.
+The installer checks the pinned archive hash before extraction. Follow [the guide](INSTALL.md#english) for private access and HTTPS. Never post your access key in a ticket.
 
-**Domínio próprio** gera um bloco Caddyfile para copiar. A configuração do servidor e do DNS é uma etapa separada.
+## Rust binaries · 0.6.0
 
-## Use a CLI com seus próprios dados
+[Oracle A1 · Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-arm64.tar.gz) · [Google e2-micro · Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-x64.tar.gz) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-windows-x64.zip) · [SHA256SUMS](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/SHA256SUMS) · [Installation and upgrades](INSTALL.md#english)
 
-Encerre a demonstração para liberar as portas. Em uma pasta nova, a CLI normal cria `.oceano`. Para separar os dados da aplicação, defina `OCEANO_HOME` com um caminho absoluto privado e use a mesma conta em todos os comandos.
+The Rust executable includes the server, command-line tools, dashboard, translations and planner. Python is used for the optional systemd installer. Node.js is a development dependency for browser tooling.
 
-No Linux, na pasta do pacote, use os comandos abaixo. No Windows, substitua `./bin/oceanohub` por `.\oceanohub.exe`.
+## Choose your language
+
+The dashboard, planner and [cloud guides](docs/cloud/README.md) support **40 languages**. Simplified and Traditional Chinese have separate options. The first visit follows the browser’s preferred languages and falls back to English if none is supported.
+
+Use **Language** to change languages without reloading, or **Automatic** to follow the browser again. The dashboard and the planner in its menu share your choice on the same origin. The official website and downloaded HTML have separate storage. If browser storage is unavailable, the choice applies to the current page.
+
+## Choose one provider
+
+The software is free. Check the provider's allowances for your account before creating resources. Welcome credits expire. Disks, public IPs and network traffic can lead to charges.
+
+| Provider | Suggested starting point | Get started |
+| --- | --- | --- |
+| **Oracle Cloud** | Ampere A1, 1 OCPU, 2 GB of RAM and a 50 GB boot volume in your home region, subject to capacity | [Create an account](https://www.oracle.com/cloud/free/) · [Oracle guide](docs/cloud/en.md#oracle-cloud) |
+| **Google Cloud** | One eligible e2-micro in the US with a 20 GB standard persistent disk, IAP and no external IPv4 | [Create an account](https://cloud.google.com/free) · [Google guide](docs/cloud/en.md#google-cloud) |
+
+[Open the VM planner](https://oceanohub.com/apps/oceanohub-community/planejador/) or **[download the offline planner](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)** and open the HTML file in a browser. Compare projected account usage with the free allowances and export a JSON reference for manual setup. The planner never creates resources. For E2, start with Google Cloud. For Arm, Oracle A1 can scale to 2 OCPUs and 12 GB of RAM within the shared allowance. The storage allowance is 200 GB across boot and block volumes in the home region.
+
+[Preview the planner](docs/planejador.png) · [Optional private VM settings for gcloud and OCI CLI](deploy/profiles/README.md)
+
+**The VM hosts the site.** A private SSH tunnel lets you open the remote dashboard at `127.0.0.1:3420` on your computer. To reach visitors, [configure a public endpoint, DNS and HTTPS](docs/cloud/en.md#https). Keep both internal ports private.
+
+![Server metrics and releases](docs/painel.png)
+
+## Local demo
+
+Extract the package for your platform into an empty folder. In PowerShell run `.\oceanohub.exe demo`. On Linux run `./bin/oceanohub demo`. To build from source with Rust 1.88 or later, use `cargo run --locked --release -- demo` from the directory containing `Cargo.toml`.
+
+Open the [dashboard](http://127.0.0.1:3420) and [site](http://127.0.0.1:8080). Choose **New release**, enter a new release ID, select a public folder containing index.html and supply the private key from .oceano-demo/admin.key. Select **Activate** to restore the previous release. Stop with Ctrl+C. Running the same command again preserves the demo.
+
+For a separate instance, set `OCEANO_HOME` to a private absolute path. On Linux run `./bin/oceanohub init` once, then `./bin/oceanohub serve`. To upgrade from 0.4.0, point to the existing data directory and run `check` before `serve`. The demo keeps separate data. Stop the demo with Ctrl+C to free both ports.
+
+## HTTPS
+
+With the demo running, Python 3.10+ and Caddy 2 on PATH, run `python3 deploy/local_https.py`. It starts a temporary loopback-only proxy, verifies the redirect, TLS certificate and content, then exits. Only the test client trusts this temporary certificate. For public hosting choose **Domain and HTTPS → Custom domain** and copy the generated block into your Caddyfile after DNS setup. Forward only the site and keep the administration port private.
+
+## Ubuntu 24.04
+
+Use a dedicated ARM64 or x64 VM with systemd. Check provider quotas, IP and traffic charges first. Verify the architecture-specific release tarball and its checksum, then run the following commands in the extracted directory.
 
 ```sh
-./bin/oceanohub init
-./bin/oceanohub publish meu-site example
-./bin/oceanohub check
-./bin/oceanohub serve
+sudo python3 deploy/install.py --bundled --check &&
+sudo python3 deploy/install.py --bundled &&
+python3 deploy/check.py &&
+sudo cat /var/lib/oceanohub/admin.key
 ```
 
-O `init` prepara a chave e a versão `inicio` no primeiro uso. Nos próximos inícios, use `serve`. No mesmo diretório e ambiente, o comando `list` exibe o histórico, `activate inicio` restaura o exemplo e `remove meu-site` exclui uma versão inativa. Para atualizar da 0.4.0, use a mesma pasta de dados e execute `check` antes de iniciar o novo servidor. [Guia de atualização da VM](docs/NUVEM.md#7-atualize-ou-encerre).
+Keep the key private. For an offline VM, run `python3 deploy/prepare.py --arch arm64` for Oracle Ampere A1 or `python3 deploy/prepare.py --arch x64` for a Google e2-micro on a connected computer. Transfer the verified archive, compare the printed SHA-256, extract it on the VM and use the same commands above.
 
-## Limites desta edição
+On your computer, replace USER and HOST and keep the tunnel open.
 
-- Um operador confiável, uma máquina e um site estático. Até 24 versões, 1.000 arquivos e 8 MiB por versão.
-- Cada pasta precisa de `index.html` na raiz. Extensões aceitas em minúsculas incluem html, css, js, json, png, jpg, jpeg, svg, webp, ico, woff2 e txt. A política padrão bloqueia recursos externos e scripts inline.
-- Envie apenas arquivos públicos. Arquivos JSON também podem conter segredos. O histórico local não substitui uma cópia independente dos dados.
-- A edição Lite roda de forma independente, sem assinatura ou conexão a um servidor do OceanoHub. Recursos da edição completa, como gerenciamento de várias máquinas e terminal remoto, ficam fora deste projeto.
+```sh
+ssh -N -L 3420:127.0.0.1:3420 -L 8080:127.0.0.1:8080 USER@HOST
+```
 
-[Como contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md) · [Licença](LICENSE) · [Histórico](CHANGELOG.md)
+Use the same local URLs as above. Keep both ports private. Read access to the dashboard is local to the server and writes require the key. Preserve /var/lib/oceanohub before upgrading and rerun the installer from a new release directory. It checks the dashboard and the served site, then attempts to restore the previous program and systemd unit if the upgrade fails.
 
-## Créditos
+Each instance hosts one static site for one trusted operator, up to 24 releases, 1,000 files and 8 MiB per release. Review every file before uploading. Never include secrets or customer data. External resources and inline scripts are blocked by default.
 
-O [OceanoHub original](https://oceanohub.com/) é o projeto que deu origem à edição Community. Esta edição preserva o fluxo de publicação do original em um escopo menor. [Conheça a edição Lite no site oficial](https://oceanohub.com/apps/oceanohub-community/).
+Run `cargo test --locked`, `cargo build --locked`, `node --test` and `python3 tools/test_deploy.py` to check a source release. See [Contributing](CONTRIBUTING.md), [Security](SECURITY.md) and the [MIT license](LICENSE).
+
+## Credits
+
+Community is an open-source edition of [OceanoHub](https://oceanohub.com/). The original product manages sites, APIs and servers. This [MIT-licensed edition](LICENSE) focuses on publishing one static site on a single server. [Visit the official project page](https://oceanohub.com/apps/oceanohub-community/).

@@ -1,12 +1,12 @@
 # OceanoHub Community · Cloud guides in 40 languages
 
-Rust · Lite · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-community-0.5.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-community-0.5.0-linux-x64.tar.gz) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-community-0.5.0-windows-x64.zip) · [SHA256SUMS](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/SHA256SUMS)
+Rust · Lite · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-x64.tar.gz) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-windows-x64.zip) · [SHA256SUMS](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/SHA256SUMS)
 
 [Início](../../README.md) · [English](../../README.en.md) · [Galeria / Screenshots](../GALERIA.md) · [MIT](../../LICENSE)
 
 **[Português](../NUVEM.md) · [English](en.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh-Hans.md) · [हिन्दी](hi.md) · [العربية](ar.md)**
 
-[OceanoHub](https://oceanohub.com/) · [Community](https://oceanohub.com/apps/oceanohub-community/) · [Planejador / VM planner](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Offline HTML](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html) · [Source](planejador.html) · [CLI profiles · Google / Oracle](../../deploy/profiles/README.md)
+[OceanoHub](https://oceanohub.com/) · [Community](https://oceanohub.com/apps/oceanohub-community/) · [Planejador / VM planner](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Offline HTML](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html) · [Source](planejador.html) · [CLI profiles · Google / Oracle](../../deploy/profiles/README.md)
 
 O painel, o planejador e os guias estão disponíveis em **40 idiomas**. São 41 opções com chinês simplificado e tradicional. O navegador define o idioma inicial. Use **Idioma** para escolher outra opção ou **Automático** para voltar às preferências do navegador. A escolha fica no navegador, quando o armazenamento está disponível. Confira preços, cotas e uso da conta antes de criar recursos.
 

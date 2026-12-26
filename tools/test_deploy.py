@@ -165,7 +165,7 @@ class Deployment(unittest.TestCase):
             install.bundled(self.base, 'x64')
 
     def test_public_check(self):
-        responses = [(200, b'ok', ''), (200, b'{"runtime":"rust","version":"0.5.0"}', ''), (200, b'OceanoHub', ''),
+        responses = [(200, b'ok', ''), (200, b'{"runtime":"rust","version":"0.6.0"}', ''), (200, b'OceanoHub', ''),
                      (200, b'hello', '')] + [(404, b'', '')]*4 + [(308, b'', 'https://meusite.com.br/')]
         with patch.object(check, 'read', side_effect=responses + [(200, b'other', '')]):
             with self.assertRaisesRegex(ValueError, 'HTTPS'):

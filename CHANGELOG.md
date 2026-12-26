@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.6.0 — Prévia da comunidade
+
+- Demonstração estática com publicação, restauração e métricas simuladas em 40 idiomas.
+- Instalação Linux com seleção de arquitetura e SHA-256 fixado para cada pacote.
+- Guia principal em inglês, versão em português, comparativos, roteiro e formulários de contribuição.
+
 ## 0.5.0 — OceanoHub Community Lite em Rust
 
 - O servidor local, a CLI, as métricas e a renderização inicial do painel passam para Rust. O executável inclui a interface, os 41 catálogos de 40 idiomas e o planejador.

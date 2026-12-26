@@ -1,6 +1,6 @@
 # OceanoHub Community · தமிழ்
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM திட்டமிடல்](https://oceanohub.com/apps/oceanohub-community/planejador/) · [திரைப் படங்கள்](../GALERIA.md) · [MIT](../../LICENSE) · [இணையமற்ற திட்டமிடல் கருவி](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM திட்டமிடல்](https://oceanohub.com/apps/oceanohub-community/planejador/) · [திரைப் படங்கள்](../GALERIA.md) · [MIT](../../LICENSE) · [இணையமற்ற திட்டமிடல் கருவி](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)
 
 OceanoHub Community என்பது [OceanoHub](https://oceanohub.com/) திட்டத்தின் இலவசத் திறந்த மூல Lite பதிப்பு. முழுப் பதிப்பின் மூலக் குறியீடு தனிப்பட்டதாக இருக்கும். Rust மொழியில் உருவான இந்தப் பதிப்பை மேம்படுத்தி [மாற்றங்களை முன்மொழியலாம்](../../CONTRIBUTING.md).
 
@@ -36,7 +36,7 @@ Oracle E2 Micro ஒரே கிடைப்புப் பகுதிக்�
 
 ZIP-ஐப் பிரித்து `Cargo.toml` உள்ள கோப்புறையில் முனையத்தைத் திறக்கவும். உங்கள் வழங்குநருக்குரிய கட்டளைகளை மட்டும் ஒவ்வொன்றாக இயக்கவும். Windows-இல் `py` பயன்படுத்தலாம். தோன்றும் SHA-256 மதிப்பைச் சேமிக்கவும். OceanoHub Lite (Rust) தொகுப்பில் உள்ளது.
 
-[ZIP பதிவிறக்கம் · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP பதிவிறக்கம் · v0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 `PROJECT_ID`, `VM`, `ZONE` இடங்களில் திட்ட அடையாளம், இயந்திரப் பெயர், மண்டலம் ஆகியவற்றை இடவும். Oracle-இல் `KEY` என்பது தனிப்பட்ட SSH விசையின் பாதை, `HOST` என்பது சேவையக IP.
 
@@ -45,7 +45,7 @@ ZIP-ஐப் பிரித்து `Cargo.toml` உள்ள கோப்ப
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -53,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
+scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -63,14 +63,14 @@ SSH அமர்வில் கட்டமைப்பையும் அன�
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.5.0.tar.gz"
+sha256sum "$HOME/oh-community-0.6.0.tar.gz"
 ```
 
 கணினியில் உள்ள SHA-256 மதிப்பு வேறுபட்டால் நிறுத்தவும். பொருந்தினால் புதிய கோப்புறையில் நிறுவி **OK** வந்ததை உறுதிப்படுத்தவும்.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

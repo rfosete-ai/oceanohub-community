@@ -1,6 +1,6 @@
 # OceanoHub Community · Català
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Planificador de VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Captures](../GALERIA.md) · [MIT](../../LICENSE) · [Planificador fora de línia](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Planificador de VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Captures](../GALERIA.md) · [MIT](../../LICENSE) · [Planificador fora de línia](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)
 
 OceanoHub Community és l’edició Lite gratuïta i de codi obert d’[OceanoHub](https://oceanohub.com/). El codi de la versió completa continua sent privat. Pots millorar aquesta edició escrita en Rust i [proposar canvis](../../CONTRIBUTING.md).
 
@@ -36,7 +36,7 @@ Oracle pot limitar E2 Micro a un sol domini de disponibilitat. Si falta capacita
 
 Descomprimeix el ZIP i obre un terminal a la carpeta de `Cargo.toml`. Executa només les ordres del proveïdor triat, una per una. Al Windows pots fer servir `py`. Desa el valor SHA-256 que apareix. El paquet inclou OceanoHub Lite (Rust).
 
-[Baixa el ZIP · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Baixa el ZIP · v0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Substitueix `PROJECT_ID`, `VM` i `ZONE` per l’identificador del projecte, el nom de la instància i la zona. A Oracle fes servir el camí de la clau SSH privada per a `KEY` i la IP del servidor per a `HOST`.
 
@@ -45,7 +45,7 @@ Substitueix `PROJECT_ID`, `VM` i `ZONE` per l’identificador del projecte, el n
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -53,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
+scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -63,14 +63,14 @@ Comprova l’arquitectura i el fitxer rebut a la sessió SSH.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.5.0.tar.gz"
+sha256sum "$HOME/oh-community-0.6.0.tar.gz"
 ```
 
 Si el valor SHA-256 difereix del de l’ordinador, atura’t. Si coincideixen, instal·la en una carpeta nova i comprova que aparegui **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

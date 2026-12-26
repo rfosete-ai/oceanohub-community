@@ -1,6 +1,6 @@
 # OceanoHub Community · हिन्दी
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM योजनाकार](https://oceanohub.com/apps/oceanohub-community/planejador/) · [स्क्रीनशॉट](../GALERIA.md) · [MIT](../../LICENSE) · [ऑफ़लाइन योजना](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM योजनाकार](https://oceanohub.com/apps/oceanohub-community/planejador/) · [स्क्रीनशॉट](../GALERIA.md) · [MIT](../../LICENSE) · [ऑफ़लाइन योजना](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)
 
 OceanoHub Community, [OceanoHub](https://oceanohub.com/) का मुफ़्त और ओपन सोर्स Lite संस्करण है। पूरा संस्करण निजी है। आप Rust में बने इस संस्करण को बेहतर बना सकते हैं और [अपने बदलाव भेज सकते हैं](../../CONTRIBUTING.md)।
 
@@ -36,7 +36,7 @@ Oracle में E2 Micro एक ही उपलब्धता डोमेन
 
 ZIP खोलकर `Cargo.toml` वाले फ़ोल्डर में टर्मिनल खोलें। अपनी सेवा के कमांड एक-एक करके चलाएँ। Windows पर ज़रूरत हो तो `py` इस्तेमाल करें। दिखाया गया SHA-256 सहेजें। पैकेज में OceanoHub Lite (Rust) शामिल है।
 
-[ZIP डाउनलोड करें · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP डाउनलोड करें · v0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 `PROJECT_ID`, `VM` और `ZONE` की जगह प्रोजेक्ट आईडी, मशीन का नाम और ज़ोन डालें। Oracle में `KEY` की जगह निजी कुंजी का पथ और `HOST` की जगह सर्वर का IP दें।
 
@@ -45,7 +45,7 @@ ZIP खोलकर `Cargo.toml` वाले फ़ोल्डर में �
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -53,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
+scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -63,14 +63,14 @@ SSH सत्र में मशीन का आर्किटेक्चर
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.5.0.tar.gz"
+sha256sum "$HOME/oh-community-0.6.0.tar.gz"
 ```
 
 यदि SHA-256 कंप्यूटर के मान से अलग है तो रुकें। मेल खाने पर नई डायरेक्टरी में इंस्टॉल करें और **OK** देखें।
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

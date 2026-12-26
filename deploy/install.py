@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = Path('/opt/oceanohub')
 STATE = Path('/var/lib/oceanohub')
 UNIT = Path('/etc/systemd/system/oceanohub.service')
-VERSION = '0.5.0'
+VERSION = '0.6.0'
 MAX_BINARY = 32 * 1024 * 1024
 
 

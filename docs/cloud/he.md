@@ -1,6 +1,6 @@
 # OceanoHub Community · עברית
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [תכנון מכונה וירטואלית](https://oceanohub.com/apps/oceanohub-community/planejador/) · [צילומי מסך](../GALERIA.md) · [MIT](../../LICENSE) · [מתכנן לא מקוון](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.5.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [תכנון מכונה וירטואלית](https://oceanohub.com/apps/oceanohub-community/planejador/) · [צילומי מסך](../GALERIA.md) · [MIT](../../LICENSE) · [מתכנן לא מקוון](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)
 
 OceanoHub Community היא מהדורת Lite חינמית בקוד פתוח של [OceanoHub](https://oceanohub.com/). קוד המקור של הגרסה המלאה נשאר פרטי. אפשר לשפר מהדורה זו שנכתבה ב־Rust ו[להציע שינויים](../../CONTRIBUTING.md).
 
@@ -36,7 +36,7 @@ OceanoHub Community היא מהדורת Lite חינמית בקוד פתוח של
 
 חלצו את קובץ ה־ZIP ופתחו מסוף בתיקייה של `Cargo.toml`. הריצו רק את פקודות הספק שבחרתם, אחת בכל פעם. ב־Windows אפשר להשתמש ב־`py`. שמרו את ערך SHA-256 המוצג. החבילה כוללת OceanoHub Lite (Rust).
 
-[הורדת ZIP · v0.5.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.5.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[הורדת ZIP · v0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 החליפו את `PROJECT_ID`, `VM` ואת `ZONE` במזהה הפרויקט, בשם המכונה ובאזור הזמינות. ב־Oracle החליפו את `KEY` בנתיב למפתח SSH הפרטי ואת `HOST` בכתובת השרת.
 
@@ -45,7 +45,7 @@ OceanoHub Community היא מהדורת Lite חינמית בקוד פתוח של
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.5.0-linux-x64.tar.gz VM:~/oh-community-0.5.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -53,7 +53,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.5.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.5.0.tar.gz
+scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -63,14 +63,14 @@ ssh -i "KEY" ubuntu@HOST
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.5.0.tar.gz"
+sha256sum "$HOME/oh-community-0.6.0.tar.gz"
 ```
 
 אם ערך SHA-256 שונה מזה שבמחשב, עצרו. אם הערכים זהים, התקינו בתיקייה חדשה וחפשו **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.5.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
