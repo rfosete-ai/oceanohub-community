@@ -1,5 +1,12 @@
 # Histórico
 
+## Guias e perfis de nuvem após a versão 0.3.0
+
+- [Instalação do cadastro ao domínio](docs/NUVEM.md), com acesso privado, limites mensais e alternativas para falta de capacidade.
+- [Guias em 40 idiomas](docs/cloud/README.md), com uma tabela dos controles em português e comandos verificados em conjunto.
+- [Planejador offline](docs/cloud/planejador.html) para comparar cenários com as franquias de uso e [perfis de VM](deploy/profiles/README.md) para gcloud e OCI CLI.
+- Sem mudanças no programa da versão 0.3.0. Para obter os novos arquivos, use o [ZIP atualizado](https://github.com/rfosete-ai/oceanohub-community/archive/refs/heads/main.zip).
+
 ## 0.3.0 — instalação e HTTPS
 
 - Demonstração com um comando, histórico persistente e painel adaptado a telas pequenas.

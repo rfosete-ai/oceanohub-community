@@ -2,7 +2,7 @@
 
 **Host a static website on your own Oracle Cloud or Google Cloud VM.** Upload a folder, check CPU, RAM and disk usage, and restore an earlier release from a private dashboard. Use it for a portfolio, a documentation site or a small project page. The dashboard is in Brazilian Portuguese.
 
-[English cloud guide](docs/cloud/en.md) · [Português](README.md) · [Español](docs/cloud/es.md) · [Français](docs/cloud/fr.md) · [简体中文](docs/cloud/zh-Hans.md) · [हिन्दी](docs/cloud/hi.md) · [العربية](docs/cloud/ar.md) · **[All languages](docs/cloud/README.md)**
+[English cloud guide](docs/cloud/en.md) · [Português](README.md) · [Español](docs/cloud/es.md) · [Français](docs/cloud/fr.md) · [简体中文](docs/cloud/zh-Hans.md) · [हिन्दी](docs/cloud/hi.md) · [العربية](docs/cloud/ar.md) · **[All 40 languages](docs/cloud/README.md)**
 
 [0.3.0 preview](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.3.0) · [MIT license](LICENSE) · [Screenshots](docs/GALERIA.md) · [Test matrix](docs/TESTES.md)
 
