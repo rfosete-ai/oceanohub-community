@@ -1,8 +1,10 @@
+<a href="https://oceanohub.com/"><img src="../../docs/oceanohub.png" width="342" alt="OceanoHub.com"></a>
+
 # OceanoHub Community · 한국어
 
-**[WordPress · 0.7.0 · 웹사이트 · 블로그 · 쇼핑몰](../WORDPRESS.md)** · 별도 도메인이나 하위 도메인을 사용하세요. 쇼핑몰에는 결제를 활성화하지 않고 WooCommerce를 설치합니다. [📷](../GALERIA.md#wordpress)
+**[WordPress · 0.7.1 · 웹사이트 · 블로그 · 쇼핑몰](../WORDPRESS.md)** · 별도 도메인이나 하위 도메인을 사용하세요. 쇼핑몰에는 결제를 활성화하지 않고 WooCommerce를 설치합니다. [📷](../GALERIA.md#wordpress)
 
-**[다운로드 · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [파일 수 · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+**[다운로드 · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [파일 수 · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS)
 
 **무료로 체험** · 도메인이나 서버 없이 브라우저에서 잠시 체험하세요. 예시 데이터를 사용하고 닫거나 새로고침하기 전에 내보내세요.
 

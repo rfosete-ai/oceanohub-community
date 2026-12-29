@@ -1,14 +1,14 @@
-# OceanoHub Community · Lite · 0.7.0
+# OceanoHub Community · Lite · 0.7.1
 
-[Comece aqui · Start here](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html) · [WordPress e WooCommerce](docs/WORDPRESS.md) · [WordPress guide](docs/WORDPRESS.md#english) · [Arquivos / Files / SFTP](docs/FILES.md)
+[Comece aqui · Start here](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html) · [WordPress e WooCommerce](docs/WORDPRESS.md) · [WordPress guide](docs/WORDPRESS.md#english) · [Arquivos / Files / SFTP](docs/FILES.md)
 
-[Português](#português) · [English](#english) · [40 languages](https://github.com/rfosete-ai/oceanohub-community/tree/v0.7.0/docs/cloud) · [OceanoHub](https://oceanohub.com/)
+[Português](#português) · [English](#english) · [40 languages](https://github.com/rfosete-ai/oceanohub-community/tree/v0.7.1/docs/cloud) · [OceanoHub](https://oceanohub.com/)
 
 ## Português
 
 Esta é a edição gratuita e aberta do OceanoHub. O software publicado neste projeto tem licença MIT. O sistema completo permanece privado. Consulte os custos do provedor antes de criar uma VM.
 
-Confira o arquivo recebido com o [SHA256SUMS da versão](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS). Extraia em uma pasta vazia. Para atualizar uma instalação existente, preserve os dados em uma pasta privada separada e pare de publicar durante a troca.
+Confira o arquivo recebido com o [SHA256SUMS da versão](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS). Extraia em uma pasta vazia. Para atualizar uma instalação existente, preserve os dados em uma pasta privada separada e pare de publicar durante a troca.
 
 ### Quero experimentar um blog ou uma loja
 
@@ -32,13 +32,13 @@ sudo python3 deploy/install.py --bundled &&
 python3 deploy/check.py
 ```
 
-O instalador usa o programa incluído e guarda o estado em `/var/lib/oceanohub`. Em uma atualização da edição Community, rode o mesmo bloco na pasta nova. Use o [guia de acesso](https://github.com/rfosete-ai/oceanohub-community/blob/v0.7.0/docs/NUVEM.md) para abrir o painel por túnel SSH e consultar a chave. Mantenha 3420 e 8080 privadas. Para o domínio do site estático, encaminhe somente a porta 8080. O WordPress usa um endereço separado com PHP-FPM. Nunca compartilhe a chave ou coloque a pasta de dados no Git.
+O instalador usa o programa incluído e guarda o estado em `/var/lib/oceanohub`. Em uma atualização da edição Community, rode o mesmo bloco na pasta nova. Use o [guia de acesso](https://github.com/rfosete-ai/oceanohub-community/blob/v0.7.1/docs/NUVEM.md) para abrir o painel por túnel SSH e consultar a chave. Mantenha 3420 e 8080 privadas. Para o domínio do site estático, encaminhe somente a porta 8080. O WordPress usa um endereço separado com PHP-FPM. Nunca compartilhe a chave ou coloque a pasta de dados no Git.
 
 ## English
 
 This is the free, MIT-licensed Lite edition of [OceanoHub](https://oceanohub.com/). The full edition is private. Check provider charges before provisioning anything.
 
-Verify the package against the [release SHA256SUMS](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS) and unpack into an empty folder. Keep your private data directory separate from the binary and from files for publication. During upgrades keep the data safe and stop publishing until verification finishes.
+Verify the package against the [release SHA256SUMS](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS) and unpack into an empty folder. Keep your private data directory separate from the binary and from files for publication. During upgrades keep the data safe and stop publishing until verification finishes.
 
 **Try a blog or store.** Open the downloaded **Start here** guide or `Start.html` in the Windows ZIP. Choose **Website**, **Blog** or **Store**, then **Try for free**. WordPress Playground is temporary. Use sample data and export before closing or refreshing. To run your actual site, choose **Use my server** and read the [setup guide](docs/WORDPRESS.md#english). The first server setup requires SSH.
 
@@ -48,4 +48,4 @@ Verify the package against the [release SHA256SUMS](https://github.com/rfosete-a
 
 For a persistent standalone site, set `OCEANO_HOME` to the same absolute data directory every time. Run `init` once on a fresh installation. Use `check`, then `serve` on subsequent starts, including a 0.4.0 data directory. Keep `admin.key` private.
 
-**Ubuntu 24.04 VM** — Choose ARM64 for Oracle A1 or x64 for Google e2-micro. Stop the demo. Run the three Linux commands above from the unpacked directory for a fresh installation or a Community service upgrade. Data lives in `/var/lib/oceanohub`. Follow the [SSH instructions](https://github.com/rfosete-ai/oceanohub-community/blob/v0.7.0/docs/cloud/en.md) and keep both loopback ports private. Proxy the static hostname to port 8080 only. Use a separate hostname with PHP-FPM for WordPress.
+**Ubuntu 24.04 VM** — Choose ARM64 for Oracle A1 or x64 for Google e2-micro. Stop the demo. Run the three Linux commands above from the unpacked directory for a fresh installation or a Community service upgrade. Data lives in `/var/lib/oceanohub`. Follow the [SSH instructions](https://github.com/rfosete-ai/oceanohub-community/blob/v0.7.1/docs/cloud/en.md) and keep both loopback ports private. Proxy the static hostname to port 8080 only. Use a separate hostname with PHP-FPM for WordPress.

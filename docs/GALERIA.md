@@ -2,11 +2,11 @@
 
 [Início](../README.md) · [Instalação em nuvem](NUVEM.md) · [Arquitetura](ARQUITETURA.md) · [Como testar](TESTES.md)
 
-As primeiras imagens mostram o guia, o editor e o WordPress da 0.7.0 no Chrome. A loja usa dados de demonstração. A seção de idiomas e as telas seguintes ilustram a 0.6.0. As versões de portfólio e as métricas são exemplos.
+As primeiras imagens mostram o guia, o editor e o WordPress da 0.7.1 no Chrome. A loja usa dados de demonstração. A seção de idiomas e as telas seguintes ilustram a 0.6.0. As versões de portfólio e as métricas são exemplos.
 
 ## Começar
 
-[Baixe o guia](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html). Escolha um site, um blog ou uma loja. **Testar grátis** abre uma sessão temporária no WordPress Playground. **Usar meu servidor** mostra os requisitos antes da instalação.
+[Baixe o guia](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html). Escolha um site, um blog ou uma loja. **Testar grátis** abre uma sessão temporária no WordPress Playground. **Usar meu servidor** mostra os requisitos antes da instalação.
 
 ![Guia inicial com a opção Loja e o teste gratuito](start.png)
 

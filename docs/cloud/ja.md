@@ -1,8 +1,8 @@
 # OceanoHub Community · 日本語
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM プランナー](https://oceanohub.com/apps/oceanohub-community/planejador/) · [画面例](../GALERIA.md) · [MIT](../../LICENSE) · [オフライン計算ツール](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM プランナー](https://oceanohub.com/apps/oceanohub-community/planejador/) · [画面例](../GALERIA.md) · [MIT](../../LICENSE) · [オフライン計算ツール](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-planner.html)
 
-**[WordPress · WooCommerce · ダウンロード Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [インストール](../WORDPRESS.md) · [ファイル数 · SFTP](../FILES.md)
+**[WordPress · WooCommerce · ダウンロード Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [インストール](../WORDPRESS.md) · [ファイル数 · SFTP](../FILES.md)
 
 サイト / ブログ · 1 GiB · ショップ · 2 GiB. 最初に一度だけ SSH で VM を準備します。メモリは目安です。リソースを追加する前に料金を確認してください。
 
@@ -40,7 +40,7 @@ Oracle の E2 Micro は利用可能な可用性ドメインが 1 つに限られ
 
 ZIP を展開し、`Cargo.toml` があるフォルダーで端末を開きます。選んだ事業者のコマンドだけを 1 行ずつ実行します。Windows では必要に応じて `py` を使います。表示された SHA-256 を控えてください。パッケージには OceanoHub Lite (Rust) が含まれます。
 
-[ZIP をダウンロード · v0.7.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP をダウンロード · v0.7.1](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.1.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 `PROJECT_ID`、`VM`、`ZONE` をプロジェクト ID、インスタンス名、ゾーンに置き換えます。Oracle では `KEY` に SSH 秘密鍵のパス、`HOST` にサーバーの IP を指定します。
 
@@ -49,7 +49,7 @@ ZIP を展開し、`Cargo.toml` があるフォルダーで端末を開きます
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.7.0-linux-x64.tar.gz VM:~/oh-community-0.7.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.7.1-linux-x64.tar.gz VM:~/oh-community-0.7.1.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -57,7 +57,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.7.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.0.tar.gz
+scp -i "KEY" oceanohub-community-0.7.1-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.1.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -67,14 +67,14 @@ SSH セッションで CPU アーキテクチャと転送したファイルを�
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.7.0.tar.gz"
+sha256sum "$HOME/oh-community-0.7.1.tar.gz"
 ```
 
 SHA-256 が手元の値と違う場合は中止します。一致したら新しいディレクトリにインストールし、**OK** を確認します。
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.7.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.7.1.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

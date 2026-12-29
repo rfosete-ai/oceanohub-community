@@ -1,8 +1,10 @@
+<a href="https://oceanohub.com/"><img src="../../docs/oceanohub.png" width="342" alt="OceanoHub.com"></a>
+
 # OceanoHub Community · 繁體中文
 
-**[WordPress · 0.7.0 · 網站 · 部落格 · 網路商店](../WORDPRESS.md)** · 請使用獨立的網域或子網域。商店會安裝 WooCommerce，且不會啟用付款功能。 [📷](../GALERIA.md#wordpress)
+**[WordPress · 0.7.1 · 網站 · 部落格 · 網路商店](../WORDPRESS.md)** · 請使用獨立的網域或子網域。商店會安裝 WooCommerce，且不會啟用付款功能。 [📷](../GALERIA.md#wordpress)
 
-**[下載 · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [檔案數 · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+**[下載 · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [檔案數 · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS)
 
 **免費試用** · 直接在瀏覽器中暫時試用，無需網域或伺服器。請使用範例資料，並在關閉或重新整理前匯出。
 

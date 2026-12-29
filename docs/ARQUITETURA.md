@@ -89,4 +89,4 @@ O diretório de entrada usa o grupo `oceano-wp-bridge`. A conta do painel pode l
 
 ## Como validar uma atualização
 
-Teste publicar duas versões diferentes, reiniciar o processo, voltar para a primeira e ler o site. Confirme que o painel não responde na interface pública. A ferramenta `tools/verify_upgrade.py` usa o código publicado da 0.4.0, confere o estado antes e depois de abrir a 0.7.0 e testa o caminho de volta. Registre a versão do OceanoHub, arquitetura, número de arquivos e memória em repouso e sob carga ao reportar resultados.
+Teste publicar duas versões diferentes, reiniciar o processo, voltar para a primeira e ler o site. Confirme que o painel não responde na interface pública. A ferramenta `tools/verify_upgrade.py` usa o código publicado da 0.4.0, confere o estado antes e depois de abrir a 0.7.1 e testa o caminho de volta. Registre a versão do OceanoHub, arquitetura, número de arquivos e memória em repouso e sob carga ao reportar resultados.

@@ -9,15 +9,15 @@ install_community() (
   fi
   for cmd in curl sha256sum python3 tar systemctl mktemp; do command -v "$cmd" >/dev/null; done
   case $(uname -m) in
-    x86_64) arch=x64; hash=0b32459ee70645bfe8c2979ae0ab00de8009499c294691983f12105c69950fc3 ;;
-    aarch64|arm64) arch=arm64; hash=b327f1dbfa209c373c8b30419121fa6f59d60a017e78e93cc66be4de3af4d42f ;;
+    x86_64) arch=x64; hash=164b837d9a59947314545bfd540acf4e6e92a1cc221d0abd0d559c182d8a2835 ;;
+    aarch64|arm64) arch=arm64; hash=5114c868f26491e6886c20a7b00557bb010fc29aa7d875bf4e459cb4a047ba7c ;;
     *) echo 'Unsupported CPU' >&2; exit 1 ;;
   esac
   dir=$(mktemp -d /tmp/oceano.XXXXXXXX)
   trap 'rm -rf -- "$dir"' EXIT
   cd "$dir"
-  file="oceanohub-community-0.7.0-linux-$arch.tar.gz"
-  curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o "$file" "https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/$file"
+  file="oceanohub-community-0.7.1-linux-$arch.tar.gz"
+  curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o "$file" "https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/$file"
   printf '%s  %s\n' "$hash" "$file" | sha256sum -c -
   tar -xzf "$file"
   cd oceanohub-community

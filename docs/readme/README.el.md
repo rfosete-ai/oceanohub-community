@@ -1,8 +1,10 @@
+<a href="https://oceanohub.com/"><img src="../../docs/oceanohub.png" width="342" alt="OceanoHub.com"></a>
+
 # OceanoHub Community · Ελληνικά
 
-**[WordPress · 0.7.0 · Ιστότοπος · Ιστολόγιο · Κατάστημα](../WORDPRESS.md)** · Χρησιμοποιήστε ξεχωριστό τομέα ή υποτομέα. Το κατάστημα εγκαθιστά το WooCommerce χωρίς ενεργοποίηση πληρωμών. [📷](../GALERIA.md#wordpress)
+**[WordPress · 0.7.1 · Ιστότοπος · Ιστολόγιο · Κατάστημα](../WORDPRESS.md)** · Χρησιμοποιήστε ξεχωριστό τομέα ή υποτομέα. Το κατάστημα εγκαθιστά το WooCommerce χωρίς ενεργοποίηση πληρωμών. [📷](../GALERIA.md#wordpress)
 
-**[Λήψη · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Αρχεία · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+**[Λήψη · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [Αρχεία · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS)
 
 **Δωρεάν δοκιμή** · Προσωρινή δοκιμή στο πρόγραμμα περιήγησης χωρίς τομέα ή διακομιστή. Χρησιμοποιήστε δείγματα και κάντε εξαγωγή πριν το κλείσιμο ή την ανανέωση.
 

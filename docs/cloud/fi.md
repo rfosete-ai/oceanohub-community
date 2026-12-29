@@ -1,8 +1,8 @@
 # OceanoHub Community · Suomi
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM-suunnittelija](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Kuvakaappaukset](../GALERIA.md) · [MIT](../../LICENSE) · [Paikallinen laskuri](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM-suunnittelija](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Kuvakaappaukset](../GALERIA.md) · [MIT](../../LICENSE) · [Paikallinen laskuri](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-planner.html)
 
-**[WordPress · WooCommerce · Lataa Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Asenna](../WORDPRESS.md) · [Tiedostot · SFTP](../FILES.md)
+**[WordPress · WooCommerce · Lataa Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [Asenna](../WORDPRESS.md) · [Tiedostot · SFTP](../FILES.md)
 
 Verkkosivusto / Blogi · 1 GiB · Verkkokauppa · 2 GiB. Valmistele virtuaalikone kerran SSH:n kautta. Muistin tarve on arvio. Tarkista kulut ennen resurssien lisäämistä.
 
@@ -40,7 +40,7 @@ Oraclen E2 Micro voi olla saatavilla vain yhdellä saatavuusalueella. Jos A1-kap
 
 Pura ZIP ja avaa pääte kansiossa, jossa `Cargo.toml` on. Suorita vain valitsemasi palveluntarjoajan komennot yksi kerrallaan. Windowsissa voit käyttää komentoa `py`. Tallenna näytetty SHA-256-tiiviste. OceanoHub Lite (Rust) sisältyy pakettiin.
 
-[Lataa ZIP · v0.7.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Lataa ZIP · v0.7.1](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.1.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Korvaa `PROJECT_ID`, `VM` ja `ZONE` projektin tunnuksella, koneen nimellä ja vyöhykkeellä. Oraclessa `KEY` on yksityisen SSH-avaimen polku ja `HOST` palvelimen IP-osoite.
 
@@ -49,7 +49,7 @@ Korvaa `PROJECT_ID`, `VM` ja `ZONE` projektin tunnuksella, koneen nimellä ja vy
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.7.0-linux-x64.tar.gz VM:~/oh-community-0.7.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.7.1-linux-x64.tar.gz VM:~/oh-community-0.7.1.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -57,7 +57,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.7.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.0.tar.gz
+scp -i "KEY" oceanohub-community-0.7.1-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.1.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -67,14 +67,14 @@ Tarkista arkkitehtuuri ja siirretty tiedosto SSH-istunnossa.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.7.0.tar.gz"
+sha256sum "$HOME/oh-community-0.7.1.tar.gz"
 ```
 
 Keskeytä, jos SHA-256 poikkeaa tietokoneen arvosta. Jos arvot täsmäävät, asenna uuteen hakemistoon ja varmista, että näet **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.7.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.7.1.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

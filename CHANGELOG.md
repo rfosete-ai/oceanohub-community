@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.7.1 — Marca oficial do OceanoHub
+
+- A assinatura azul do [OceanoHub](https://oceanohub.com/) identifica o painel, o guia inicial, o planejador, a demonstração e os READMEs em 40 idiomas.
+- O veleiro identifica a aba do navegador. O painel, o guia e o planejador carregam a marca localmente, inclusive sem internet.
+- Os sites dos usuários continuam com identidade própria. A edição preserva chaves, publicações e configurações.
+
 ## 0.7.0 — Site, blog e loja
 
 - [Guia de início](docs/start.html) em 40 idiomas. Experimente no WordPress Playground e consulte os custos antes de preparar um servidor.

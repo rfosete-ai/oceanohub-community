@@ -2,7 +2,7 @@
 :root{font:15px "Segoe UI",system-ui,sans-serif;color:#12283e;background:#f4f7fb;--teal:#007669;--line:#dce5ee}
 body,h1,h2,p{margin:0}
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-a,button,.logo,article div{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+a,button,article div{display:inline-flex;align-items:center;gap:9px;font-weight:600}
 a{text-decoration:none;color:var(--teal)}
 a:hover{text-decoration:underline}
 button,input,select{font:inherit;border-radius:9px;border:1px solid var(--line);background:white;color:inherit;padding:10px 14px}
@@ -12,10 +12,11 @@ button:disabled{opacity:.6;cursor:wait}
 .primary{background:var(--teal);color:white;padding:13px 18px;border:none;box-shadow:0 3px 7px #06403e18}
 .primary:hover{background:#005c53}
 aside{position:fixed;inset-block:0;inset-inline-start:0;width:246px;padding:30px 16px 18px;display:flex;flex-direction:column;overflow-y:auto;background:#0b2036;color:white}
-.logo{font-size:23px;letter-spacing:-.8px;margin-inline-start:10px}
-.logo svg{color:#48e6ce;width:38px;height:38px;stroke-width:3.8}
+.logo{display:block;width:min(100%,214px);padding:8px 7px;background:white;border-radius:10px}
+.logo img{display:block;width:100%;height:auto}
+.logo:focus-visible{outline:3px solid #65e6d3;outline-offset:3px}
 small{font-size:11px;font-weight:700;letter-spacing:1.4px;color:#617288}
-aside small{display:block;margin:6px 0 28px 24px;color:#90abbf}
+aside small{display:block;margin:10px 0 22px;text-align:center;letter-spacing:1.1px;color:#b5ccde}
 nav a{display:flex;min-width:0;color:#bfd0e1;gap:14px;padding:14px 16px;margin-bottom:6px;border-radius:10px}
 nav a.active,nav a:hover{background:#123f50;color:#6bf2d8;text-decoration:none}
 footer{margin:16px 12px 0;color:#9cb3ca;line-height:1.7;font-size:13px}
@@ -179,8 +180,7 @@ section{margin-top:18px}}
 .setup,.preview{padding:16px}
 .modes button{padding:10px 12px;font-size:13px}
 nav a{font-size:13px;padding-inline:6px}
-.logo{margin-inline-start:2px;font-size:19px;gap:5px}
-.logo svg{width:28px;height:28px}
+.logo{width:min(100%,184px);padding:7px 4px}
 #lang{font-size:13px}
 #language-error{max-width:145px}
 td:first-child strong{max-width:100%}

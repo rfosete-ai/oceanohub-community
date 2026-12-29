@@ -5,22 +5,24 @@
 <a id="portugues"></a>
 ## Português
 
+O Community instala o software livre do [WordPress.org](https://br.wordpress.org/download/) no seu servidor. Você usa o painel administrativo do seu próprio site, sem assinatura do WordPress.com. A opção **Loja** também instala o [WooCommerce](https://br.wordpress.org/plugins/woocommerce/). Domínio, infraestrutura e serviços opcionais podem ter custo.
+
 ### Primeiro teste sem servidor
 
-1. [Baixe o guia da 0.7.0](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html) e abra o arquivo HTML no navegador. O guia também está no ZIP do Windows como `Start.html`. Ele funciona sem conexão até você abrir um link. O domínio digitado fica na página.
+1. [Baixe o guia da 0.7.1](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html) e abra o arquivo HTML no navegador. O guia também está no ZIP do Windows como `Start.html`. Ele funciona sem conexão até você abrir um link. O domínio digitado fica na página.
 2. Escolha **Site**, **Blog** ou **Loja** e clique em **Testar grátis**. O [Playground oficial](https://developer.wordpress.org/playground/handbook/web-instance/) baixa o WordPress e, para a loja, o WooCommerce. Use dados fictícios. Para guardar o teste, exporte o ZIP antes de fechar ou recarregar a aba. A instalação no servidor começa vazia e exige configuração própria.
 3. Se uma página com título e texto resolver, experimente o [editor de arquivos](FILES.md). A versão Windows pode ser aberta com dois cliques e cria os dados na pasta da demonstração.
 
 ### Publicar no meu domínio
 
-**Servidor novo.** O guia requer uma máquina Ubuntu 24.04 dedicada, sem sites ou bancos existentes. Em **Usar meu servidor**, confira os [custos e limites do provedor](https://github.com/rfosete-ai/oceanohub-community/blob/v0.7.0/docs/NUVEM.md). A licença do painel é gratuita. A conta, o domínio, IP, tráfego e armazenamento podem ter custo. Os perfis privados do projeto começam sem IP público. Eles servem para o painel privado e precisam de conectividade adicional para este assistente. Uma e2-micro fica abaixo do planejamento de memória da loja.
+**Servidor novo.** O guia requer uma máquina Ubuntu 24.04 dedicada, sem sites ou bancos existentes. Em **Usar meu servidor**, confira os [custos e limites do provedor](https://github.com/rfosete-ai/oceanohub-community/blob/v0.7.1/docs/NUVEM.md). A licença do painel é gratuita. A conta, o domínio, IP, tráfego e armazenamento podem ter custo. Os perfis privados do projeto começam sem IP público. Eles servem para o painel privado e precisam de conectividade adicional para este assistente. Uma e2-micro fica abaixo do planejamento de memória da loja.
 
 - Reserve ao menos 3 GiB livres para a instalação e espaço extra para fotos, atualizações e backups. Deixe disponíveis HTTP e HTTPS nas portas TCP 80 e 443. Mantenha o SSH restrito a você. Deixe 3420, 8080 e 3306 fora da internet.
 - No provedor do domínio, aponte o registro **A** do nome escolhido para o IPv4 público da máquina. Só adicione **AAAA** quando o IPv6 também funcionar. Para o assistente, o endereço precisa chegar ao Caddy da VM. Confira o destino no console do provedor. Um IP público de outro computador também passa na checagem de formato.
-- Revise o [instalador](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/install.sh) e os [hashes](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS). Use o usuário e a chave SSH da máquina e confira a identidade do host. No terminal do servidor, cole o comando produzido pelo guia. Ele confere o instalador e o pacote e instala o painel. Para preparar o WordPress, compare os IPs mostrados com o servidor, digite `OK` e informe o e-mail do administrador. Se cancelar nessa etapa, o painel pode já estar instalado.
+- Revise o [instalador](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/install.sh) e os [hashes](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS). Use o usuário e a chave SSH da máquina e confira a identidade do host. No terminal do servidor, cole o comando produzido pelo guia. Ele confere o instalador e o pacote e instala o painel. Para preparar o WordPress, compare os IPs mostrados com o servidor, digite `OK` e informe o e-mail do administrador. Se cancelar nessa etapa, o painel pode já estar instalado.
 - Em outro terminal do seu computador, mantenha o túnel aberto. Ajuste o usuário `ubuntu` se necessário. Abra [WordPress no painel privado](http://127.0.0.1:3420/#wordpress). No primeiro terminal, consulte a chave com `sudo cat /var/lib/oceanohub/admin.key`. Guarde-a em local seguro. Continue no passo 3 abaixo.
 
-**Já instalei o painel.** Para adicionar o módulo a uma VM dedicada com Community 0.7.0 e sem outro servidor web ou banco, use o comando da aba **WordPress**. Você pode acrescentar `--check` ao comando de `guided.py` para só verificar os pré-requisitos. Se já existem serviços ou dados, interrompa o preparo automático e peça a um administrador para revisar a [instalação manual](#commands). Preserve as configurações e cópias existentes.
+**Já instalei o painel.** Para adicionar o módulo a uma VM dedicada com Community 0.7.1 e sem outro servidor web ou banco, use o comando da aba **WordPress**. Você pode acrescentar `--check` ao comando de `guided.py` para só verificar os pré-requisitos. Se já existem serviços ou dados, interrompa o preparo automático e peça a um administrador para revisar a [instalação manual](#commands). Preserve as configurações e cópias existentes.
 
 A edição Community aceita um WordPress novo por máquina, além do site estático. Use um domínio ou subdomínio diferente para cada site. O assistente não importa nem substitui instalações existentes. Cada perfil começa pausado e desestimula a indexação por buscadores durante a preparação.
 
@@ -45,20 +47,22 @@ Esses valores são estimativas para pouco tráfego. A medição de **208 MiB** d
 <a id="english"></a>
 ## English
 
+Community installs the open-source software from [WordPress.org](https://wordpress.org/download/) on your server. You manage it through your own site's dashboard without a WordPress.com subscription. **Store** also installs [WooCommerce](https://wordpress.org/plugins/woocommerce/). Domains, hosting and optional services may cost money.
+
 ### Try it without a server
 
-[Download the 0.7.0 starter](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html) or open `Start.html` from the Windows ZIP. The offline page keeps the hostname on your device. Select a profile and **Try for free**. [WordPress Playground](https://developer.wordpress.org/playground/handbook/web-instance/) downloads WordPress and adds WooCommerce for stores. Use sample data. Export before closing or reloading the tab. A new server installation starts empty. For a simple page with a title and text, try the [file manager](FILES.md#english).
+[Download the 0.7.1 starter](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html) or open `Start.html` from the Windows ZIP. The offline page keeps the hostname on your device. Select a profile and **Try for free**. [WordPress Playground](https://developer.wordpress.org/playground/handbook/web-instance/) downloads WordPress and adds WooCommerce for stores. Use sample data. Export before closing or reloading the tab. A new server installation starts empty. For a simple page with a title and text, try the [file manager](FILES.md#english).
 
 ### Publish on a domain
 
-**Fresh server.** Choose **Use my server**. Review the [cloud guide](https://github.com/rfosete-ai/oceanohub-community/blob/v0.7.0/docs/cloud/en.md). Software is free. Domains, IPs, storage and transfer can incur charges. The private cloud profiles have no public address by default. This wizard needs public reachability and outbound access. An e2-micro is below the suggested memory for a store.
+**Fresh server.** Choose **Use my server**. Review the [cloud guide](https://github.com/rfosete-ai/oceanohub-community/blob/v0.7.1/docs/cloud/en.md). Software is free. Domains, IPs, storage and transfer can incur charges. The private cloud profiles have no public address by default. This wizard needs public reachability and outbound access. An e2-micro is below the suggested memory for a store.
 
 - Start with a clean, dedicated Ubuntu 24.04 VM and at least 3 GiB free plus room for content and backups. Restrict SSH to your access. Expose TCP 80 and 443 only for the website. Keep 3420, 8080 and 3306 private.
 - Point the hostname’s **A** record to your public IPv4. Only publish **AAAA** if IPv6 also reaches the VM. Verify the address against your provider console. The DNS check accepts any public address and cannot establish ownership.
-- Review the [installer](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/install.sh) and [checksums](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS). Verify the SSH host identity. Use your own user and key. In the server session run the generated command. It verifies the script and package, then installs the dashboard. Match the displayed IPs against the server, type `OK` and provide a WordPress admin email to install the additional packages. Cancelling at this point may leave the dashboard installed.
+- Review the [installer](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/install.sh) and [checksums](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS). Verify the SSH host identity. Use your own user and key. In the server session run the generated command. It verifies the script and package, then installs the dashboard. Match the displayed IPs against the server, type `OK` and provide a WordPress admin email to install the additional packages. Cancelling at this point may leave the dashboard installed.
 - Keep the SSH tunnel open from a second terminal on your computer. Change `ubuntu` if necessary. Open [WordPress in the dashboard](http://127.0.0.1:3420/#wordpress), retrieve the private key via `sudo cat /var/lib/oceanohub/admin.key` in the first session and continue at step 3 below.
 
-**Existing Community panel.** On a dedicated 0.7.0 host with no other web stack or database, use the command on the **WordPress** tab. Append `--check` to the `guided.py` command to run preflight alone. If services or data are already present, keep them intact and review the [manual method](#commands) with an administrator.
+**Existing Community panel.** On a dedicated 0.7.1 host with no other web stack or database, use the command on the **WordPress** tab. Append `--check` to the `guided.py` command to run preflight alone. If services or data are already present, keep them intact and review the [manual method](#commands) with an administrator.
 
 On one dedicated Ubuntu 24.04 systemd host, keep your existing static site and use a different hostname for one new WordPress instance. The wizard cannot adopt an existing installation. **Website** uses an editable home page. **Blog** shows recent posts. **Store** adds WooCommerce in coming-soon mode without setting up payments. Start planning for about 1 GiB for a small site or blog and 2 GiB for a small shop. These are estimates. The 208 MiB measurement applies only to the 0.6.0 static server. Check available resources and provider limits before using a VM. Building, backups and plugins need additional RAM and disk. No VM provisioning or billing actions are built in.
 
@@ -75,15 +79,15 @@ On one dedicated Ubuntu 24.04 systemd host, keep your existing static site and u
 <a id="commands"></a>
 ## Comandos / Commands
 
-**Alternativa manual para administradores.** Pule esta seção se usou o guia automático. Quem baixou os binários da 0.7.0 pode seguir o [INSTALL.md](../INSTALL.md) e ir para a etapa 2. Preserve a configuração do domínio estático ao adicionar o bloco separado do WordPress.
+**Alternativa manual para administradores.** Pule esta seção se usou o guia automático. Quem baixou os binários da 0.7.1 pode seguir o [INSTALL.md](../INSTALL.md) e ir para a etapa 2. Preserve a configuração do domínio estático ao adicionar o bloco separado do WordPress.
 
-**Manual alternative for administrators.** Skip this section after guided setup. For the 0.7.0 binaries, follow [INSTALL.md](../INSTALL.md#english) and go to step 2. Retain your static hostname configuration when adding the separate WordPress block.
+**Manual alternative for administrators.** Skip this section after guided setup. For the 0.7.1 binaries, follow [INSTALL.md](../INSTALL.md#english) and go to step 2. Retain your static hostname configuration when adding the separate WordPress block.
 
 ### 1. Community · Linux x64 / ARM64
 
-PT · No checkout de `v0.7.0` que você revisou, compile como usuário comum com Rust estável 1.88+ e Rustup. Para reproduzir a instalação, anote o commit e confira o SHA-256 do pacote antes de extrair. Use uma pasta nova e privada. Se compilou em outra máquina, transfira o arquivo para a VM e extraia lá.
+PT · No checkout de `v0.7.1` que você revisou, compile como usuário comum com Rust estável 1.88+ e Rustup. Para reproduzir a instalação, anote o commit e confira o SHA-256 do pacote antes de extrair. Use uma pasta nova e privada. Se compilou em outra máquina, transfira o arquivo para a VM e extraia lá.
 
-EN · From a reviewed `v0.7.0` checkout, build as a regular user with stable Rust 1.88+ and Rustup. Record the commit and verify the package SHA-256 before extraction in a new private directory. If using another build host, transfer the archive and extract on the VM.
+EN · From a reviewed `v0.7.1` checkout, build as a regular user with stable Rust 1.88+ and Rustup. Record the commit and verify the package SHA-256 before extraction in a new private directory. If using another build host, transfer the archive and extract on the VM.
 
 ```sh
 git rev-parse HEAD

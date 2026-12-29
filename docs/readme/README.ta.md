@@ -1,8 +1,10 @@
+<a href="https://oceanohub.com/"><img src="../../docs/oceanohub.png" width="342" alt="OceanoHub.com"></a>
+
 # OceanoHub Community · தமிழ்
 
-**[WordPress · 0.7.0 · இணையதளம் · வலைப்பதிவு · கடை](../WORDPRESS.md)** · தனி டொமைன் அல்லது துணை டொமைனைப் பயன்படுத்தவும். கடையில் பணம் பெறுவதை இயக்காமல் WooCommerce நிறுவப்படும். [📷](../GALERIA.md#wordpress)
+**[WordPress · 0.7.1 · இணையதளம் · வலைப்பதிவு · கடை](../WORDPRESS.md)** · தனி டொமைன் அல்லது துணை டொமைனைப் பயன்படுத்தவும். கடையில் பணம் பெறுவதை இயக்காமல் WooCommerce நிறுவப்படும். [📷](../GALERIA.md#wordpress)
 
-**[பதிவிறக்கு · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [கோப்புகள் · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+**[பதிவிறக்கு · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [கோப்புகள் · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS)
 
 **இலவசமாக முயலுங்கள்** · டொமைன் அல்லது சேவையகம் இன்றி உலாவியில் தற்காலிகச் சோதனை. மாதிரித் தரவைப் பயன்படுத்தி மூடும் அல்லது புதுப்பிக்கும் முன் ஏற்றுமதி செய்யுங்கள்.
 

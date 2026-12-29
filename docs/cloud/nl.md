@@ -1,8 +1,8 @@
 # OceanoHub Community · Nederlands
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM-planner](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Schermafbeeldingen](../GALERIA.md) · [MIT](../../LICENSE) · [Offline planner](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM-planner](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Schermafbeeldingen](../GALERIA.md) · [MIT](../../LICENSE) · [Offline planner](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-planner.html)
 
-**[WordPress · WooCommerce · Downloaden Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Installeren](../WORDPRESS.md) · [Bestanden · SFTP](../FILES.md)
+**[WordPress · WooCommerce · Downloaden Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [Installeren](../WORDPRESS.md) · [Bestanden · SFTP](../FILES.md)
 
 Website / Blog · 1 GiB · Webwinkel · 2 GiB. Bereid de VM eenmalig voor via SSH. De geheugenbehoefte is geschat. Controleer de kosten voordat u uitbreidt.
 
@@ -40,7 +40,7 @@ E2 Micro van Oracle kan beperkt zijn tot één beschikbaarheidsdomein. Bij een t
 
 Pak de ZIP uit en open een terminal in de map met `Cargo.toml`. Voer alleen de opdrachten van je aanbieder een voor een uit. In Windows kun je `py` gebruiken. Bewaar de getoonde SHA-256. OceanoHub Lite (Rust) zit in het pakket.
 
-[ZIP downloaden · v0.7.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP downloaden · v0.7.1](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.1.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Vervang `PROJECT_ID`, `VM` en `ZONE` door de project-ID, instantienaam en zone. Bij Oracle is `KEY` het pad naar je persoonlijke SSH-sleutel en `HOST` het IP-adres van de server.
 
@@ -49,7 +49,7 @@ Vervang `PROJECT_ID`, `VM` en `ZONE` door de project-ID, instantienaam en zone. 
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.7.0-linux-x64.tar.gz VM:~/oh-community-0.7.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.7.1-linux-x64.tar.gz VM:~/oh-community-0.7.1.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -57,7 +57,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.7.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.0.tar.gz
+scp -i "KEY" oceanohub-community-0.7.1-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.1.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -67,14 +67,14 @@ Controleer de architectuur en het bestand in de SSH-sessie.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.7.0.tar.gz"
+sha256sum "$HOME/oh-community-0.7.1.tar.gz"
 ```
 
 Stop als de SHA-256 afwijkt van die op je computer. Installeer bij een overeenkomst in een nieuwe map en controleer of **OK** verschijnt.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.7.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.7.1.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

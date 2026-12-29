@@ -1,8 +1,8 @@
 # OceanoHub Community · Tiếng Việt
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Lập kế hoạch VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Ảnh màn hình](../GALERIA.md) · [MIT](../../LICENSE) · [Công cụ lập kế hoạch ngoại tuyến](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Lập kế hoạch VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Ảnh màn hình](../GALERIA.md) · [MIT](../../LICENSE) · [Công cụ lập kế hoạch ngoại tuyến](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-planner.html)
 
-**[WordPress · WooCommerce · Tải xuống Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Cài đặt](../WORDPRESS.md) · [Tệp · SFTP](../FILES.md)
+**[WordPress · WooCommerce · Tải xuống Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [Cài đặt](../WORDPRESS.md) · [Tệp · SFTP](../FILES.md)
 
 Trang web / Blog · 1 GiB · Cửa hàng · 2 GiB. Chuẩn bị máy ảo một lần qua SSH. Bộ nhớ hiển thị là ước tính. Kiểm tra chi phí trước khi thêm tài nguyên.
 
@@ -40,7 +40,7 @@ E2 Micro của Oracle có thể chỉ có ở một miền sẵn sàng. Khi A1 t
 
 Giải nén ZIP và mở cửa sổ dòng lệnh ở thư mục chứa `Cargo.toml`. Chỉ chạy lần lượt các lệnh của nhà cung cấp đã chọn. Trên Windows có thể dùng `py`. Lưu mã SHA-256 hiển thị. Gói đã kèm OceanoHub Lite (Rust).
 
-[Tải ZIP · v0.7.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Tải ZIP · v0.7.1](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.1.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Thay `PROJECT_ID`, `VM` và `ZONE` bằng mã dự án, tên máy và vùng. Với Oracle, thay `KEY` bằng đường dẫn khóa SSH riêng và `HOST` bằng IP máy chủ.
 
@@ -49,7 +49,7 @@ Thay `PROJECT_ID`, `VM` và `ZONE` bằng mã dự án, tên máy và vùng. V�
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.7.0-linux-x64.tar.gz VM:~/oh-community-0.7.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.7.1-linux-x64.tar.gz VM:~/oh-community-0.7.1.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -57,7 +57,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.7.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.0.tar.gz
+scp -i "KEY" oceanohub-community-0.7.1-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.1.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -67,14 +67,14 @@ Kiểm tra kiến trúc và tệp đã chuyển trong phiên SSH.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.7.0.tar.gz"
+sha256sum "$HOME/oh-community-0.7.1.tar.gz"
 ```
 
 Dừng nếu SHA-256 khác với mã trên máy tính. Nếu trùng, cài vào thư mục mới và kiểm tra thông báo **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.7.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.7.1.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

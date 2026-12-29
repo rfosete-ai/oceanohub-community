@@ -1,8 +1,9 @@
 <!doctype html><html lang="{{ code }}" dir="{{ direction }}"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="/simbolo.svg">
   <title>{{ self.t("overview") }} · OceanoHub Community</title><link rel="stylesheet" href="/ui.css"><script type="module" src="/ui.js"></script></head>
   <body><template id="dictionary">{{ dictionary }}</template>
-  <aside><div class="identity"><div class="logo" dir="ltr"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 16Q9 4 20 12T37 9M3 24Q9 12 20 20T37 17M3 32Q9 20 20 28T37 25"/></svg>OceanoHub</div>
+  <aside><div class="identity"><a class="logo" dir="ltr" href="https://oceanohub.com/" target="_blank" rel="noopener noreferrer"><img src="/marca.svg" alt="OceanoHub.com" width="1304" height="205"></a>
   <small dir="ltr">COMMUNITY · {{ version }} · LITE</small></div>
   <nav><a href="#resumo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span data-t="overview">{{ self.t("overview") }}</span></a>
     <a href="#versoes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg><span data-t="releases">{{ self.t("releases") }}</span></a>

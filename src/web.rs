@@ -95,7 +95,7 @@ fn planner() -> Reply {
         return unavailable();
     }
     let policy = format!(
-        "default-src 'none'; script-src 'sha256-{hash}'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+        "default-src 'none'; img-src data:; script-src 'sha256-{hash}'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
     );
     let mut response = reply(200, HTML, PLANNER);
     response.headers_mut().insert(
@@ -252,7 +252,16 @@ async fn admin(app: Arc<App>, req: Request<Incoming>) -> Reply {
     }
     match url {
         "/health" => reply(200, TEXT, "ok"),
-        "/favicon.ico" => reply(204, TEXT, ""),
+        "/favicon.ico" | "/simbolo.svg" => reply(
+            200,
+            "image/svg+xml",
+            include_str!("../branding/oceanohub/simbolo.svg"),
+        ),
+        "/marca.svg" => reply(
+            200,
+            "image/svg+xml",
+            include_str!("../branding/oceanohub/marca.svg"),
+        ),
         "/planner" => planner(),
         "/ui.js" => reply(200, JS, include_str!("ui.js")),
         "/ui.css" => reply(200, "text/css; charset=utf-8", include_str!("ui.css")),

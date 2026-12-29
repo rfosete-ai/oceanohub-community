@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFile,writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { languages } from '../src/language.mjs'
+import { embedBrand } from './brand.mjs'
 
 const read=async path=>(await readFile(new URL('../'+path,import.meta.url),'utf8')).replaceAll('\r\n','\n')
 const keys=[
@@ -23,7 +24,8 @@ export async function buildPlanner(){
   }
   const common=(await read('src/language.mjs')).replace(/^export /gm,'')
   const data=JSON.stringify(translations).replaceAll('<','\\u003c')
-  const body=(await read('tools/planejador.template.html')).replace('/* I18N */',()=>common+'\nconst translations='+data)
+  const template=await embedBrand(await read('tools/planejador.template.html'))
+  const body=template.replace('/* I18N */',()=>common+'\nconst translations='+data)
   const [,script]=body.match(/<script>([\s\S]*?)<\/script>/)
   const hash=createHash('sha256').update(script).digest('base64')
   return body.replace('SIGNATURE','sha256-'+hash)

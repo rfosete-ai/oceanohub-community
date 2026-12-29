@@ -1,8 +1,10 @@
+<a href="https://oceanohub.com/"><img src="../../docs/oceanohub.png" width="342" alt="OceanoHub.com"></a>
+
 # OceanoHub Community · हिन्दी
 
-**[WordPress · 0.7.0 · वेबसाइट · ब्लॉग · दुकान](../WORDPRESS.md)** · अलग डोमेन या सबडोमेन लें। दुकान में भुगतान चालू किए बिना WooCommerce इंस्टॉल होता है। [📷](../GALERIA.md#wordpress)
+**[WordPress · 0.7.1 · वेबसाइट · ब्लॉग · दुकान](../WORDPRESS.md)** · अलग डोमेन या सबडोमेन लें। दुकान में भुगतान चालू किए बिना WooCommerce इंस्टॉल होता है। [📷](../GALERIA.md#wordpress)
 
-**[डाउनलोड करें · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [फ़ाइलें · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+**[डाउनलोड करें · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [फ़ाइलें · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS)
 
 **मुफ़्त आज़माएँ** · डोमेन या सर्वर के बिना ब्राउज़र में अस्थायी परीक्षण करें। नमूना डेटा लें और बंद या रीफ़्रेश करने से पहले निर्यात करें।
 

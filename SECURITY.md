@@ -15,7 +15,7 @@ A edição Lite é experimental e pressupõe um único operador confiável em um
 
 - O [gerenciador de arquivos](docs/FILES.md) trabalha só com a versão pública do site estático. A leitura em `/files` e a publicação em `/change` exigem a chave no cabeçalho, origem local exata e JSON. Guarde uma cópia independente dos arquivos originais. Em caso de conflito, salve o rascunho e abra a versão atual antes de publicar novamente.
 - Use SFTP com chave SSH e verifique a identidade do servidor. Restrinja o acesso à sua rede sempre que possível. Mantenha os arquivos na pasta do seu usuário. A interface não abre um servidor FTP. A mídia de WordPress usa a biblioteca do próprio WordPress.
-- O guia HTML não recebe chaves ou senhas e monta os comandos no seu navegador. Abra apenas o arquivo obtido de uma fonte confiável. Verifique o [manifesto da versão](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS) antes de usar o instalador. A demonstração do Playground abre um site externo. Use exemplos fictícios.
+- O guia HTML não recebe chaves ou senhas e monta os comandos no seu navegador. Abra apenas o arquivo obtido de uma fonte confiável. Verifique o [manifesto da versão](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS) antes de usar o instalador. A demonstração do Playground abre um site externo. Use exemplos fictícios.
 
 ## WordPress opcional
 

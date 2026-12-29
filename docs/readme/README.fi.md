@@ -1,8 +1,10 @@
+<a href="https://oceanohub.com/"><img src="../../docs/oceanohub.png" width="342" alt="OceanoHub.com"></a>
+
 # OceanoHub Community · Suomi
 
-**[WordPress · 0.7.0 · Verkkosivusto · Blogi · Verkkokauppa](../WORDPRESS.md)** · Käytä erillistä verkkotunnusta tai aliverkkotunnusta. Kauppa asentaa WooCommercen ottamatta maksuja käyttöön. [📷](../GALERIA.md#wordpress)
+**[WordPress · 0.7.1 · Verkkosivusto · Blogi · Verkkokauppa](../WORDPRESS.md)** · Käytä erillistä verkkotunnusta tai aliverkkotunnusta. Kauppa asentaa WooCommercen ottamatta maksuja käyttöön. [📷](../GALERIA.md#wordpress)
 
-**[Lataa · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Tiedostot · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+**[Lataa · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [Tiedostot · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS)
 
 **Kokeile ilmaiseksi** · Tilapäinen selainkokeilu ilman verkkotunnusta tai palvelinta. Käytä testitietoja ja vie tiedot ennen sulkemista tai päivittämistä.
 

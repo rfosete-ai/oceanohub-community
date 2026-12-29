@@ -23,7 +23,7 @@ async function test(){
       const mib=1024**2
       await page.route('**/metrics',route=>route.fulfill({json:{
         cpu:12,ram:628*mib,memory:2048*mib,disk:4096*mib,capacity:20480*mib,
-        runtime:'rust',version:'0.7.0',arch:'aarch64',os:'linux',rss:9*mib,uptime:15060
+        runtime:'rust',version:'0.7.1',arch:'aarch64',os:'linux',rss:9*mib,uptime:15060
       }}))
     }
     const failures = []
@@ -61,7 +61,7 @@ async function test(){
     await confirm()
     await page.waitForSelector('.hero h2:has-text("portfolio-v3")')
     await page.waitForFunction(()=>document.querySelector('#cpu strong').textContent.includes('%'))
-    assert.match(await page.textContent('#machine'),/Rust · OceanoHub 0\.7\.0/)
+    assert.match(await page.textContent('#machine'),/Rust · OceanoHub 0\.7\.1/)
     await fits()
     await snapshot('painel')
     if(save){

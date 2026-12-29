@@ -1,8 +1,8 @@
 # OceanoHub Community · 한국어
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM 플래너](https://oceanohub.com/apps/oceanohub-community/planejador/) · [화면 예시](../GALERIA.md) · [MIT](../../LICENSE) · [오프라인 계산기](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM 플래너](https://oceanohub.com/apps/oceanohub-community/planejador/) · [화면 예시](../GALERIA.md) · [MIT](../../LICENSE) · [오프라인 계산기](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-planner.html)
 
-**[WordPress · WooCommerce · 다운로드 Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [설치](../WORDPRESS.md) · [파일 수 · SFTP](../FILES.md)
+**[WordPress · WooCommerce · 다운로드 Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [설치](../WORDPRESS.md) · [파일 수 · SFTP](../FILES.md)
 
 웹사이트 / 블로그 · 1 GiB · 쇼핑몰 · 2 GiB. 처음 한 번 SSH로 VM을 준비하세요. 메모리는 예상치입니다. 리소스를 추가하기 전에 비용을 확인하세요.
 
@@ -40,7 +40,7 @@ Oracle E2 Micro는 가용성 도메인 하나에서만 제공될 수 있습니�
 
 ZIP을 풀고 `Cargo.toml`가 있는 폴더에서 터미널을 여세요. 선택한 업체의 명령만 한 줄씩 실행합니다. Windows에서는 필요하면 `py`를 사용합니다. 출력된 SHA-256 값을 보관하세요. 패키지에 OceanoHub Lite(Rust)가 포함됩니다.
 
-[ZIP 받기 · v0.7.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP 받기 · v0.7.1](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.1.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 `PROJECT_ID`, `VM`, `ZONE`을 프로젝트 ID, 인스턴스 이름, 영역으로 바꿉니다. Oracle에서는 `KEY`에 SSH 비공개 키 경로를, `HOST`에 서버 IP를 입력합니다.
 
@@ -49,7 +49,7 @@ ZIP을 풀고 `Cargo.toml`가 있는 폴더에서 터미널을 여세요. 선택
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.7.0-linux-x64.tar.gz VM:~/oh-community-0.7.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.7.1-linux-x64.tar.gz VM:~/oh-community-0.7.1.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -57,7 +57,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.7.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.0.tar.gz
+scp -i "KEY" oceanohub-community-0.7.1-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.1.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -67,14 +67,14 @@ SSH 세션에서 아키텍처와 전송한 파일을 확인합니다.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.7.0.tar.gz"
+sha256sum "$HOME/oh-community-0.7.1.tar.gz"
 ```
 
 컴퓨터에서 본 SHA-256 값과 다르면 중단하세요. 일치하면 새 디렉터리에 설치하고 **OK** 표시를 확인하세요.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.7.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.7.1.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'SIGNATURE'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'SIGNATURE'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="{{simbolo}}">
 <meta name="referrer" content="no-referrer">
 <title>OceanoHub Community · WordPress</title>
 <style>
@@ -15,7 +16,8 @@ h1,h2,h3,p{margin:0}header{background:#0c253e;color:white}
 a{color:#00665b;font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
 .brand span{font-size:10px;letter-spacing:1.6px;color:#9fd7dc;text-transform:uppercase}
 svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;color:#007c72}
-.brand svg{color:#5de5cc;width:37px;height:37px;stroke-width:3}select,input,button{font:inherit;border:1px solid #bdcfde;border-radius:10px;max-width:100%;padding:10px 14px;background:white;color:#142d46}
+.brand img{display:block;width:min(44vw,224px);height:auto;padding:7px 6px;border-radius:9px;background:white}
+select,input,button{font:inherit;border:1px solid #bdcfde;border-radius:10px;max-width:100%;padding:10px 14px;background:white;color:#142d46}
 select{font-size:14px;background:#133855;color:white;border-color:#54738c;width:min(48vw,225px)}button,summary{cursor:pointer;font-weight:600}
 :focus-visible{outline:3px solid #1689ce;outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.5}
 main{padding-top:38px}h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:6px 0 24px;letter-spacing:-.02em}
@@ -50,7 +52,7 @@ footer{font-size:14px;padding:22px 0 30px;color:#516880}
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" dir="ltr" href="https://oceanohub.com/" target="_blank" rel="noreferrer"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 16Q9 4 20 12T37 9M3 24Q9 12 20 20T37 17M3 32Q9 20 20 28T37 25"/></svg>OceanoHub <span>Community</span></a>
+<a class="brand" dir="ltr" href="https://oceanohub.com/" target="_blank" rel="noopener noreferrer"><img src="{{marca}}" alt="OceanoHub.com" width="1304" height="205"><span>Community</span></a>
 <select id="lang" aria-label="Language"></select>
 </div></header>
 <main class="wrap">

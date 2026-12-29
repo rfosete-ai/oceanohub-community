@@ -1,8 +1,10 @@
+<a href="https://oceanohub.com/"><img src="../../docs/oceanohub.png" width="342" alt="OceanoHub.com"></a>
+
 # OceanoHub Community · Filipino
 
-**[WordPress · 0.7.0 · Website · Blog · Tindahan](../WORDPRESS.md)** · Gumamit ng hiwalay na domain o subdomain. Ini-install ng tindahan ang WooCommerce nang hindi pinapagana ang pagbabayad. [📷](../GALERIA.md#wordpress)
+**[WordPress · 0.7.1 · Website · Blog · Tindahan](../WORDPRESS.md)** · Gumamit ng hiwalay na domain o subdomain. Ini-install ng tindahan ang WooCommerce nang hindi pinapagana ang pagbabayad. [📷](../GALERIA.md#wordpress)
 
-**[I-download · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Mga file · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+**[I-download · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [Mga file · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS)
 
 **Subukan nang libre** · Pansamantalang pagsubok sa browser nang walang domain o server. Gumamit ng halimbawang data at i-export bago isara o i-refresh.
 

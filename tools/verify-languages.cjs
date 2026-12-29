@@ -86,7 +86,7 @@ async function run(){
       assert.equal(await page.textContent('#wp-preview span'),text[code].tryNow)
       if(!await page.locator('#wp-remote').evaluate(el=>el.open)) await page.click('#wp-remote summary')
       await page.waitForSelector('#wp-setup:visible')
-      assert.equal(await page.getAttribute('#wp-starter','href'),'https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html')
+      assert.equal(await page.getAttribute('#wp-starter','href'),'https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html')
       await page.click('[data-profile="site"]')
       await page.fill('#wp-host','blog.meusite.com.br')
       assert.equal(await page.textContent('#wp-command'),setupCommand('blog.meusite.com.br',code))

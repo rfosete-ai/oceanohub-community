@@ -1,8 +1,10 @@
+<a href="https://oceanohub.com/"><img src="../../docs/oceanohub.png" width="342" alt="OceanoHub.com"></a>
+
 # OceanoHub Community · Türkçe
 
-**[WordPress · 0.7.0 · Web sitesi · Blog · Mağaza](../WORDPRESS.md)** · Ayrı bir alan adı veya alt alan adı kullanın. Mağaza, ödemeleri etkinleştirmeden WooCommerce kurar. [📷](../GALERIA.md#wordpress)
+**[WordPress · 0.7.1 · Web sitesi · Blog · Mağaza](../WORDPRESS.md)** · Ayrı bir alan adı veya alt alan adı kullanın. Mağaza, ödemeleri etkinleştirmeden WooCommerce kurar. [📷](../GALERIA.md#wordpress)
 
-**[İndir · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Dosyalar · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+**[İndir · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [Dosyalar · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS)
 
 **Ücretsiz dene** · Alan adı veya sunucu olmadan tarayıcıda geçici deneme. Örnek veri kullanın ve kapatmadan veya yenilemeden önce dışa aktarın.
 

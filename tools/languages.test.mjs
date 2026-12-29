@@ -10,6 +10,8 @@ import { installCommand, playground, tunnel } from '../src/start.mjs'
 import { publicHost,caddyfile } from '../src/domain.mjs'
 import { detectLanguage,direction,fromHeader,guidePath,isLanguage,languages } from '../src/language.mjs'
 import { buildPlanner } from './build-planner.mjs'
+import { buildDemo } from './build-demo.mjs'
+import { buildStart } from './build-start.mjs'
 
 const root=new URL('../',import.meta.url)
 const read=async path=>(await readFile(new URL(path,root),'utf8')).replaceAll('\r\n','\n')
@@ -38,20 +40,20 @@ test('The first-run helper never places visitor data in Playground URLs or shell
     assert.equal(get(profile).searchParams.get('storage'),'temp')
     assert.equal(get(profile).searchParams.get('language'),'pt_BR')
     assert.equal(get(profile).searchParams.get('plugin'),profile==='shop'?'woocommerce':null)
-    const script=installCommand('blog.minhaloja.com.br','pt-BR',profile,'0.7.0','9'.repeat(64))
+    const script=installCommand('blog.minhaloja.com.br','pt-BR',profile,'0.7.1','9'.repeat(64))
     assert.ok(script.endsWith('--wordpress blog.minhaloja.com.br pt_BR '+profile+')'))
     assert.match(script,/sha256sum -c - && sudo bash/)
     assert.ok(!script.includes('| sudo'))
   }
   for(const value of ['test.ru; false','site','site.example','-V','som\u200be.website','a.b\npwd']){
     assert.throws(()=>tunnel(value))
-    assert.throws(()=>installCommand(value,'en','site','0.7.0','f'.repeat(64)))
+    assert.throws(()=>installCommand(value,'en','site','0.7.1','f'.repeat(64)))
   }
   assert.match(tunnel('site.real.tld'),/127\.0\.0\.1:3420:127\.0\.0\.1:3420 .*ubuntu@site\.real\.tld$/)
   for(const bad of ['shop --other','__proto__','x','$(pwd)','']){
     assert.throws(()=>setupCommand('host.real.tld','pt-BR',bad))
     assert.throws(()=>installCommand('host.real.tld','en','blog',bad,'0'.repeat(64)))
-    assert.throws(()=>installCommand('host.real.tld','en','blog','0.7.0',bad))
+    assert.throws(()=>installCommand('host.real.tld','en','blog','0.7.1',bad))
   }
 })
 
@@ -118,7 +120,40 @@ test('the single-file planner is up to date and pins the bundled script',async()
   assert.equal(scripts.length,1)
   const hash=createHash('sha256').update(scripts[0][1]).digest('base64')
   assert.ok(html.includes("script-src 'sha256-"+hash+"'"))
-  assert.doesNotMatch(html,/<(?:script|img|iframe)\b[^>]*\bsrc=|<link .*stylesheet|\bfetch\(/i)
+  assert.doesNotMatch(html,/<(?:script|iframe)\b[^>]*\bsrc=|<link .*stylesheet|\bfetch\(/i)
+})
+
+test('offline guides use only the two original, embedded OceanoHub assets',async()=>{
+  assert.ok(await read('docs/start.html')===await buildStart(),'Regenerate with node tools/build-start.mjs')
+  const asset=async name=>'data:image/svg+xml;base64,'+(await readFile(new URL('branding/oceanohub/'+name+'.svg',root))).toString('base64')
+  const logo=await asset('marca'), icon=await asset('simbolo')
+  for (const path of ['docs/start.html','docs/cloud/planejador.html']){
+    const html=await read(path)
+    assert.ok(html.includes("default-src 'none'; img-src data:;"))
+    assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="'+icon+'">'))
+    assert.ok(html.includes('<img src="'+logo+'" alt="OceanoHub.com" width="1304" height="205">'))
+    assert.equal((html.match(/<img\b/gi)??[]).length,1)
+    assert.doesNotMatch(html,/<source\b|\bsrcset=/i)
+  }
+})
+
+test('demo assets and the 40 languages link back to the official site',async t=>{
+  const base=await mkdtemp(join(tmpdir(),'oceano-brand-'))
+  t.after(()=>rm(base,{recursive:true,force:true}))
+  const files=await buildDemo(base)
+  const demo=await readFile(join(base,'index.html'),'utf8')
+  for(const name of ['marca.svg','simbolo.svg']){
+    assert.ok(files.includes(name) && demo.includes('"'+name+'"'),name)
+    assert.deepEqual(await readFile(join(base,name)),await readFile(new URL('branding/oceanohub/'+name,root)))
+  }
+  assert.ok(demo.includes('href="https://oceanohub.com/"'))
+  await readFile(new URL('docs/oceanohub.png',root))
+  for(const code of ['main',...codes]){
+    const prefix=['main','en','pt-BR'].includes(code)?'':'docs/readme/'
+    const file=prefix+'README'+(code==='main'?'':'.'+code)+'.md'
+    const logo=(prefix?'../../':'')+'docs/oceanohub.png'
+    assert.ok((await read(file)).startsWith('<a href="https://oceanohub.com/"><img src="'+logo+'"'),file)
+  }
 })
 
 test('HTTP language negotiation and private routes',async t=>{
@@ -131,6 +166,17 @@ test('HTTP language negotiation and private routes',async t=>{
   server=await start(base)
   const endpoint=url=>(path,headers={})=>fetch(url+path,{headers})
   const panel=endpoint(server.admin), site=endpoint(server.site)
+  for (const name of ['marca','simbolo']){
+    const path='/'+name+'.svg'
+    assert.equal((await site(path)).status,404)
+    const img=await panel(path)
+    assert.equal(img.status,200)
+    assert.equal(img.headers.get('content-type'),'image/svg+xml')
+    assert.equal(await img.text(),await read('branding/oceanohub/'+name+'.svg'))
+  }
+  const home=await (await panel('/')).text()
+  assert.ok(home.includes('href="/simbolo.svg"'))
+  assert.ok(home.includes('src="/marca.svg" alt="OceanoHub.com"'))
   for(const path of ['/planner','/lang/pt-BR.json','/language.mjs']){
     assert.equal((await site(path)).status,404)
     assert.equal((await panel(path)).status,200)

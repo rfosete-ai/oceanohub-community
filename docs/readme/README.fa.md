@@ -1,10 +1,12 @@
+<a href="https://oceanohub.com/"><img src="../../docs/oceanohub.png" width="342" alt="OceanoHub.com"></a>
+
 # OceanoHub Community · فارسی
 
 <div dir="rtl">
 
-**[WordPress · 0.7.0 · وب‌سایت · وبلاگ · فروشگاه](../WORDPRESS.md)** · از دامنه یا زیردامنهٔ جداگانه استفاده کنید. فروشگاه WooCommerce را بدون فعال کردن پرداخت نصب می‌کند. [📷](../GALERIA.md#wordpress)
+**[WordPress · 0.7.1 · وب‌سایت · وبلاگ · فروشگاه](../WORDPRESS.md)** · از دامنه یا زیردامنهٔ جداگانه استفاده کنید. فروشگاه WooCommerce را بدون فعال کردن پرداخت نصب می‌کند. [📷](../GALERIA.md#wordpress)
 
-**[دانلود · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [فایل‌ها · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+**[دانلود · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [فایل‌ها · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS)
 
 **آزمایش رایگان** · آزمایش موقت در مرورگر بدون دامنه یا سرور. از دادهٔ آزمایشی استفاده کنید و قبل از بستن یا بازخوانی خروجی بگیرید.
 

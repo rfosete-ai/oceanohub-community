@@ -1,4 +1,4 @@
-# Como verificar a edição 0.7.0
+# Como verificar a edição 0.7.1
 
 ## Compilar
 
@@ -30,6 +30,10 @@ node tools/verify-languages.cjs
 No laboratório isolado em Windows foram exercitados os três perfis com WordPress 7.2, WP-CLI 3.0.1, PHP 8.4, MariaDB 11.4 e WooCommerce 11.4.1. O laboratório usou arquivos oficiais verificados, banco em loopback, FastCGI local e certificados de teste sem instalar uma raiz no sistema. A instalação começou pausada. A verificação incluiu alternância de acesso, resposta HTTPS 503 durante a pausa, login, carrinho, ativação de pt_BR, cache de CSS, backup e restauração em bancos separados. O teste do painel Rust usou o mesmo formato de fila e acionou o serviço Python manualmente.
 
 Essa validação não cobre o provisionamento real com sudo, systemd, socket Unix do banco, PHP-FPM Linux, DNS ou certificado público. Em um ambiente Linux dedicado, confira o acesso via túnel, o domínio separado, a pausa e a restauração fora da produção antes de receber usuários. A bateria do instalador estático continua independente.
+
+## Identidade visual da versão 0.7.1
+
+Os testes comparam a marca e o ícone servidos pelo painel com os dois arquivos oficiais. Também verificam as cópias incorporadas ao guia e ao planejador e a separação entre o painel e o site público.
 
 ## Validação da versão 0.7.0
 

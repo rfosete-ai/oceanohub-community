@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { languages } from '../src/language.mjs'
+import { embedBrand } from './brand.mjs'
 
 const read=async name=>(await readFile(new URL('../'+name,import.meta.url),'utf8')).replaceAll('\r\n','\n')
 const digest=(text,format='hex')=>createHash('sha256').update(text).digest(format)
@@ -12,7 +13,7 @@ export async function buildStart(installer){
   const shell=installer??await read('deploy/bootstrap.sh')
   if(!shell.includes('/releases/download/v'+version+'/') || !shell.includes('--wordpress'))
     throw Error('Incorrect installer')
-  const page=await read('tools/start.template.html')
+  const page=await embedBrand(await read('tools/start.template.html'))
   const keys=new Set(['auto','language','guide','failed','copied','manualCopy','invalidHost',
     ...[...page.matchAll(/data-t="([a-zA-Z]+)"/g)].map(m=>m[1])])
   const translations={}

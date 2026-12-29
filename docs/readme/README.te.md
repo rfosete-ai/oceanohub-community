@@ -1,8 +1,10 @@
+<a href="https://oceanohub.com/"><img src="../../docs/oceanohub.png" width="342" alt="OceanoHub.com"></a>
+
 # OceanoHub Community · తెలుగు
 
-**[WordPress · 0.7.0 · వెబ్‌సైట్ · బ్లాగ్ · దుకాణం](../WORDPRESS.md)** · వేరే డొమైన్ లేదా సబ్‌డొమైన్ వాడండి. దుకాణంలో చెల్లింపులు ప్రారంభించకుండా WooCommerce ఇన్‌స్టాల్ అవుతుంది. [📷](../GALERIA.md#wordpress)
+**[WordPress · 0.7.1 · వెబ్‌సైట్ · బ్లాగ్ · దుకాణం](../WORDPRESS.md)** · వేరే డొమైన్ లేదా సబ్‌డొమైన్ వాడండి. దుకాణంలో చెల్లింపులు ప్రారంభించకుండా WooCommerce ఇన్‌స్టాల్ అవుతుంది. [📷](../GALERIA.md#wordpress)
 
-**[డౌన్‌లోడ్ · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [ఫైళ్లు · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+**[డౌన్‌లోడ్ · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-start.html)** · [ఫైళ్లు · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/oceanohub-community-0.7.1-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.1/SHA256SUMS)
 
 **ఉచితంగా ప్రయత్నించండి** · డొమైన్ లేదా సర్వర్ లేకుండా బ్రౌజర్‌లో తాత్కాలిక పరీక్ష. నమూనా డేటా వాడి మూసే లేదా రిఫ్రెష్ చేసే ముందు ఎగుమతి చేయండి.
 
