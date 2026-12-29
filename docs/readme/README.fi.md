@@ -6,6 +6,8 @@
 
 [Asennusohje](../cloud/fi.md) · [Esittely](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-suunnittelija](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Verkkosivusto · Blogi · Verkkokauppa](../WORDPRESS.md)** · Käytä erillistä verkkotunnusta tai aliverkkotunnusta. Kauppa asentaa WooCommercen ottamatta maksuja käyttöön. [📷](../GALERIA.md#wordpress)
+
 ## Verkkohotellien hallintapaneelien vertailu
 
 | Paneeli | Lisenssi | Palvelimen RAM | Käyttötarkoitus |

@@ -6,6 +6,8 @@
 
 [Kurulum kılavuzu](../cloud/tr.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Sanal makine planlayıcı](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Web sitesi · Blog · Mağaza](../WORDPRESS.md)** · Ayrı bir alan adı veya alt alan adı kullanın. Mağaza, ödemeleri etkinleştirmeden WooCommerce kurar. [📷](../GALERIA.md#wordpress)
+
 ## Barındırma panellerinin karşılaştırması
 
 | Panel | Lisans | Sunucu RAM’i | Kullanım alanı |

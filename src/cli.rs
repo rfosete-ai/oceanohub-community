@@ -21,7 +21,7 @@ const HELP: &str = "OceanoHub Community · https://oceanohub.com/apps/oceanohub-
 Dados em OCEANO_HOME ou .oceano. A demonstração usa um diretório independente.
 Portas opcionais de serve e demo: --admin-port PORTA --site-port PORTA.";
 
-fn caddyfile(input: &str) -> Result<String> {
+pub(super) fn caddyfile(input: &str) -> Result<String> {
     let host = input.trim().to_ascii_lowercase();
     let valid = host.len() <= 253
         && host.split('.').all(|label| {
@@ -164,7 +164,7 @@ pub(super) fn run(args: Vec<OsString>) -> Result<()> {
                 .enable_all()
                 .max_blocking_threads(6)
                 .build()?
-                .block_on(web::serve(store, admin, site))?;
+                .block_on(web::serve(store, admin, site, cmd == "serve"))?;
         }
         _ => bail!("comando inválido"),
     }

@@ -5,6 +5,7 @@ mod metrics;
 mod panel;
 mod releases;
 mod web;
+mod wordpress;
 
 use thiserror::Error;
 

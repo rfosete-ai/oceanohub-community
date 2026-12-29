@@ -29,8 +29,16 @@ impl Drop for Server {
 
 impl Server {
     fn open() -> Self {
+        Self::with_wordpress(None)
+    }
+    fn with_wordpress(path: Option<&std::path::Path>) -> Self {
         let data = tempfile::tempdir().unwrap();
-        let child = Command::new(env!("CARGO_BIN_EXE_oceanohub"))
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_oceanohub"));
+        cmd.env_remove("OCEANO_WORDPRESS");
+        if let Some(dir) = path {
+            cmd.env("OCEANO_WORDPRESS", dir);
+        }
+        let child = cmd
             .current_dir(data.path())
             .env("OCEANO_HOME", data.path())
             .args(["serve", "--admin-port", "0", "--site-port", "0"])
@@ -111,6 +119,7 @@ fn upload(id: &str) -> Value {
 fn private_routes_are_isolated_and_admin_requires_one_local_host() {
     let s = Server::open();
     assert_eq!(get(s.admin, "/health").body, b"ok");
+    assert_eq!(get(s.admin, "/wordpress").body, b"null");
     for path in [
         "/metrics",
         "/ui.css",
@@ -118,6 +127,8 @@ fn private_routes_are_isolated_and_admin_requires_one_local_host() {
         "/lang/en.json",
         "/planner",
         "/language.mjs",
+        "/wordpress",
+        "/wordpress.mjs",
         "/health",
     ] {
         assert_eq!(get(s.admin, path).status, 200, "{path}");
@@ -142,6 +153,76 @@ fn private_routes_are_isolated_and_admin_requires_one_local_host() {
     ] {
         assert!(html.headers.contains(policy), "{policy}");
     }
+}
+
+#[test]
+fn wordpress_is_opt_in_private_and_serialized() {
+    let table = tempfile::tempdir().unwrap();
+    let bridge = table.path();
+    let status = bridge.join("status/status.json");
+    let inbox = bridge.join("inbox/request.json");
+    fs::create_dir(bridge.join("inbox")).unwrap();
+    fs::create_dir(bridge.join("status")).unwrap();
+    let initial = json!({
+        "domain":"blog.meusite.com.br","profile":null,"installed":false,
+        "live":false,"revision":1,"backup":0,"version":"","commerce":"","failed":false
+    });
+    fs::write(&status, initial.to_string()).unwrap();
+    let s = Server::with_wordpress(Some(bridge));
+    let submit = |data: &str| request(s.admin, "POST", "/wordpress", &s.headers(), data).status;
+    let read = || serde_json::from_slice::<Value>(&get(s.admin, "/wordpress").body).unwrap();
+    let command = r#"{"command":"blog","revision":1}"#;
+    let public = request(s.site, "POST", "/wordpress", &s.headers(), command);
+    assert_eq!(public.status, 405);
+    assert_eq!(read()["pending"], false);
+    assert_eq!(submit(command), 403);
+    s.save_key();
+    for header in [
+        s.headers()
+            .replace(&s.admin.to_string(), &s.site.to_string()),
+        s.headers().replace("application/json", "text/plain"),
+        s.headers().replace(&"c".repeat(64), &"f".repeat(64)),
+    ] {
+        assert_eq!(
+            request(s.admin, "POST", "/wordpress", &header, command).status,
+            403
+        );
+    }
+    assert_eq!(submit(&"x".repeat(257)), 413);
+    assert_eq!(submit(r#"{"command":"backup","revision":1}"#), 400);
+    assert_eq!(
+        submit(r#"{"command":"blog","revision":1,"arg":"extra"}"#),
+        400
+    );
+    assert_eq!(submit(r#"{"command":"blog","revision":0}"#), 409);
+    assert!(!inbox.exists());
+    assert_eq!(submit(command), 204);
+    assert_eq!(fs::read_to_string(&inbox).unwrap(), command);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        assert_eq!(
+            fs::metadata(&inbox).unwrap().permissions().mode() & 0o777,
+            0o640
+        );
+    }
+    assert_eq!(read()["pending"], true);
+    assert_eq!(submit(command), 409);
+    assert_eq!(s.change(&upload("existing-static-site")).status, 204);
+    assert_eq!(get(s.site, "/").body, b"novo");
+    fs::remove_file(&inbox).unwrap();
+    let mut updated = initial;
+    updated["profile"] = json!("blog");
+    updated["revision"] = json!(2);
+    updated["installed"] = json!(true);
+    updated["version"] = json!("7.2");
+    fs::write(&status, updated.to_string()).unwrap();
+    assert_eq!(read()["installed"], true);
+    assert_eq!(submit(command), 409);
+    assert_eq!(submit(r#"{"command":"shop","revision":2}"#), 400);
+    assert_eq!(submit(r#"{"command":"resume","revision":2}"#), 204);
+    assert_eq!(get(s.site, "/wordpress").status, 404);
+    assert_eq!(get(s.site, "/").body, b"novo");
 }
 
 #[test]

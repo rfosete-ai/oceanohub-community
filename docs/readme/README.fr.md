@@ -6,6 +6,8 @@
 
 [Guide d’installation](../cloud/fr.md) · [Démo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Planificateur de VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Site web · Blog · Boutique](../WORDPRESS.md)** · Utilisez un autre domaine ou sous-domaine. La boutique installe WooCommerce sans activer les paiements. [📷](../GALERIA.md#wordpress)
+
 ## Comparatif des panneaux d’hébergement
 
 | Panneau | Licence | RAM du serveur | Usage courant |

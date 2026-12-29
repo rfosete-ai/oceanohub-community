@@ -2,6 +2,8 @@
 
 Host a static site on your own Oracle Cloud or Google Cloud VM. Track CPU, RAM and disk usage and restore previous releases from a private dashboard.
 
+**[WordPress on `main`](docs/WORDPRESS.md#english)** · Add a website, a blog or a WooCommerce store under a separate hostname. Install, verify, back up, pause and resume it from the private dashboard. [View screenshots](docs/GALERIA.md#wordpress). The 0.6.0 downloads and the 208 MiB result below cover static hosting only.
+
 > **OceanoHub ran on just 208 MiB of RAM**
 >
 > On a Debian 12 VM with no swap, version 0.6.0 handled 360 HTTP requests and completed six cycles of publishing a 1 MiB page and restoring the previous version. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
@@ -120,10 +122,10 @@ ssh -N -L 3420:127.0.0.1:3420 -L 8080:127.0.0.1:8080 USER@HOST
 
 Use the same local URLs as above. Keep both ports private. Read access to the dashboard is local to the server and writes require the key. Preserve /var/lib/oceanohub before upgrading and rerun the installer from a new release directory. It checks the dashboard and the served site, then attempts to restore the previous program and systemd unit if the upgrade fails.
 
-Each instance hosts one static site for one trusted operator, up to 24 releases, 1,000 files and 8 MiB per release. Review every file before uploading. Never include secrets or customer data. External resources and inline scripts are blocked by default.
+One trusted operator can manage a static site with up to 24 releases, 1,000 files and 8 MiB per release. Review every file before uploading. Never include secrets or customer data. External resources and inline scripts are blocked by default.
 
 Run `cargo test --locked`, `cargo build --locked`, `node --test` and `python3 tools/test_deploy.py` to check a source release. See [Contributing](CONTRIBUTING.md), [Security](SECURITY.md) and the [MIT license](LICENSE).
 
 ## Credits
 
-Community is an open-source edition of [OceanoHub](https://oceanohub.com/). The original product manages sites, APIs and servers. This [MIT-licensed edition](LICENSE) focuses on publishing one static site on a single server. [Visit the official project page](https://oceanohub.com/apps/oceanohub-community/).
+Community is an open-source edition of [OceanoHub](https://oceanohub.com/). The original product manages sites, APIs and servers. This [MIT-licensed edition](LICENSE) supports static publishing and optional WordPress on one server. [Visit the official project page](https://oceanohub.com/apps/oceanohub-community/).

@@ -6,6 +6,8 @@
 
 [安装指南](../cloud/zh-Hans.md) · [演示](https://oceanohub.com/apps/oceanohub-community/demo/) · [虚拟机规划器](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · 网站 · 博客 · 网店](../WORDPRESS.md)** · 请使用单独的域名或子域名。网店将安装 WooCommerce，不会启用支付。 [📷](../GALERIA.md#wordpress)
+
 ## 主机管理面板对比
 
 | 面板 | 授权方式 | 服务器内存 | 典型用途 |

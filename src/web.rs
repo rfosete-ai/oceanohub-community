@@ -4,6 +4,7 @@ use crate::{
     metrics::Metrics,
     panel,
     releases::{Id, Store, Upload},
+    wordpress::Bridge,
 };
 use anyhow::{Context, Result};
 use bytes::Bytes;
@@ -41,6 +42,7 @@ const POLICY: &str = "default-src 'self'; style-src 'self' 'unsafe-inline'; fram
 type Reply = Response<Full<Bytes>>;
 
 struct App {
+    wordpress: Option<Bridge>,
     store: Store,
     host: String,
     site_port: u16,
@@ -155,7 +157,7 @@ fn apply(store: &Store, body: Bytes) -> Result<()> {
     }
 }
 
-async fn change(app: Arc<App>, req: Request<Incoming>) -> Reply {
+async fn change(app: Arc<App>, req: Request<Incoming>, wordpress: bool) -> Reply {
     if header(&req, header::ORIGIN) != Some(&format!("http://{}", app.host))
         || header(&req, header::CONTENT_TYPE) != Some("application/json")
     {
@@ -171,9 +173,10 @@ async fn change(app: Arc<App>, req: Request<Incoming>) -> Reply {
         Ok(Ok(None)) => return fail(403, "noKey"),
         _ => return fail(403, "badKey"),
     }
+    let max = if wordpress { 256 } else { MAX_REQUEST };
     if header(&req, header::CONTENT_LENGTH)
         .and_then(|v| v.parse::<usize>().ok())
-        .is_none_or(|n| n > MAX_REQUEST)
+        .is_none_or(|n| n > max)
         || req.headers().contains_key(header::TRANSFER_ENCODING)
     {
         return fail(413, "fileLimit");
@@ -181,13 +184,20 @@ async fn change(app: Arc<App>, req: Request<Incoming>) -> Reply {
     let Ok(permit) = Arc::clone(&app.changing).try_acquire_owned() else {
         return fail(409, "busy");
     };
-    let Ok(body) = Limited::new(req.into_body(), MAX_REQUEST).collect().await else {
+    let Ok(body) = Limited::new(req.into_body(), max).collect().await else {
         return fail(413, "fileLimit");
     };
     // Keep the permit until the filesystem operation finishes even if the client goes away.
     match spawn_blocking(move || {
         let _guard = permit;
-        apply(&app.store, body.to_bytes())
+        if wordpress {
+            app.wordpress
+                .as_ref()
+                .context("integração desativada")?
+                .submit(&body.to_bytes())
+        } else {
+            apply(&app.store, body.to_bytes())
+        }
     })
     .await
     {
@@ -210,8 +220,9 @@ async fn admin(app: Arc<App>, req: Request<Incoming>) -> Reply {
         return fail(403, "failed");
     }
     let url = req.uri().path_and_query().map_or("", |s| s.as_str());
-    if req.method() == Method::POST && url == "/change" {
-        return change(app, req).await;
+    if req.method() == Method::POST && matches!(url, "/change" | "/wordpress") {
+        let wp = url == "/wordpress";
+        return change(app, req, wp).await;
     }
     if !matches!(*req.method(), Method::GET | Method::HEAD) {
         return fail(405, "failed");
@@ -224,6 +235,16 @@ async fn admin(app: Arc<App>, req: Request<Incoming>) -> Reply {
         "/ui.css" => reply(200, "text/css; charset=utf-8", include_str!("ui.css")),
         "/language.mjs" => reply(200, JS, include_str!("language.mjs")),
         "/domain.mjs" => reply(200, JS, include_str!("domain.mjs")),
+        "/wordpress.mjs" => reply(200, JS, include_str!("wordpress.mjs")),
+        "/wordpress" => spawn_blocking(move || match &app.wordpress {
+            None => reply(200, JSON, "null"),
+            Some(bridge) => match bridge.snapshot() {
+                Ok(json) => reply(200, JSON, json),
+                Err(_) => unavailable(),
+            },
+        })
+        .await
+        .unwrap_or_else(|_| unavailable()),
         "/metrics" => spawn_blocking(move || -> Result<Reply> {
             let mut metrics = app
                 .metrics
@@ -347,7 +368,12 @@ async fn shutdown() -> Result<()> {
     Ok(())
 }
 
-pub(super) async fn serve(store: Store, admin_port: u16, site_port: u16) -> Result<()> {
+pub(super) async fn serve(
+    store: Store,
+    admin_port: u16,
+    site_port: u16,
+    installed: bool,
+) -> Result<()> {
     let dashboard = TcpListener::bind((Ipv4Addr::LOCALHOST, admin_port))
         .await
         .context("porta do painel indisponível")?;
@@ -357,6 +383,11 @@ pub(super) async fn serve(store: Store, admin_port: u16, site_port: u16) -> Resu
     let host = dashboard.local_addr()?.to_string();
     let site = public.local_addr()?;
     let app = Arc::new(App {
+        wordpress: if installed {
+            std::env::var_os("OCEANO_WORDPRESS").map(Bridge::new)
+        } else {
+            None
+        },
         store,
         host,
         site_port: site.port(),

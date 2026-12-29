@@ -8,6 +8,8 @@
 
 [מדריך התקנה](../cloud/he.md) · [הדגמה](https://oceanohub.com/apps/oceanohub-community/demo/) · [תכנון מכונה וירטואלית](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · אתר · בלוג · חנות](../WORDPRESS.md)** · יש להשתמש בדומיין או בתת־דומיין נפרד. בחנות יותקן WooCommerce בלי להפעיל תשלומים. [📷](../GALERIA.md#wordpress)
+
 ## השוואה בין לוחות בקרה לאחסון אתרים
 
 | לוח בקרה | רישיון | זיכרון השרת | שימוש נפוץ |

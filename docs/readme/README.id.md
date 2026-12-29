@@ -6,6 +6,8 @@
 
 [Panduan instalasi](../cloud/id.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Perencana VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Situs web · Blog · Toko](../WORDPRESS.md)** · Gunakan domain atau subdomain terpisah. Toko memasang WooCommerce tanpa mengaktifkan pembayaran. [📷](../GALERIA.md#wordpress)
+
 ## Perbandingan panel hosting
 
 | Panel | Lisensi | RAM server | Kegunaan |

@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'deploy'))
 import install
 import check
 import prepare
+from test_wordpress import WordPressTests
 
 
 def mock_elf(arch, segment=1):
@@ -148,6 +149,8 @@ class Deployment(unittest.TestCase):
             prepare.build('x64', runtime, sha, self.base)
         with tarfile.open(artifact) as tar:
             self.assertEqual(len(tar.getnames()), len(prepare.INCLUDE) + 2)
+            for path in ('deploy/wordpress/setup.py', 'deploy/wordpress/worker.py', 'docs/WORDPRESS.md'):
+                self.assertIn(prepare.PREFIX + path, tar.getnames())
             for item in tar:
                 self.assertTrue(item.isfile())
                 self.assertTrue(item.name.startswith('oceanohub-community/'))

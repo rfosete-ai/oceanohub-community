@@ -3,11 +3,13 @@ const {spawn,execFileSync}=require('node:child_process')
 const {once}=require('node:events')
 const {resolve,join}=require('node:path')
 
-async function start(dir,edition) {
+async function start(dir,edition,bridge) {
   const exe=process.platform==='win32'?'oceanohub.exe':'oceanohub'
   const target=process.env.CARGO_TARGET_DIR || resolve(__dirname,'../target')
   const bin=resolve(process.env.OCEANO_BIN || join(target,'debug',exe))
   const opts={cwd:dir,windowsHide:true,env:{...process.env,OCEANO_HOME:dir}}
+  delete opts.env.OCEANO_WORDPRESS
+  if(bridge) opts.env.OCEANO_WORDPRESS=bridge
   execFileSync(bin,['init'],opts)
   if(edition) execFileSync(bin,['publish',edition,resolve(__dirname,'../example')],opts)
   const child=spawn(bin,['serve','--admin-port','0','--site-port','0'],{...opts,stdio:['ignore','pipe','inherit']})

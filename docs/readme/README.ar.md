@@ -8,6 +8,8 @@
 
 [دليل التثبيت](../cloud/ar.md) · [عرض تجريبي](https://oceanohub.com/apps/oceanohub-community/demo/) · [مخطط الآلة الافتراضية](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · موقع · مدونة · متجر](../WORDPRESS.md)** · استخدم نطاقًا أو نطاقًا فرعيًا منفصلًا. يتم تثبيت WooCommerce للمتجر دون تفعيل الدفع. [📷](../GALERIA.md#wordpress)
+
 ## مقارنة لوحات تحكم الاستضافة
 
 | اللوحة | الترخيص | ذاكرة الخادم | الاستخدام |

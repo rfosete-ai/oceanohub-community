@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { start } from './test-server.cjs'
+import { setupCommand, wordpressLocales } from '../src/wordpress.mjs'
 import { publicHost,caddyfile } from '../src/domain.mjs'
 import { detectLanguage,direction,fromHeader,guidePath,isLanguage,languages } from '../src/language.mjs'
 import { buildPlanner } from './build-planner.mjs'
@@ -12,6 +13,22 @@ import { buildPlanner } from './build-planner.mjs'
 const root=new URL('../',import.meta.url)
 const read=async path=>(await readFile(new URL(path,root),'utf8')).replaceAll('\r\n','\n')
 const codes=Object.keys(languages)
+
+test('WordPress preparation restricts arguments to a public host and a known language pack',()=>{
+  assert.deepEqual(Object.keys(wordpressLocales).sort(),[...codes].sort())
+  const base='sudo python3 -I deploy/wordpress/setup.py blog.minhaloja.com.br'
+  assert.equal(setupCommand(' Blog.MinhaLoja.com.br '),base)
+  assert.equal(setupCommand('blog.minhaloja.com.br','pt-BR'),base+' --locale pt_BR')
+  for(const code of codes){
+    assert.match(wordpressLocales[code],/^[a-z]{2,3}(_[A-Z]{2})?$/)
+    assert.ok(setupCommand('blog.minhaloja.com.br',code).startsWith(base))
+  }
+  for(const bad of ['127.0.0.1','localhost','example.com','blog.meusite.com; exit',
+    '$(pwd).com','blog.test','-flag.br','a.br\narg','a.br/path','a.br --locale es_ES'])
+    assert.throws(()=>setupCommand(bad,'en'))
+  for(const code of ['en --flag','constructor','__proto__','pt_BR',''])
+    assert.throws(()=>setupCommand('blog.minhaloja.com.br',code))
+})
 
 test('domain helper only targets the public site',()=>{
   assert.equal(publicHost(' LOJA.SEU-SITE.COM.BR '),'loja.seu-site.com.br')

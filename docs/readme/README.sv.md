@@ -6,6 +6,8 @@
 
 [Installationsguide](../cloud/sv.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-planerare](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Webbplats · Blogg · Butik](../WORDPRESS.md)** · Använd en separat domän eller underdomän. Butiken installerar WooCommerce utan att aktivera betalningar. [📷](../GALERIA.md#wordpress)
+
 ## Jämförelse av kontrollpaneler för webbhotell
 
 | Panel | Licens | Serverns RAM | Användning |

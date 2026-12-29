@@ -6,6 +6,8 @@
 
 [Οδηγός εγκατάστασης](../cloud/el.md) · [Επίδειξη](https://oceanohub.com/apps/oceanohub-community/demo/) · [Σχεδιασμός VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Ιστότοπος · Ιστολόγιο · Κατάστημα](../WORDPRESS.md)** · Χρησιμοποιήστε ξεχωριστό τομέα ή υποτομέα. Το κατάστημα εγκαθιστά το WooCommerce χωρίς ενεργοποίηση πληρωμών. [📷](../GALERIA.md#wordpress)
+
 ## Σύγκριση πινάκων φιλοξενίας
 
 | Πίνακας | Άδεια | RAM διακομιστή | Χρήση |

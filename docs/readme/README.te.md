@@ -6,6 +6,8 @@
 
 [ఇన్‌స్టాలేషన్ మార్గదర్శి](../cloud/te.md) · [డెమో](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM ప్రణాళిక](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · వెబ్‌సైట్ · బ్లాగ్ · దుకాణం](../WORDPRESS.md)** · వేరే డొమైన్ లేదా సబ్‌డొమైన్ వాడండి. దుకాణంలో చెల్లింపులు ప్రారంభించకుండా WooCommerce ఇన్‌స్టాల్ అవుతుంది. [📷](../GALERIA.md#wordpress)
+
 ## హోస్టింగ్ ప్యానెళ్ల పోలిక
 
 | ప్యానెల్ | లైసెన్స్ | సర్వర్ RAM | ప్రధాన ఉపయోగం |

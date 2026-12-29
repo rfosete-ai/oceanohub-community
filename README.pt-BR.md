@@ -2,6 +2,8 @@
 
 Publique um site estático na sua VM da Oracle Cloud ou do Google Cloud. Acompanhe CPU, memória e disco e volte a uma versão anterior pelo painel privado.
 
+**[WordPress no código de `main`](docs/WORDPRESS.md)** · Crie um site, blog ou loja WooCommerce em outro domínio ou subdomínio. No painel privado você pode instalar, verificar, fazer backup, pausar e retomar o WordPress. [Veja as telas](docs/GALERIA.md#wordpress). Os pacotes 0.6.0 e a medição de 208 MiB abaixo são da hospedagem estática.
+
 > **O OceanoHub rodou com apenas 208 MiB de RAM**
 >
 > Em uma VM com Debian 12 e sem swap, a versão 0.6.0 respondeu a 360 requisições HTTP e completou seis ciclos de publicação de uma página de 1 MiB e restauração da versão anterior. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
@@ -119,7 +121,7 @@ O `init` prepara a chave e a versão `inicio` no primeiro uso. Nos próximos in�
 
 ## Limites desta edição
 
-- Um operador confiável, uma máquina e um site estático. Até 24 versões, 1.000 arquivos e 8 MiB por versão.
+- Um operador confiável e uma máquina. O site estático tem histórico próprio. Até 24 versões, 1.000 arquivos e 8 MiB por versão.
 - Cada pasta precisa de `index.html` na raiz. Extensões aceitas em minúsculas incluem html, css, js, json, png, jpg, jpeg, svg, webp, ico, woff2 e txt. A política padrão bloqueia recursos externos e scripts inline.
 - Envie apenas arquivos públicos. Arquivos JSON também podem conter segredos. O histórico local não substitui uma cópia independente dos dados.
 - A edição Lite roda de forma independente, sem assinatura ou conexão a um servidor do OceanoHub. Recursos da edição completa, como gerenciamento de várias máquinas e terminal remoto, ficam fora deste projeto.

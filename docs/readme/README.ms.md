@@ -6,6 +6,8 @@
 
 [Panduan pemasangan](../cloud/ms.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Perancang VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Laman web · Blog · Kedai](../WORDPRESS.md)** · Gunakan domain atau subdomain berasingan. Kedai memasang WooCommerce tanpa mengaktifkan pembayaran. [📷](../GALERIA.md#wordpress)
+
 ## Perbandingan panel pengehosan
 
 | Panel | Lesen | RAM pelayan | Kegunaan |

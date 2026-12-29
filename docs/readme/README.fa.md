@@ -8,6 +8,8 @@
 
 [راهنمای نصب](../cloud/fa.md) · [نسخه نمایشی](https://oceanohub.com/apps/oceanohub-community/demo/) · [برنامه‌ریز ماشین مجازی](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · وب‌سایت · وبلاگ · فروشگاه](../WORDPRESS.md)** · از دامنه یا زیردامنهٔ جداگانه استفاده کنید. فروشگاه WooCommerce را بدون فعال کردن پرداخت نصب می‌کند. [📷](../GALERIA.md#wordpress)
+
 ## مقایسهٔ پنل‌های میزبانی وب
 
 | پنل | مجوز | رم سرور | کاربرد |

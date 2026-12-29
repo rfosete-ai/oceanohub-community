@@ -6,6 +6,8 @@
 
 [Instrukcja instalacji](../cloud/pl.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Planer maszyn VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Strona · Blog · Sklep](../WORDPRESS.md)** · Użyj osobnej domeny lub subdomeny. Sklep instaluje WooCommerce bez włączania płatności. [📷](../GALERIA.md#wordpress)
+
 ## Porównanie paneli hostingowych
 
 | Panel | Licencja | RAM serwera | Zastosowanie |

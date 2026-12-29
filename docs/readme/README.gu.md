@@ -6,6 +6,8 @@
 
 [ઇન્સ્ટૉલ કરવાની માર્ગદર્શિકા](../cloud/gu.md) · [ડેમો](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM આયોજન](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · વેબસાઇટ · બ્લોગ · દુકાન](../WORDPRESS.md)** · અલગ ડોમેન કે સબડોમેન વાપરો. દુકાનમાં ચુકવણી ચાલુ કર્યા વગર WooCommerce ઇન્સ્ટૉલ થાય છે. [📷](../GALERIA.md#wordpress)
+
 ## હોસ્ટિંગ પૅનલની સરખામણી
 
 | પૅનલ | લાઇસન્સ | સર્વરની RAM | મુખ્ય ઉપયોગ |

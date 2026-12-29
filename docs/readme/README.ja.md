@@ -6,6 +6,8 @@
 
 [インストールガイド](../cloud/ja.md) · [デモ](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM プランナー](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · サイト · ブログ · ショップ](../WORDPRESS.md)** · 別のドメインまたはサブドメインを使用してください。ショップには WooCommerce がインストールされ、決済は無効のままです。 [📷](../GALERIA.md#wordpress)
+
 ## ホスティング管理パネルの比較
 
 | パネル | ライセンス | サーバーのメモリ | 主な用途 |

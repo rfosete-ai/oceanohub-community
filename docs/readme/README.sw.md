@@ -6,6 +6,8 @@
 
 [Mwongozo wa usakinishaji](../cloud/sw.md) · [Onyesho](https://oceanohub.com/apps/oceanohub-community/demo/) · [Kipangaji cha VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Tovuti · Blogu · Duka](../WORDPRESS.md)** · Tumia kikoa au kikoa kidogo tofauti. Duka husakinisha WooCommerce bila kuwezesha malipo. [📷](../GALERIA.md#wordpress)
+
 ## Ulinganisho wa paneli za kusimamia tovuti
 
 | Paneli | Leseni | RAM ya seva | Matumizi |

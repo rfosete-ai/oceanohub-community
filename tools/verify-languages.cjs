@@ -9,6 +9,7 @@ const {start}=require('./test-server.cjs')
 
 async function run(){
   if(!process.env.OCEANO_BROWSER) throw Error('Select an installed Chromium browser with OCEANO_BROWSER')
+  const {setupCommand}=await import('../src/wordpress.mjs')
   const {languages,direction,guidePath}=await import('../src/language.mjs')
   const dir=await mkdtemp(join(tmpdir(),'oceano-languages-'))
   const failures=[],outside=[],codes=Object.keys(languages)
@@ -80,6 +81,15 @@ async function run(){
       await page.click('nav a[href="#resumo"]')
       await page.waitForSelector('#resumo:visible')
       await fits(page,code,'overview')
+      await page.click('nav a[href="#wordpress"]')
+      await page.waitForSelector('#wp-setup:visible')
+      await page.fill('#wp-host','blog.meusite.com.br')
+      assert.equal(await page.textContent('#wp-command'),setupCommand('blog.meusite.com.br',code))
+      assert.equal(await page.textContent('[data-profile="shop"] strong'),text[code].wpShop)
+      assert.equal(await page.locator('#wp-language option').count(),codes.length+1)
+      await page.click('[data-profile="shop"]')
+      assert.match(await page.textContent('#wp-memory'),/2 GiB/)
+      await fits(page,code,'WordPress')
       await page.click('nav a[href="#dominio"]')
       await page.waitForSelector('#dominio:visible')
     }
@@ -177,7 +187,7 @@ async function run(){
     await ready(restricted,'zh-Hant')
     assert.deepEqual(failures,[])
     assert.deepEqual(outside,[])
-    console.log('OK – '+codes.length+' locales, RTL, mobile, private panel, offline planner, storage, limits, JSON')
+    console.log('OK – '+codes.length+' locales, RTL, mobile, WordPress setup, private panel, offline planner, storage, limits, JSON')
   }finally{
     await browser?.close()
     await panel?.close()

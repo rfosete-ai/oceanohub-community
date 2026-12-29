@@ -1,10 +1,20 @@
 import { caddyfile } from './domain.mjs'
+import { wordpress } from './wordpress.mjs'
 import { bindLanguage, guidePath } from './language.mjs'
 const $=s=>document.querySelector(s)
 const dialog=$('dialog'),form=$('form'),folder=$('#folder')
 const cache=new Map([[document.documentElement.lang,JSON.parse($('#dictionary').content.textContent)]])
 let locale=document.documentElement.lang, messages=cache.get(locale)
 let command,id,errorCode='',copyStatus='',localMode=true,reading,lastUpdate,offline=false
+let wpTicket
+const wp=wordpress((action,revision,domain)=>{
+  command='wordpress'
+  wpTicket={command:action,revision}
+  id=domain
+  drawDialog()
+  dialog.showModal()
+})
+wp.paint(locale,messages)
 
 async function load(code){
   if(cache.has(code)) return cache.get(code)
@@ -29,7 +39,8 @@ function paint(code,copy){
   for(const time of document.querySelectorAll('time')) time.textContent=date.format(new Date(time.dateTime))
   for(const el of document.querySelectorAll('[data-count]')) el.textContent=number(+el.dataset.count)
   $('#install-guide').href='https://github.com/rfosete-ai/oceanohub-community/blob/main/docs/'+guidePath(code)
-  document.title=($('#dominio').hidden?copy.overview:copy.domain)+' · OceanoHub'
+  wp.paint(code,copy)
+  document.title=(!$('#wordpress').hidden?'WordPress':$('#dominio').hidden?copy.overview:copy.domain)+' · OceanoHub'
   drawMetrics()
   snippet(localMode,true)
   if(dialog.open) drawDialog()
@@ -79,9 +90,11 @@ function navigate(){
     if(a.hash===hash) a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
   })
-  $('#resumo').hidden=hash==='#dominio'
+  $('#resumo').hidden=hash==='#dominio'||hash==='#wordpress'
+  $('#wordpress').hidden=hash!=='#wordpress'
+  if(hash==='#wordpress') wp.refresh()
   $('#dominio').hidden=hash!=='#dominio'
-  document.title=(hash==='#dominio'?messages.domain:messages.overview)+' · OceanoHub'
+  document.title=(hash==='#wordpress'?'WordPress':hash==='#dominio'?messages.domain:messages.overview)+' · OceanoHub'
   if(hash==='#guia') $('#guia').open=true
   if(['#guia','#versoes','#servidor'].includes(hash)) $(hash).scrollIntoView()
   else window.scrollTo(0,0)
@@ -130,9 +143,16 @@ function drawDialog(){
   const upload=command==='upload'
   $('#upload').hidden=!upload
   folder.required=$('#version').required=upload
-  $('#title').textContent=upload?messages.new:messages[command]+' '+isolate(id)
-  $('#hint').textContent=messages[command+'Hint']
-  $('#confirm').textContent=upload?messages.publish:messages[command]
+  if(command==='wordpress'){
+    $('#title').textContent=wp.describe(wpTicket.command)
+    $('#hint').textContent=isolate(id)+' · '+(wpTicket.command==='pause'?messages.wpHold:
+      ['site','blog','shop'].includes(wpTicket.command)?messages.wpIntro:'WordPress')
+    $('#confirm').textContent=messages.confirm
+  }else{
+    $('#title').textContent=upload?messages.new:messages[command]+' '+isolate(id)
+    $('#hint').textContent=messages[command+'Hint']
+    $('#confirm').textContent=upload?messages.publish:messages[command]
+  }
   $('#error').textContent=messages[errorCode]||''
   drawFiles()
 }
@@ -157,7 +177,8 @@ form.onsubmit=async e=>{
   $('#error').textContent=''
   try{
     if(!$('#key').value.trim()) throw Error('badKey')
-    const data={command,id}
+    const isWp=command==='wordpress'
+    const data=isWp?wpTicket:{command,id}
     if(command==='upload'){
       if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test($('#version').value)) throw Error('badId')
       const list=selected()
@@ -175,9 +196,10 @@ form.onsubmit=async e=>{
         data.files.push({path,contentBase64})
       }
     }
-    const response=await fetch('/change',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+$('#key').value.trim()},body:JSON.stringify(data)})
+    const response=await fetch(isWp?'/wordpress':'/change',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+$('#key').value.trim()},body:JSON.stringify(data)})
     if(!response.ok) throw Error(response.headers.get('X-Oceano-Error')||'failed')
-    location.reload()
+    if(isWp){dialog.close();await wp.refresh()}
+    else location.reload()
   }catch(err){
     errorCode=Object.hasOwn(messages,err.message)?err.message:'failed'
     $('#error').textContent=messages[errorCode]

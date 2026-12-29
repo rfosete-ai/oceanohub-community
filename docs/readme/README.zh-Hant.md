@@ -6,6 +6,8 @@
 
 [安裝指南](../cloud/zh-Hant.md) · [示範](https://oceanohub.com/apps/oceanohub-community/demo/) · [虛擬機器規劃工具](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · 網站 · 部落格 · 網路商店](../WORDPRESS.md)** · 請使用獨立的網域或子網域。商店會安裝 WooCommerce，且不會啟用付款功能。 [📷](../GALERIA.md#wordpress)
+
 ## 主機管理面板比較
 
 | 面板 | 授權方式 | 伺服器記憶體 | 常見用途 |

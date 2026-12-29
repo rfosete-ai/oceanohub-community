@@ -12,6 +12,23 @@ cargo build --locked --release
 
 No Windows, o executável fica em `target\release\oceanohub.exe`. Para gerar pacotes Linux, use `rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl` e um linker compatível com cada arquitetura. Os testes do instalador compilam nativamente nos dois tipos de máquina. Use `--binary` em `deploy/prepare.py` se preferir empacotar seu próprio executável estático.
 
+## WordPress em desenvolvimento
+
+Na revisão com a aba [WordPress](WORDPRESS.md), use o executável de desenvolvimento. A suíte Python cria pastas temporárias com chamadas simuladas para WP-CLI, systemd e contas. O teste do navegador usa o painel Rust com um estado de loja de exemplo, uma chave descartável e uma fila local. Configure `OCEANO_BROWSER` como na seção [Navegador](#navegador).
+
+```sh
+cargo test --locked --test http wordpress_is_opt_in_private_and_serialized
+cargo build --locked
+python3 -B tools/test_wordpress.py
+node --test
+node tools/verify-wordpress.cjs
+node tools/verify-languages.cjs
+```
+
+No laboratório isolado em Windows foram exercitados os três perfis com WordPress 7.2, WP-CLI 3.0.1, PHP 8.4, MariaDB 11.4 e WooCommerce 11.4.1. O laboratório usou arquivos oficiais verificados, banco em loopback, FastCGI local e certificados de teste sem instalar uma raiz no sistema. A instalação começou pausada. A verificação incluiu alternância de acesso, resposta HTTPS 503 durante a pausa, login, carrinho, ativação de pt_BR, cache de CSS, backup e restauração em bancos separados. O teste do painel Rust usou o mesmo formato de fila e acionou o serviço Python manualmente.
+
+Essa validação não cobre o provisionamento real com sudo, systemd, socket Unix do banco, PHP-FPM Linux, DNS ou certificado público. Em um ambiente Linux dedicado, confira o acesso via túnel, o domínio separado, a pausa e a restauração fora da produção antes de receber usuários. A bateria do instalador estático continua independente.
+
 ## Validação da versão 0.6.0
 
 - Em Windows 11 x64, a CLI e o servidor Rust passaram pelos testes de ativação, integridade, isolamento das rotas e permissões de escrita. As suítes do navegador usam o servidor compilado.

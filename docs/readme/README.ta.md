@@ -6,6 +6,8 @@
 
 [நிறுவல் வழிகாட்டி](../cloud/ta.md) · [செயல்விளக்கம்](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM திட்டமிடல்](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · இணையதளம் · வலைப்பதிவு · கடை](../WORDPRESS.md)** · தனி டொமைன் அல்லது துணை டொமைனைப் பயன்படுத்தவும். கடையில் பணம் பெறுவதை இயக்காமல் WooCommerce நிறுவப்படும். [📷](../GALERIA.md#wordpress)
+
 ## ஹோஸ்டிங் கட்டுப்பாட்டுப் பலகைகளின் ஒப்பீடு
 
 | பலகை | உரிமம் | சேவையக RAM | முக்கியப் பயன்பாடு |

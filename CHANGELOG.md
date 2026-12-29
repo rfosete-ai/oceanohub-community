@@ -1,5 +1,11 @@
 # Histórico
 
+## Em desenvolvimento
+
+- [WordPress opcional](docs/WORDPRESS.md) no painel privado, em 40 idiomas. Escolha entre site, blog e loja WooCommerce.
+- Preparo por SSH, domínio dedicado, instalação pausada, verificação, backup local e acesso ao WP Admin. O site estático conserva o histórico próprio.
+- Os pacotes existentes da 0.6.0 não mudaram.
+
 ## 0.6.0 — Prévia da comunidade
 
 - Demonstração estática com publicação, restauração e métricas simuladas em 40 idiomas.

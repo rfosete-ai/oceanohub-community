@@ -6,6 +6,8 @@
 
 [Installatiegids](../cloud/nl.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-planner](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Website · Blog · Webwinkel](../WORDPRESS.md)** · Gebruik een apart domein of subdomein. De winkel installeert WooCommerce zonder betalingen in te schakelen. [📷](../GALERIA.md#wordpress)
+
 ## Hostingpanelen vergeleken
 
 | Paneel | Licentie | Servergeheugen | Toepassing |

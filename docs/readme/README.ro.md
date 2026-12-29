@@ -6,6 +6,8 @@
 
 [Ghid de instalare](../cloud/ro.md) · [Demonstrație](https://oceanohub.com/apps/oceanohub-community/demo/) · [Planificator VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Site web · Blog · Magazin](../WORDPRESS.md)** · Folosește un alt domeniu sau subdomeniu. Magazinul instalează WooCommerce fără a activa plățile. [📷](../GALERIA.md#wordpress)
+
 ## Comparație între panourile de găzduire
 
 | Panou | Licență | RAM pe server | Utilizare |

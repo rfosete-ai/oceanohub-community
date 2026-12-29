@@ -6,6 +6,8 @@
 
 [Guia d’instal·lació](../cloud/ca.md) · [Demostració](https://oceanohub.com/apps/oceanohub-community/demo/) · [Planificador de VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Lloc web · Blog · Botiga](../WORDPRESS.md)** · Fes servir un altre domini o subdomini. La botiga instal·la WooCommerce sense activar els pagaments. [📷](../GALERIA.md#wordpress)
+
 ## Comparativa de taulers d’allotjament
 
 | Tauler | Llicència | RAM del servidor | Ús habitual |

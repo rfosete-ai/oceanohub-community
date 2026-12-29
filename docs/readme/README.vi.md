@@ -6,6 +6,8 @@
 
 [Hướng dẫn cài đặt](../cloud/vi.md) · [Bản thử](https://oceanohub.com/apps/oceanohub-community/demo/) · [Lập kế hoạch VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Trang web · Blog · Cửa hàng](../WORDPRESS.md)** · Dùng tên miền hoặc tên miền phụ riêng. Cửa hàng cài WooCommerce mà không bật thanh toán. [📷](../GALERIA.md#wordpress)
+
 ## So sánh các bảng điều khiển lưu trữ web
 
 | Bảng điều khiển | Giấy phép | RAM máy chủ | Mục đích sử dụng |

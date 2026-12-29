@@ -6,6 +6,8 @@
 
 [คู่มือการติดตั้ง](../cloud/th.md) · [สาธิต](https://oceanohub.com/apps/oceanohub-community/demo/) · [เครื่องมือวางแผน VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · เว็บไซต์ · บล็อก · ร้านค้า](../WORDPRESS.md)** · ใช้โดเมนหรือโดเมนย่อยแยกต่างหาก ร้านค้าจะติดตั้ง WooCommerce โดยไม่เปิดใช้การชำระเงิน [📷](../GALERIA.md#wordpress)
+
 ## เปรียบเทียบแผงควบคุมโฮสติ้ง
 
 | แผงควบคุม | สิทธิ์การใช้งาน | RAM ของเซิร์ฟเวอร์ | การใช้งานหลัก |

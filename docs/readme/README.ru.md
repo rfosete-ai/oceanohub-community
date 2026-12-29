@@ -6,6 +6,8 @@
 
 [Руководство по установке](../cloud/ru.md) · [Демо](https://oceanohub.com/apps/oceanohub-community/demo/) · [Планировщик ВМ](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Сайт · Блог · Магазин](../WORDPRESS.md)** · Используйте отдельный домен или поддомен. Для магазина устанавливается WooCommerce без подключения платежей. [📷](../GALERIA.md#wordpress)
+
 ## Сравнение панелей управления хостингом
 
 | Панель | Лицензия | ОЗУ сервера | Назначение |

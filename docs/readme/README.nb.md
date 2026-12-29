@@ -6,6 +6,8 @@
 
 [Installasjonsveiledning](../cloud/nb.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-planlegger](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Nettsted · Blogg · Nettbutikk](../WORDPRESS.md)** · Bruk et eget domene eller underdomene. Butikken installerer WooCommerce uten å aktivere betalinger. [📷](../GALERIA.md#wordpress)
+
 ## Sammenligning av kontrollpaneler for webhotell
 
 | Panel | Lisens | Serverens RAM | Bruksområde |

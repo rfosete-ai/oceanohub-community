@@ -6,6 +6,8 @@
 
 [Gabay sa pag-install](../cloud/fil.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Tagaplano ng VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Website · Blog · Tindahan](../WORDPRESS.md)** · Gumamit ng hiwalay na domain o subdomain. Ini-install ng tindahan ang WooCommerce nang hindi pinapagana ang pagbabayad. [📷](../GALERIA.md#wordpress)
+
 ## Paghahambing ng mga panel sa web hosting
 
 | Panel | Lisensya | RAM ng server | Karaniwang gamit |

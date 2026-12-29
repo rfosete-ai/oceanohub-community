@@ -1,0 +1,51 @@
+<div id="wordpress" hidden>
+  <header><div><small><span data-t="hosting">{{ self.t("hosting") }}</span></small><h1>WordPress</h1></div>
+    <button id="wp-refresh" type="button"><span data-t="reload">{{ self.t("reload") }}</span></button>
+  </header>
+  <section class="hero wp-hero">
+    <div class="symbol" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 9h28v21H4zM4 15h28M10 21h5v4h-5zM21 21h5m-5 4h5"/></svg></div>
+    <div><small id="wp-badge" role="status"></small><h2 id="wp-name" dir="auto">WordPress</h2>
+    <div id="wp-links" hidden><a id="wp-visit" target="_blank" rel="noreferrer"><span data-t="open">{{ self.t("open") }}</span> ↗</a>
+    <a id="wp-admin" target="_blank" rel="noreferrer">WP Admin ↗</a></div></div>
+    <div class="waves"></div>
+  </section>
+  <p id="wp-alert" role="alert"></p>
+  <section id="wp-choice">
+    <h2><span data-t="wpUse">{{ self.t("wpUse") }}</span></h2><p><span data-t="wpIntro">{{ self.t("wpIntro") }}</span></p>
+    <div class="cards wp-modes">
+      <button type="button" data-profile="site" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M8 9v11M12 13h5m-5 3h3"/></svg><strong><span data-t="wpSite">{{ self.t("wpSite") }}</span></strong><small>WordPress</small></button>
+      <button type="button" data-profile="blog" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4M12 21h9"/></svg><strong><span data-t="wpBlog">{{ self.t("wpBlog") }}</span></strong><small>WordPress</small></button>
+      <button type="button" data-profile="shop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l3 12h11l2-9H6M9 20a1 1 0 1 0 0-2 1 1 0 1 0 0 2M18 20a1 1 0 1 0 0-2 1 1 0 1 0 0 2"/></svg><strong><span data-t="wpShop">{{ self.t("wpShop") }}</span></strong><small>WooCommerce</small></button>
+    </div>
+    <div class="wp-sizing"><span><span data-t="memory">{{ self.t("memory") }}</span> · <bdi id="wp-memory"></bdi></span><a href="/planner"><span data-t="planner">{{ self.t("planner") }}</span> ↗</a></div>
+    <div id="wp-setup" class="setup" hidden>
+      <div><h2><span data-t="prepare">{{ self.t("prepare") }}</span></h2><p><span data-t="wpPrep">{{ self.t("wpPrep") }}</span></p><p>Linux · Caddy 2 · PHP 8.3+ · MariaDB 10.11+ · WP-CLI</p>
+      <label for="wp-host"><span data-t="host">{{ self.t("host") }}</span></label><input id="wp-host" aria-describedby="wp-invalid" autocapitalize="none" dir="ltr" placeholder="blog.dominio.com.br" spellcheck="false" maxlength="253" autocomplete="off">
+      <p id="wp-invalid" role="alert"></p>
+      <label for="wp-language">WordPress · <span data-t="language">{{ self.t("language") }}</span></label>
+      <select id="wp-language" dir="auto"></select></div>
+      <div class="preview"><div class="heading"><strong>SSH</strong><button type="button" id="wp-copy"><span data-t="copy">{{ self.t("copy") }}</span></button></div>
+        <pre id="wp-command" dir="ltr"></pre><p id="wp-copy-result" role="status"></p><p><span data-t="configInfo">{{ self.t("configInfo") }}</span></p>
+        <a href="https://github.com/rfosete-ai/oceanohub-community/blob/main/docs/WORDPRESS.md" target="_blank" rel="noreferrer"><span data-t="installGuide">{{ self.t("installGuide") }}</span> ↗</a></div>
+    </div>
+    <div class="buttons" id="wp-install-line" hidden><button type="button" id="wp-install" class="primary"><span data-t="wpInstall">{{ self.t("wpInstall") }}</span></button></div>
+  </section>
+  <section id="wp-manage" hidden>
+    <div class="heading"><h2><span data-t="status">{{ self.t("status") }}</span></h2><bdi id="wp-profile" class="pill"></bdi></div>
+    <div class="cards">
+      <article>WordPress<strong id="wp-version" dir="ltr">—</strong></article>
+      <article>WooCommerce<strong id="wp-commerce" dir="ltr">—</strong></article>
+      <article><span data-t="wpBackup">{{ self.t("wpBackup") }}</span><strong id="wp-last">—</strong></article>
+    </div>
+    <p><span data-t="wpHold">{{ self.t("wpHold") }}</span></p>
+    <div class="buttons">
+      <button type="button" data-wp="check"><span data-t="wpCheck">{{ self.t("wpCheck") }}</span></button>
+      <button type="button" data-wp="backup"><span data-t="wpBackup">{{ self.t("wpBackup") }}</span></button>
+      <button type="button" data-wp="pause"><span data-t="wpPause">{{ self.t("wpPause") }}</span></button>
+      <button type="button" data-wp="resume" class="primary"><span data-t="wpResume">{{ self.t("wpResume") }}</span></button>
+    </div>
+    <details><summary><span data-t="wpFirst">{{ self.t("wpFirst") }}</span></summary><pre dir="ltr">sudo cat /etc/oceanohub-wp/first-login</pre></details>
+  </section>
+  <div class="wp-help"><a href="https://developer.wordpress.org/advanced-administration/" target="_blank" rel="noreferrer">WordPress ↗</a>
+    <a href="https://woocommerce.com/documentation/woocommerce/getting-started/" target="_blank" rel="noreferrer">WooCommerce ↗</a></div>
+</div>

@@ -6,6 +6,8 @@
 
 [Telepítési útmutató](../cloud/hu.md) · [Bemutató](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-tervező](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Weboldal · Blog · Webáruház](../WORDPRESS.md)** · Használjon külön domaint vagy aldomaint. Az áruház fizetés aktiválása nélkül telepíti a WooCommerce-t. [📷](../GALERIA.md#wordpress)
+
 ## Tárhelykezelő panelek összehasonlítása
 
 | Panel | Licenc | A szerver memóriája | Felhasználás |

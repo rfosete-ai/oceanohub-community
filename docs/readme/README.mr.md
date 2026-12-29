@@ -6,6 +6,8 @@
 
 [स्थापना मार्गदर्शक](../cloud/mr.md) · [प्रात्यक्षिक](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM नियोजक](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · संकेतस्थळ · ब्लॉग · दुकान](../WORDPRESS.md)** · वेगळे डोमेन किंवा उपडोमेन वापरा. दुकानात पेमेंट सुरू न करता WooCommerce स्थापित होते. [📷](../GALERIA.md#wordpress)
+
 ## होस्टिंग पॅनेलची तुलना
 
 | पॅनेल | परवाना | सर्व्हरची RAM | मुख्य उपयोग |

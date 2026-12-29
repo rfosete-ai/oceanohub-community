@@ -143,8 +143,17 @@ pub(crate) fn exists(path: &Path) -> Result<bool> {
 }
 
 pub(crate) fn read(path: &Path, limit: usize) -> Result<Vec<u8>> {
+    read_checked(path, limit, true)
+}
+
+/// A fixed status file written by the separate WordPress service account.
+pub(crate) fn read_bridge_status(dir: &Path) -> Result<Vec<u8>> {
+    read_checked(&dir.join("status.json"), 2048, false)
+}
+
+fn read_checked(path: &Path, limit: usize, owned: bool) -> Result<Vec<u8>> {
     let before = fs::symlink_metadata(path)?;
-    check_entry(&before, false, true)?;
+    check_entry(&before, false, owned)?;
     ensure!(before.len() <= limit as u64, FileLimit);
     let mut opts = OpenOptions::new();
     opts.read(true);
@@ -162,7 +171,7 @@ pub(crate) fn read(path: &Path, limit: usize) -> Result<Vec<u8>> {
     }
     let file = opts.open(path)?;
     let meta = file.metadata()?;
-    check_entry(&meta, false, true)?;
+    check_entry(&meta, false, owned)?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::MetadataExt;

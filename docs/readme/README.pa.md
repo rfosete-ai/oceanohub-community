@@ -6,6 +6,8 @@
 
 [ਸਥਾਪਨਾ ਗਾਈਡ](../cloud/pa.md) · [ਨਮੂਨਾ](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM ਯੋਜਨਾਕਾਰ](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · ਵੈੱਬਸਾਈਟ · ਬਲੌਗ · ਦੁਕਾਨ](../WORDPRESS.md)** · ਵੱਖਰਾ ਡੋਮੇਨ ਜਾਂ ਸਬਡੋਮੇਨ ਵਰਤੋ। ਦੁਕਾਨ ਵਿੱਚ ਭੁਗਤਾਨ ਚਾਲੂ ਕੀਤੇ ਬਿਨਾਂ WooCommerce ਇੰਸਟਾਲ ਹੁੰਦਾ ਹੈ। [📷](../GALERIA.md#wordpress)
+
 ## ਹੋਸਟਿੰਗ ਪੈਨਲਾਂ ਦੀ ਤੁਲਨਾ
 
 | ਪੈਨਲ | ਲਾਇਸੈਂਸ | ਸਰਵਰ ਦੀ RAM | ਮੁੱਖ ਵਰਤੋਂ |

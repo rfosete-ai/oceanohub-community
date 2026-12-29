@@ -6,6 +6,8 @@
 
 [설치 안내서](../cloud/ko.md) · [데모](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM 플래너](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · 웹사이트 · 블로그 · 쇼핑몰](../WORDPRESS.md)** · 별도 도메인이나 하위 도메인을 사용하세요. 쇼핑몰에는 결제를 활성화하지 않고 WooCommerce를 설치합니다. [📷](../GALERIA.md#wordpress)
+
 ## 호스팅 관리 패널 비교
 
 | 패널 | 라이선스 | 서버 메모리 | 주요 용도 |

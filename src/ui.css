@@ -118,6 +118,41 @@ h1{font-size:25px}
 main{padding:16px}
 section{margin-top:18px}}
 [hidden]{display:none!important}
+#wordpress{max-width:1120px;overflow-wrap:anywhere}
+#wordpress h1{letter-spacing:-.6px}
+#wordpress .hero{background:linear-gradient(108deg,#112b45,#0d545e);min-height:128px}
+.wp-hero .symbol+div{min-width:0;z-index:1}
+#wp-links,.wp-sizing,.wp-help{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#wp-links{gap:10px 22px}
+#wordpress section>p,.wp-help,.wp-sizing{font-size:14px;color:#425b70;line-height:1.55;margin-top:12px}
+.wp-help{font-size:13px;margin-top:28px}
+.wp-modes{margin-block-start:18px}
+.wp-modes button{display:grid;justify-items:start;gap:6px;position:relative;text-align:start;border:2px solid var(--line);padding:20px 18px;border-radius:16px}
+.wp-modes button[aria-pressed=true]{border-color:var(--teal);background:#f1fcfa}
+.wp-modes button[aria-pressed=true]::after{content:'✓';position:absolute;inset-inline-end:13px;top:14px;background:var(--teal);color:white;font-weight:700;border-radius:50%;width:21px;text-align:center;line-height:21px}
+.wp-modes svg{color:var(--teal);width:26px;height:26px;margin-bottom:6px}
+.wp-modes strong{font-size:18px;max-width:100%}
+.wp-modes small{font-size:13px;letter-spacing:0;color:#496379;font-weight:500}
+.wp-sizing{justify-content:space-between;gap:10px}
+#wp-alert:not(:empty),#wordpress #wp-invalid:not(:empty){margin-top:12px;color:#942c30}
+#wp-last{font-size:19px;letter-spacing:0}
+#wp-manage pre,#wp-command{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+#wp-manage pre{padding:10px 16px}
+#wp-setup input,#wp-language{width:100%;min-width:0}
+#wp-language{margin-block-start:6px}
+#wp-setup .preview a{display:inline-block;margin-top:14px}
+#wp-install-line[aria-busy=true] button,#wp-manage[aria-busy=true] button{cursor:progress}
+#wp-links a{color:#cbfff0;text-underline-offset:3px}
+#wp-links a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:740px){
+  #wordpress .cards{grid-template-columns:1fr;gap:10px}
+  .wp-modes button{grid-template-columns:30px 1fr;align-items:center;column-gap:12px;row-gap:2px;padding:12px 14px;padding-inline-end:40px}
+  .wp-modes svg{grid-row:1/3;margin:0}
+  #wordpress .buttons button{flex:auto;justify-content:center;min-height:46px}
+  #wordpress .hero{padding:20px;gap:12px}
+  .wp-hero .symbol{display:none}
+  #wordpress .wp-hero h2{font-size:22px}
+}
 :focus-visible{outline:3px solid #148bca;outline-offset:3px}
 #resumo,#dominio{scroll-margin-top:32px}
 .hero>div:not(.waves){position:relative;z-index:1;min-width:0}

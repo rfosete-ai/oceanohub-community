@@ -62,7 +62,7 @@ test('os guias mantêm os mesmos comandos de instalação e o painel privado', (
 })
 
 test('links locais, imagens e seções de instalação existem', () => {
-  const paths = ['INSTALL.md','docs/TESTES.md','docs/GALERIA.md','docs/ARQUITETURA.md',...readmes, 'README.en.md','docs/COMPARE.md','ROADMAP.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/NUVEM.md',
+  const paths = ['INSTALL.md','docs/TESTES.md','docs/WORDPRESS.md','docs/GALERIA.md','docs/ARQUITETURA.md',...readmes, 'README.en.md','docs/COMPARE.md','ROADMAP.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/NUVEM.md',
     'docs/cloud/README.md', 'deploy/profiles/README.md', ...files.map(file => 'docs/cloud/' + file)]
   for (const file of paths) {
     const dir = dirname(resolve(root, file))
@@ -121,6 +121,7 @@ test('os READMEs localizados preservam a medição e as fontes dos sete painéis
     assert.ok(main.includes('[' + name + '](' + path + ')'), code)
     assert.ok(doc.includes('](' + (path.startsWith('docs/') ? '../' : 'docs/') + guidePath(code) + ')'), path)
     assert.ok(doc.includes('COMPARE.md)'), path)
+    assert.ok(doc.includes('WORDPRESS.md') && doc.includes('GALERIA.md#wordpress'), path)
     assert.equal(doc.includes('dir="rtl"'), direction(code) === 'rtl', path)
     const headline = doc.match(/^> \*\*(.+208 MiB.*)\*\*$/m)?.[1]
     assert.ok(headline, path)

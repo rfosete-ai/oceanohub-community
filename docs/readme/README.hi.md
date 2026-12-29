@@ -6,6 +6,8 @@
 
 [इंस्टॉलेशन गाइड](../cloud/hi.md) · [डेमो](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM योजनाकार](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · वेबसाइट · ब्लॉग · दुकान](../WORDPRESS.md)** · अलग डोमेन या सबडोमेन लें। दुकान में भुगतान चालू किए बिना WooCommerce इंस्टॉल होता है। [📷](../GALERIA.md#wordpress)
+
 ## होस्टिंग पैनल की तुलना
 
 | पैनल | लाइसेंस | सर्वर की RAM | मुख्य उपयोग |

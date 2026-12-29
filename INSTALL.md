@@ -1,5 +1,7 @@
 # OceanoHub Community · Lite · 0.6.0
 
+**WordPress** · [Compilar e preparar a prévia de `main`](docs/WORDPRESS.md) · [Build and prepare the source preview](docs/WORDPRESS.md#english). Os pacotes 0.6.0 abaixo oferecem a hospedagem estática. The 0.6.0 downloads below offer static hosting.
+
 [Português](#português) · [English](#english) · [40 languages](https://github.com/rfosete-ai/oceanohub-community/tree/v0.6.0/docs/cloud) · [OceanoHub](https://oceanohub.com/)
 
 ## Português

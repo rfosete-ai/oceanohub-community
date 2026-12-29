@@ -6,6 +6,8 @@
 
 [ইনস্টলেশন নির্দেশিকা](../cloud/bn.md) · [ডেমো](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM পরিকল্পনা](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · ওয়েবসাইট · ব্লগ · দোকান](../WORDPRESS.md)** · আলাদা ডোমেইন বা সাবডোমেইন ব্যবহার করুন। দোকানে পেমেন্ট চালু না করেই WooCommerce ইনস্টল করা হয়। [📷](../GALERIA.md#wordpress)
+
 ## হোস্টিং প্যানেলের তুলনা
 
 | প্যানেল | লাইসেন্স | সার্ভারের RAM | মূল ব্যবহার |

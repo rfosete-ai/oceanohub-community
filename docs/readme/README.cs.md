@@ -6,6 +6,8 @@
 
 [Průvodce instalací](../cloud/cs.md) · [Ukázka](https://oceanohub.com/apps/oceanohub-community/demo/) · [Plánovač VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · Web · Blog · Obchod](../WORDPRESS.md)** · Použijte jinou doménu nebo subdoménu. Obchod nainstaluje WooCommerce bez aktivace plateb. [📷](../GALERIA.md#wordpress)
+
 ## Porovnání hostingových panelů
 
 | Panel | Licence | RAM serveru | Využití |

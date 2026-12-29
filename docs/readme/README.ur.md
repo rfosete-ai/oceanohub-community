@@ -8,6 +8,8 @@
 
 [تنصیب کا رہنما](../cloud/ur.md) · [نمونہ](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM منصوبہ ساز](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
 
+**[WordPress · `main` · ویب سائٹ · بلاگ · دکان](../WORDPRESS.md)** · علیحدہ ڈومین یا ذیلی ڈومین استعمال کریں۔ دکان میں ادائیگی فعال کیے بغیر WooCommerce نصب ہوتا ہے۔ [📷](../GALERIA.md#wordpress)
+
 ## ویب ہوسٹنگ پینلز کا موازنہ
 
 | پینل | لائسنس | سرور کی ریم | عام استعمال |

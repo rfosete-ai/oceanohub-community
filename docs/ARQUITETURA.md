@@ -1,6 +1,6 @@
 # Arquitetura da edição Community Lite
 
-OceanoHub Community oferece um fluxo de publicação do [OceanoHub original](https://oceanohub.com/) em uma edição livre para um site estático. O código da versão completa permanece privado. Esta árvore compila sozinha, com licença MIT e sem credenciais ou conexão a um plano de controle externo.
+OceanoHub Community oferece um fluxo de publicação do [OceanoHub original](https://oceanohub.com/) em uma edição livre para um site estático com um WordPress opcional em outro domínio. O código da versão completa permanece privado. Esta árvore compila sozinha, com licença MIT e sem credenciais ou conexão a um plano de controle externo.
 
 | Componente | Responsabilidade |
 | --- | --- |
@@ -12,6 +12,8 @@ OceanoHub Community oferece um fluxo de publicação do [OceanoHub original](htt
 | `src/ui.js`, `src/ui.css` e módulos do navegador | Diálogos, idioma, atualização de métricas e prévia do domínio |
 | `build.rs` | Inclui catálogos JSON de `locales/` no executável |
 | `deploy/` | Ferramentas Python para preparar o pacote, instalar o serviço e conferir o acesso |
+| `src/wordpress.rs` | Estado validado e entrega atômica de uma solicitação por vez |
+| `deploy/wordpress/` | Preparo administrativo separado e serviço local acionado pelo systemd |
 
 ```text
 Operador via SSH → CLI ou painel → validação → release-ID/files + release.json
@@ -61,6 +63,21 @@ O painel privado usa `Accept-Language` para a primeira resposta e `navigator.lan
 Ao mudar o idioma, apenas o código da preferência é salvo em `oceanohub.language.v1` no navegador. A opção automática remove essa chave. Na falta de armazenamento persistente, a preferência pode durar uma sessão ou somente a página atual.
 
 O caminho `/planner` no painel compartilha a origem do painel. O HTML também funciona aberto do disco e contém todo o código de cálculo e os textos de que precisa. O gerador `tools/build-planner.mjs` calcula o hash do script para a política de segurança da página. O site publicado pelo usuário continua isolado das rotas internas do painel.
+
+## WordPress opcional em outro domínio
+
+```text
+Operador → túnel SSH → painel Rust → POST /wordpress → inbox/request.json
+                                                     ↓ systemd.path
+Painel ← GET /wordpress ← status/status.json ← serviço oceano-wp → WP-CLI
+Visitante → Caddy → marcador de acesso → PHP-FPM dedicado → MariaDB local
+```
+
+Por padrão o serviço estático não inicia PHP ou MariaDB. Somente `serve` lê `OCEANO_WORDPRESS`. Na demonstração e na ausência da integração a rota privada responde `null` e a tela oferece a preparação. Na máquina preparada, a chave, o tipo JSON, o host e a origem são verificados antes de aceitar um comando. Há um único pedido de até 256 bytes, com ação e revisão. O instalador recebe um domínio por SSH. A API não aceita domínio, comandos de sistema, caminhos, senhas ou argumentos de plugins.
+
+O diretório de entrada usa o grupo `oceano-wp-bridge`. A conta do painel pode ler o estado e gravar na entrada. O serviço de trabalhos e o PHP-FPM usam `oceano-wp`. A unidade confere novamente o estado e a revisão. A pausa retira o marcador lido pelo Caddy e pelo PHP. O proxy permite cache de um dia para arquivos estáticos existentes com extensões selecionadas. Carrinho, login e checkout não recebem essa regra. Só as versões do site estático passam pelo manifesto do Community.
+
+[Instalação e recuperação](WORDPRESS.md) · [Limites de segurança](../SECURITY.md)
 
 ## Como validar uma atualização
 
