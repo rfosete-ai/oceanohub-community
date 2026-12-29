@@ -1,12 +1,20 @@
 # OceanoHub Community · ਪੰਜਾਬੀ
 
+**[WordPress · 0.7.0 · ਵੈੱਬਸਾਈਟ · ਬਲੌਗ · ਦੁਕਾਨ](../WORDPRESS.md)** · ਵੱਖਰਾ ਡੋਮੇਨ ਜਾਂ ਸਬਡੋਮੇਨ ਵਰਤੋ। ਦੁਕਾਨ ਵਿੱਚ ਭੁਗਤਾਨ ਚਾਲੂ ਕੀਤੇ ਬਿਨਾਂ WooCommerce ਇੰਸਟਾਲ ਹੁੰਦਾ ਹੈ। [📷](../GALERIA.md#wordpress)
+
+**[ਡਾਊਨਲੋਡ ਕਰੋ · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [ਫ਼ਾਈਲਾਂ · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**ਮੁਫ਼ਤ ਅਜ਼ਮਾਓ** · ਡੋਮੇਨ ਜਾਂ ਸਰਵਰ ਤੋਂ ਬਿਨਾਂ ਬਰਾਊਜ਼ਰ ਵਿੱਚ ਆਰਜ਼ੀ ਟੈਸਟ। ਨਮੂਨਾ ਡਾਟਾ ਵਰਤੋ ਤੇ ਬੰਦ ਜਾਂ ਰਿਫ਼ਰੈਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਨਿਰਯਾਤ ਕਰੋ।
+
+**ਮੇਰਾ ਸਰਵਰ ਵਰਤੋ** · ਵੈੱਬਸਾਈਟ / ਬਲੌਗ · 1 GiB · ਦੁਕਾਨ · 2 GiB. SSH ਰਾਹੀਂ ਇੱਕ ਵਾਰ VM ਤਿਆਰ ਕਰੋ। ਮੈਮੋਰੀ ਦਾ ਅੰਦਾਜ਼ਾ ਹੈ। ਸਰੋਤ ਵਧਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਖਰਚਾ ਵੇਖੋ।
+
+### ਸਥਿਰ ਸਾਈਟ · 0.6.0
+
 > **OceanoHub ਸਿਰਫ਼ 208 MiB RAM ਨਾਲ ਚੱਲਿਆ**
 >
 > ਸਵੈਪ ਤੋਂ ਬਿਨਾਂ Debian 12 ਵਾਲੀ ਵਰਚੁਅਲ ਮਸ਼ੀਨ ਉੱਤੇ ਵਰਜਨ 0.6.0 ਨੇ 360 HTTP ਬੇਨਤੀਆਂ ਦੇ ਜਵਾਬ ਦਿੱਤੇ। ਟੈਸਟ ਦੇ ਛੇ ਗੇੜਾਂ ਵਿੱਚ ਹਰ ਵਾਰ 1 MiB ਦਾ ਪੰਨਾ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਕੇ ਪਿਛਲਾ ਵਰਜਨ ਬਹਾਲ ਕੀਤਾ ਗਿਆ। [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [ਸਥਾਪਨਾ ਗਾਈਡ](../cloud/pa.md) · [ਨਮੂਨਾ](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM ਯੋਜਨਾਕਾਰ](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · ਵੈੱਬਸਾਈਟ · ਬਲੌਗ · ਦੁਕਾਨ](../WORDPRESS.md)** · ਵੱਖਰਾ ਡੋਮੇਨ ਜਾਂ ਸਬਡੋਮੇਨ ਵਰਤੋ। ਦੁਕਾਨ ਵਿੱਚ ਭੁਗਤਾਨ ਚਾਲੂ ਕੀਤੇ ਬਿਨਾਂ WooCommerce ਇੰਸਟਾਲ ਹੁੰਦਾ ਹੈ। [📷](../GALERIA.md#wordpress)
 
 ## ਹੋਸਟਿੰਗ ਪੈਨਲਾਂ ਦੀ ਤੁਲਨਾ
 

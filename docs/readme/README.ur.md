@@ -2,13 +2,21 @@
 
 <div dir="rtl">
 
+**[WordPress · 0.7.0 · ویب سائٹ · بلاگ · دکان](../WORDPRESS.md)** · علیحدہ ڈومین یا ذیلی ڈومین استعمال کریں۔ دکان میں ادائیگی فعال کیے بغیر WooCommerce نصب ہوتا ہے۔ [📷](../GALERIA.md#wordpress)
+
+**[ڈاؤن لوڈ · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [فائلیں · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**مفت آزمائیں** · ڈومین یا سرور کے بغیر براؤزر میں عارضی آزمائش۔ فرضی ڈیٹا استعمال کریں اور بند یا ریفریش کرنے سے پہلے برآمد کریں۔
+
+**میرا سرور استعمال کریں** · ویب سائٹ / بلاگ · 1 GiB · دکان · 2 GiB. ایک بار SSH سے VM تیار کریں۔ میموری کا تخمینہ دیا گیا ہے۔ وسائل بڑھانے سے پہلے خرچ دیکھیں۔
+
+### جامد سائٹ · 0.6.0
+
 > **صرف 208 MiB ریم پر OceanoHub کامیابی سے چلا**
 >
 > ورچوئل مشین پر Debian 12 میں سواپ کے بغیر ورژن 0.6.0 نے 360 HTTP درخواستوں کا جواب دیا۔ چھ آزمائشی مراحل میں سے ہر ایک میں 1 MiB کا صفحہ شائع ہوا اور پھر پچھلا ورژن بحال کیا گیا۔ [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [تنصیب کا رہنما](../cloud/ur.md) · [نمونہ](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM منصوبہ ساز](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · ویب سائٹ · بلاگ · دکان](../WORDPRESS.md)** · علیحدہ ڈومین یا ذیلی ڈومین استعمال کریں۔ دکان میں ادائیگی فعال کیے بغیر WooCommerce نصب ہوتا ہے۔ [📷](../GALERIA.md#wordpress)
 
 ## ویب ہوسٹنگ پینلز کا موازنہ
 

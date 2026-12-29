@@ -1,12 +1,20 @@
 # OceanoHub Community · ไทย
 
+**[WordPress · 0.7.0 · เว็บไซต์ · บล็อก · ร้านค้า](../WORDPRESS.md)** · ใช้โดเมนหรือโดเมนย่อยแยกต่างหาก ร้านค้าจะติดตั้ง WooCommerce โดยไม่เปิดใช้การชำระเงิน [📷](../GALERIA.md#wordpress)
+
+**[ดาวน์โหลด · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [ไฟล์ · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**ใช้ฟรี** · ทดลองชั่วคราวในเบราว์เซอร์โดยไม่ต้องมีโดเมนหรือเซิร์ฟเวอร์ ใช้ข้อมูลตัวอย่างและส่งออกก่อนปิดหรือรีเฟรช
+
+**ใช้เซิร์ฟเวอร์ของฉัน** · เว็บไซต์ / บล็อก · 1 GiB · ร้านค้า · 2 GiB. เตรียม VM ผ่าน SSH เพียงครั้งเดียว ค่าหน่วยความจำเป็นค่าประมาณ ตรวจสอบค่าใช้จ่ายก่อนเพิ่มทรัพยากร
+
+### เว็บไซต์แบบคงที่ · 0.6.0
+
 > **OceanoHub ทำงานได้ด้วย RAM เพียง 208 MiB**
 >
 > บนเครื่องเสมือน Debian 12 ที่ปิดสวอป รุ่น 0.6.0 ประมวลผลคำขอ HTTP ได้ 360 ครั้ง และทดสอบครบ 6 รอบ โดยแต่ละรอบเผยแพร่หน้าเว็บขนาด 1 MiB แล้วย้อนกลับไปยังรุ่นก่อนหน้า [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [คู่มือการติดตั้ง](../cloud/th.md) · [สาธิต](https://oceanohub.com/apps/oceanohub-community/demo/) · [เครื่องมือวางแผน VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · เว็บไซต์ · บล็อก · ร้านค้า](../WORDPRESS.md)** · ใช้โดเมนหรือโดเมนย่อยแยกต่างหาก ร้านค้าจะติดตั้ง WooCommerce โดยไม่เปิดใช้การชำระเงิน [📷](../GALERIA.md#wordpress)
 
 ## เปรียบเทียบแผงควบคุมโฮสติ้ง
 

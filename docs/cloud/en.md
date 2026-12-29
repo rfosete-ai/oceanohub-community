@@ -1,6 +1,12 @@
 # OceanoHub Community · English
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM planner](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Screenshots](../GALERIA.md) · [MIT](../../LICENSE) · [Offline planner](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM planner](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Screenshots](../GALERIA.md) · [MIT](../../LICENSE) · [Offline planner](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)
+
+**[WordPress · WooCommerce · Download Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Install](../WORDPRESS.md) · [Files · SFTP](../FILES.md)
+
+Website / Blog · 1 GiB · Store · 2 GiB. Prepare the VM once via SSH. Memory figures are estimates. Check costs before adding resources.
+
+Open the HTML and choose **Try for free**. For hosting, read the [server guide](../WORDPRESS.md#english) before trying the static setup below. The wizard needs a reachable public domain and outbound access for packages. Private examples start without a public IP.
 
 OceanoHub Community is the free, open-source Lite edition of [OceanoHub](https://oceanohub.com/). The full edition remains private. You can improve this Rust edition and [contribute changes](../../CONTRIBUTING.md).
 
@@ -36,7 +42,7 @@ Oracle's AMD E2 Micro can be restricted to a single availability domain. If A1 c
 
 Extract the ZIP and open a terminal in the folder containing `Cargo.toml`. Run only your provider's commands, one at a time. On Windows use `py` if needed. Save the printed SHA-256. The bundle includes OceanoHub Lite (Rust).
 
-[Download ZIP · v0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Download ZIP · v0.7.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Replace `PROJECT_ID`, `VM` and `ZONE` with your project ID, instance name and zone. For Oracle, replace `KEY` with the path to your private SSH key and `HOST` with the server IP.
 
@@ -45,7 +51,7 @@ Replace `PROJECT_ID`, `VM` and `ZONE` with your project ID, instance name and zo
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.7.0-linux-x64.tar.gz VM:~/oh-community-0.7.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -53,7 +59,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
+scp -i "KEY" oceanohub-community-0.7.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -63,14 +69,14 @@ In the SSH session, check the architecture and the uploaded file.
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.6.0.tar.gz"
+sha256sum "$HOME/oh-community-0.7.0.tar.gz"
 ```
 
 Stop if the SHA-256 differs from the one on your computer. Otherwise install in a new directory and look for **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.7.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

@@ -1,12 +1,20 @@
 # OceanoHub Community · Tiếng Việt
 
+**[WordPress · 0.7.0 · Trang web · Blog · Cửa hàng](../WORDPRESS.md)** · Dùng tên miền hoặc tên miền phụ riêng. Cửa hàng cài WooCommerce mà không bật thanh toán. [📷](../GALERIA.md#wordpress)
+
+**[Tải xuống · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Tệp · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Thử miễn phí** · Dùng thử tạm thời trên trình duyệt, không cần tên miền hay máy chủ. Dùng dữ liệu mẫu và xuất trước khi đóng hoặc tải lại.
+
+**Dùng máy chủ của tôi** · Trang web / Blog · 1 GiB · Cửa hàng · 2 GiB. Chuẩn bị máy ảo một lần qua SSH. Bộ nhớ hiển thị là ước tính. Kiểm tra chi phí trước khi thêm tài nguyên.
+
+### Trang tĩnh · 0.6.0
+
 > **OceanoHub chạy được chỉ với 208 MiB RAM**
 >
 > Trên máy ảo Debian 12 không dùng vùng nhớ hoán đổi, phiên bản 0.6.0 xử lý 360 yêu cầu HTTP. Trong mỗi lượt của sáu lượt thử, hệ thống đăng một trang 1 MiB rồi khôi phục phiên bản trước. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Hướng dẫn cài đặt](../cloud/vi.md) · [Bản thử](https://oceanohub.com/apps/oceanohub-community/demo/) · [Lập kế hoạch VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Trang web · Blog · Cửa hàng](../WORDPRESS.md)** · Dùng tên miền hoặc tên miền phụ riêng. Cửa hàng cài WooCommerce mà không bật thanh toán. [📷](../GALERIA.md#wordpress)
 
 ## So sánh các bảng điều khiển lưu trữ web
 

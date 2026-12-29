@@ -1,8 +1,16 @@
 # OceanoHub Community · Lite
 
-Host a static site on your own Oracle Cloud or Google Cloud VM. Track CPU, RAM and disk usage and restore previous releases from a private dashboard.
+Build a simple page, run a WordPress blog or open a WooCommerce store. Use a private dashboard to edit your site, monitor the server and restore a previous static release.
 
-**[WordPress on `main`](docs/WORDPRESS.md#english)** · Add a website, a blog or a WooCommerce store under a separate hostname. Install, verify, back up, pause and resume it from the private dashboard. [View screenshots](docs/GALERIA.md#wordpress). The 0.6.0 downloads and the 208 MiB result below cover static hosting only.
+**[Download the starter](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA-256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+1. **Try a site without a cloud account.** Open the HTML file, choose **Website**, **Blog** or **Store**, then **Try for free**. WordPress Playground opens a temporary session. Use sample data and export before closing or reloading.
+2. **Create a page without coding.** Extract the Windows ZIP and double-click `oceanohub.exe`. In **[Files](docs/FILES.md#english)**, enter your title and text, add files and publish locally. Each saved release keeps the previous version available.
+3. **Go online.** Follow the [WordPress and WooCommerce guide](docs/WORDPRESS.md#english) and [view screenshots](docs/GALERIA.md#wordpress). Use a dedicated Ubuntu 24.04 server with a separate hostname for WordPress. First-time setup requires SSH. Install, verify, pause, resume and back up from the panel. Stores start in coming-soon mode with payments off.
+
+The software is free. Check costs for domains, public IPs, storage, traffic and additional services. Start planning with **1 GiB of RAM for a site or blog** or **2 GiB for a store**. The result below covers only the 0.6.0 static server.
+
+### Static hosting test
 
 > **OceanoHub ran on just 208 MiB of RAM**
 >
@@ -36,19 +44,19 @@ Host a static site on your own Oracle Cloud or Google Cloud VM. Track CPU, RAM a
 
 The free, open-source Lite edition of [OceanoHub](https://oceanohub.com/) runs on a single server. The full edition remains proprietary and private. This repository is available under the [MIT license](LICENSE). [Contributions are welcome](CONTRIBUTING.md).
 
-[Original OceanoHub](https://oceanohub.com/) · [Official Community page](https://oceanohub.com/apps/oceanohub-community/) · [Download ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip)
+[Original OceanoHub](https://oceanohub.com/) · [Official Community page](https://oceanohub.com/apps/oceanohub-community/) · [Download ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip)
 
-[0.6.0 preview](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.6.0) · [MIT license](LICENSE) · [Screenshots](docs/GALERIA.md) · [Test matrix](docs/TESTES.md)
+[Release 0.7.0](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.7.0) · [MIT license](LICENSE) · [Screenshots](docs/GALERIA.md) · [Test matrix](docs/TESTES.md)
 
-## Rust binaries · 0.6.0
+## Rust binaries · 0.7.0
 
-[Oracle A1 · Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-arm64.tar.gz) · [Google e2-micro · Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-x64.tar.gz) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-windows-x64.zip) · [SHA256SUMS](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/SHA256SUMS) · [Installation and upgrades](INSTALL.md#english)
+[Oracle A1 · Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Google e2-micro · Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [SHA256SUMS](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS) · [Installation and upgrades](INSTALL.md#english)
 
-The Rust executable includes the server, command-line tools, dashboard, translations and planner. Python is used for the optional systemd installer. Node.js is a development dependency for browser tooling.
+The Rust executable includes the server, command-line tools, dashboard, translations and planner. Python runs the optional systemd installer and the local WordPress worker. Node.js is a development dependency for browser tooling.
 
 ## Choose your language
 
-The dashboard, planner and [cloud guides](docs/cloud/README.md) support **40 languages**. Simplified and Traditional Chinese have separate options. The first visit follows the browser’s preferred languages and falls back to English if none is supported.
+The starter, dashboard, planner and [cloud guides](docs/cloud/README.md) support **40 languages**. Simplified and Traditional Chinese have separate options. The first visit follows the browser’s preferred languages and falls back to English if none is supported.
 
 Use **Language** to change languages without reloading, or **Automatic** to follow the browser again. The dashboard and the planner in its menu share your choice on the same origin. The official website and downloaded HTML have separate storage. If browser storage is unavailable, the choice applies to the current page.
 
@@ -61,9 +69,11 @@ The software is free. Check the provider's allowances for your account before cr
 | **Oracle Cloud** | Ampere A1, 1 OCPU, 2 GB of RAM and a 50 GB boot volume in your home region, subject to capacity | [Create an account](https://www.oracle.com/cloud/free/) · [Oracle guide](docs/cloud/en.md#oracle-cloud) |
 | **Google Cloud** | One eligible e2-micro in the US with a 20 GB standard persistent disk, IAP and no external IPv4 | [Create an account](https://cloud.google.com/free) · [Google guide](docs/cloud/en.md#google-cloud) |
 
-[Open the VM planner](https://oceanohub.com/apps/oceanohub-community/planejador/) or **[download the offline planner](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)** and open the HTML file in a browser. Compare projected account usage with the free allowances and export a JSON reference for manual setup. The planner never creates resources. For E2, start with Google Cloud. For Arm, Oracle A1 can scale to 2 OCPUs and 12 GB of RAM within the shared allowance. The storage allowance is 200 GB across boot and block volumes in the home region.
+[Open the VM planner](https://oceanohub.com/apps/oceanohub-community/planejador/) or **[download the offline planner](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)** and open the HTML file in a browser. Compare projected account usage with the free allowances and export a JSON reference for manual setup. The planner never creates resources. For E2, start with Google Cloud. For Arm, Oracle A1 can scale to 2 OCPUs and 12 GB of RAM within the shared allowance. The storage allowance is 200 GB across boot and block volumes in the home region.
 
 [Preview the planner](docs/planejador.png) · [Optional private VM settings for gcloud and OCI CLI](deploy/profiles/README.md)
+
+The private presets do not expose an IP or provide a public route. A WordPress server also needs outbound connectivity for packages and updates. Check costs before enabling either. A Google e2-micro is below the suggested memory for a store.
 
 **The VM hosts the site.** A private SSH tunnel lets you open the remote dashboard at `127.0.0.1:3420` on your computer. To reach visitors, [configure a public endpoint, DNS and HTTPS](docs/cloud/en.md#https). Keep both internal ports private.
 
@@ -73,7 +83,7 @@ The software is free. Check the provider's allowances for your account before cr
 
 Extract the package for your platform into an empty folder. In PowerShell run `.\oceanohub.exe demo`. On Linux run `./bin/oceanohub demo`. To build from source with Rust 1.88 or later, use `cargo run --locked --release -- demo` from the directory containing `Cargo.toml`.
 
-Open the [dashboard](http://127.0.0.1:3420) and [site](http://127.0.0.1:8080). Choose **New release**, enter a new release ID, select a public folder containing index.html and supply the private key from .oceano-demo/admin.key. Select **Activate** to restore the previous release. Stop with Ctrl+C. Running the same command again preserves the demo.
+For these fixed-port commands open the [dashboard](http://127.0.0.1:3420) and [site](http://127.0.0.1:8080). Choose **New release**, enter a new release ID, select a public folder containing index.html and supply the private key from .oceano-demo/admin.key. Select **Activate** to restore the previous release. Stop with Ctrl+C. Running the same command again preserves the demo.
 
 For a separate instance, set `OCEANO_HOME` to a private absolute path. On Linux run `./bin/oceanohub init` once, then `./bin/oceanohub serve`. To upgrade from 0.4.0, point to the existing data directory and run `check` before `serve`. The demo keeps separate data. Stop the demo with Ctrl+C to free both ports.
 

@@ -12,7 +12,8 @@ from install import ROOT, VERSION, validate_runtime
 
 INCLUDE = ['deploy/check.py', 'deploy/install.py', 'deploy/local_https.py',
            'deploy/Caddyfile', 'deploy/Caddyfile.local', 'deploy/oceanohub.service',
-           'deploy/wordpress/setup.py', 'deploy/wordpress/worker.py', 'docs/WORDPRESS.md',
+           'deploy/wordpress/setup.py', 'deploy/wordpress/worker.py', 'deploy/wordpress/guided.py',
+           'docs/WORDPRESS.md', 'docs/FILES.md',
            'example/index.html', 'LICENSE', 'docs/NUVEM.md', 'SECURITY.md', 'INSTALL.md']
 RELEASE = 'https://github.com/rfosete-ai/oceanohub-community/releases/download/v' + VERSION + '/'
 PREFIX = 'oceanohub-community/'

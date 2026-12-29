@@ -1,12 +1,20 @@
 # OceanoHub Community · বাংলা
 
+**[WordPress · 0.7.0 · ওয়েবসাইট · ব্লগ · দোকান](../WORDPRESS.md)** · আলাদা ডোমেইন বা সাবডোমেইন ব্যবহার করুন। দোকানে পেমেন্ট চালু না করেই WooCommerce ইনস্টল করা হয়। [📷](../GALERIA.md#wordpress)
+
+**[ডাউনলোড · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [ফাইল · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**বিনামূল্যে চেষ্টা করুন** · ডোমেইন বা সার্ভার ছাড়া ব্রাউজারে সাময়িক পরীক্ষা। নমুনা ডেটা ব্যবহার করুন এবং বন্ধ বা রিফ্রেশের আগে রপ্তানি করুন।
+
+**আমার সার্ভার ব্যবহার করুন** · ওয়েবসাইট / ব্লগ · 1 GiB · দোকান · 2 GiB. SSH দিয়ে একবার VM প্রস্তুত করুন। মেমরির পরিমাণ আনুমানিক। রিসোর্স বাড়ানোর আগে খরচ দেখুন।
+
+### স্থির সাইট · 0.6.0
+
 > **মাত্র 208 MiB RAM-এ চলেছে OceanoHub**
 >
 > সোয়াপ ছাড়া Debian 12 ভার্চুয়াল মেশিনে 0.6.0 সংস্করণটি 360টি HTTP অনুরোধের উত্তর দিয়েছে। ছয় দফা পরীক্ষার প্রতিবার একটি 1 MiB পৃষ্ঠা প্রকাশ করে আগের সংস্করণ ফিরিয়ে আনা হয়েছে। [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [ইনস্টলেশন নির্দেশিকা](../cloud/bn.md) · [ডেমো](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM পরিকল্পনা](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · ওয়েবসাইট · ব্লগ · দোকান](../WORDPRESS.md)** · আলাদা ডোমেইন বা সাবডোমেইন ব্যবহার করুন। দোকানে পেমেন্ট চালু না করেই WooCommerce ইনস্টল করা হয়। [📷](../GALERIA.md#wordpress)
 
 ## হোস্টিং প্যানেলের তুলনা
 

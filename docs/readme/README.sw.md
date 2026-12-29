@@ -1,12 +1,20 @@
 # OceanoHub Community · Kiswahili
 
+**[WordPress · 0.7.0 · Tovuti · Blogu · Duka](../WORDPRESS.md)** · Tumia kikoa au kikoa kidogo tofauti. Duka husakinisha WooCommerce bila kuwezesha malipo. [📷](../GALERIA.md#wordpress)
+
+**[Pakua · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Faili · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Jaribu bila malipo** · Jaribio la muda kwenye kivinjari bila kikoa au seva. Tumia data ya mfano na uihamishe kabla ya kufunga au kupakia upya.
+
+**Tumia seva yangu** · Tovuti / Blogu · 1 GiB · Duka · 2 GiB. Andaa mashine pepe mara moja kupitia SSH. Kumbukumbu ni makadirio. Angalia gharama kabla ya kuongeza rasilimali.
+
+### Tovuti tuli · 0.6.0
+
 > **OceanoHub ilifanya kazi kwa RAM ya 208 MiB pekee**
 >
 > Kwenye mashine pepe ya Debian 12 bila swap, toleo la 0.6.0 lilishughulikia maombi 360 ya HTTP. Katika kila moja ya majaribio sita, lilichapisha ukurasa wa 1 MiB na kurejesha toleo la awali. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Mwongozo wa usakinishaji](../cloud/sw.md) · [Onyesho](https://oceanohub.com/apps/oceanohub-community/demo/) · [Kipangaji cha VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Tovuti · Blogu · Duka](../WORDPRESS.md)** · Tumia kikoa au kikoa kidogo tofauti. Duka husakinisha WooCommerce bila kuwezesha malipo. [📷](../GALERIA.md#wordpress)
 
 ## Ulinganisho wa paneli za kusimamia tovuti
 

@@ -1,6 +1,6 @@
 {
   "name": "oceanohub-community-web-tools",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "cargo build --locked && node --test",
-    "build:planner": "node tools/build-planner.mjs"
+    "build:planner": "node tools/build-planner.mjs",
+    "build:start": "node tools/build-start.mjs"
   }
 }

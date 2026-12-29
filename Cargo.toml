@@ -1,9 +1,9 @@
 [package]
 name = "oceanohub-community"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2024"
 rust-version = "1.88"
-description = "Self-hosted static site publishing with a private multilingual dashboard"
+description = "Private multilingual dashboard for static sites, WordPress and WooCommerce"
 license = "MIT"
 repository = "https://github.com/rfosete-ai/oceanohub-community"
 homepage = "https://oceanohub.com/apps/oceanohub-community/"

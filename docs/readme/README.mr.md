@@ -1,12 +1,20 @@
 # OceanoHub Community · मराठी
 
+**[WordPress · 0.7.0 · संकेतस्थळ · ब्लॉग · दुकान](../WORDPRESS.md)** · वेगळे डोमेन किंवा उपडोमेन वापरा. दुकानात पेमेंट सुरू न करता WooCommerce स्थापित होते. [📷](../GALERIA.md#wordpress)
+
+**[डाउनलोड करा · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [फाइल्स · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**मोफत वापरून पाहा** · डोमेन किंवा सर्व्हरशिवाय ब्राउझरमध्ये तात्पुरती चाचणी. नमुना डेटा वापरा आणि बंद किंवा रिफ्रेश करण्यापूर्वी निर्यात करा.
+
+**माझा सर्व्हर वापरा** · संकेतस्थळ / ब्लॉग · 1 GiB · दुकान · 2 GiB. SSH द्वारे एकदा VM तयार करा. मेमरीचा अंदाज दिला आहे. संसाधने वाढवण्यापूर्वी खर्च तपासा.
+
+### स्थिर साइट · 0.6.0
+
 > **OceanoHub फक्त 208 MiB RAM वर चालले**
 >
 > स्वॅप नसलेल्या Debian 12 व्हर्च्युअल मशीनवर आवृत्ती 0.6.0 ने 360 HTTP विनंत्यांना प्रतिसाद दिला. चाचणीच्या सहाही फेऱ्यांमध्ये प्रत्येकी 1 MiB चे पान प्रकाशित करून आधीची आवृत्ती पुन्हा सक्रिय केली. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [स्थापना मार्गदर्शक](../cloud/mr.md) · [प्रात्यक्षिक](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM नियोजक](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · संकेतस्थळ · ब्लॉग · दुकान](../WORDPRESS.md)** · वेगळे डोमेन किंवा उपडोमेन वापरा. दुकानात पेमेंट सुरू न करता WooCommerce स्थापित होते. [📷](../GALERIA.md#wordpress)
 
 ## होस्टिंग पॅनेलची तुलना
 

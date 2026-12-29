@@ -2,13 +2,21 @@
 
 <div dir="rtl">
 
+**[WordPress · 0.7.0 · אתר · בלוג · חנות](../WORDPRESS.md)** · יש להשתמש בדומיין או בתת־דומיין נפרד. בחנות יותקן WooCommerce בלי להפעיל תשלומים. [📷](../GALERIA.md#wordpress)
+
+**[הורדה · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [קבצים · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**ניסיון בחינם** · בדיקה זמנית בדפדפן בלי דומיין או שרת. השתמשו בנתוני דוגמה וייצאו אותם לפני סגירה או רענון.
+
+**שימוש בשרת שלי** · אתר / בלוג · 1 GiB · חנות · 2 GiB. יש להכין את המכונה פעם אחת דרך SSH. נתוני הזיכרון משוערים. יש לבדוק עלויות לפני הוספת משאבים.
+
+### אתר סטטי · 0.6.0
+
 > **מערכת OceanoHub פעלה עם 208 MiB של זיכרון RAM בלבד**
 >
 > במכונה וירטואלית עם Debian 12 ללא שטח החלפה, גרסה 0.6.0 טיפלה ב־360 בקשות HTTP. בכל אחד מששת הסבבים פורסם דף בגודל 1 MiB ולאחר מכן שוחזרה הגרסה הקודמת. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [מדריך התקנה](../cloud/he.md) · [הדגמה](https://oceanohub.com/apps/oceanohub-community/demo/) · [תכנון מכונה וירטואלית](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · אתר · בלוג · חנות](../WORDPRESS.md)** · יש להשתמש בדומיין או בתת־דומיין נפרד. בחנות יותקן WooCommerce בלי להפעיל תשלומים. [📷](../GALERIA.md#wordpress)
 
 ## השוואה בין לוחות בקרה לאחסון אתרים
 

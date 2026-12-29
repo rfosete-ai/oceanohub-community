@@ -1,32 +1,15 @@
 import { publicHost } from './domain.mjs'
-import { languages, isLanguage } from './language.mjs'
-
-// Official language pack slugs for the 41 display variants. No client-supplied flags.
-export const wordpressLocales = Object.freeze({
-  'ar':'ar', 'bn':'bn_BD', 'ca':'ca', 'zh-Hans':'zh_CN', 'zh-Hant':'zh_TW', 'cs':'cs_CZ',
-  'da':'da_DK', 'nl':'nl_NL', 'en':'en_US', 'fil':'tl', 'fi':'fi', 'fr':'fr_FR',
-  'de':'de_DE', 'el':'el', 'gu':'gu', 'he':'he_IL', 'hi':'hi_IN', 'hu':'hu_HU',
-  'id':'id_ID', 'it':'it_IT', 'ja':'ja', 'ko':'ko_KR', 'ms':'ms_MY', 'mr':'mr',
-  'nb':'nb_NO', 'fa':'fa_IR', 'pl':'pl_PL', 'pt-BR':'pt_BR', 'pa':'pa_IN', 'ro':'ro_RO',
-  'ru':'ru_RU', 'es':'es_ES', 'sw':'sw', 'sv':'sv_SE', 'ta':'ta_IN', 'te':'te',
-  'th':'th', 'tr':'tr_TR', 'uk':'uk', 'ur':'ur', 'vi':'vi'
-})
+import { languages } from './language.mjs'
+import { playground, profiles, setupCommand } from './start.mjs'
 
 const $ = selector => document.querySelector(selector)
 const text = (selector,value) => { $(selector).textContent = value }
 const labels = {site:'wpSite', blog:'wpBlog', shop:'wpShop', pause:'wpPause', resume:'wpResume', backup:'wpBackup', check:'wpCheck'}
-const profiles = ['site','blog','shop']
-
-// The dashboard never runs commands as root. Only the operator can attach a VM.
-export function setupCommand(host, code='en') {
-  if(!isLanguage(code) || !Object.hasOwn(wordpressLocales,code)) throw Error('Unknown language')
-  const language=wordpressLocales[code]
-  return 'sudo python3 -I deploy/wordpress/setup.py '+publicHost(host)+(language==='en_US'?'':' --locale '+language)
-}
+export { setupCommand, wordpressLocales } from './start.mjs'
 
 export function wordpress(confirm) {
   let copy, locale, view, selected = 'site', loading = false, failed = false
-  let timer, generation = 0, copied = ''
+  let timer, generation = 0, copied = '', picked = false
   const profilesList = document.querySelectorAll('[data-profile]')
   const actions = document.querySelectorAll('[data-wp]')
   const ip = $('#wp-host'), language = $('#wp-language')
@@ -40,12 +23,12 @@ export function wordpress(confirm) {
   function snippet() {
     text('#wp-copy-result',copy[copied] || '')
     try {
-      text('#wp-command',setupCommand(ip.value,installCode()))
+      text('#wp-command',setupCommand(ip.value,installCode(),selected))
       text('#wp-invalid','')
       ip.removeAttribute('aria-invalid')
       $('#wp-copy').disabled = false
     } catch {
-      text('#wp-command','sudo python3 -I deploy/wordpress/setup.py …')
+      text('#wp-command',copy.host+' …')
       text('#wp-invalid',ip.value ? copy.invalidHost : '')
       ip.setAttribute('aria-invalid',String(Boolean(ip.value)))
       $('#wp-copy').disabled = true
@@ -57,6 +40,7 @@ export function wordpress(confirm) {
     const installed = !!view?.installed
     const locked = failed || loading || !view || view.pending
     if(view?.profile) selected = view.profile
+    else if(!picked && profiles.includes(view?.preferred)) selected = view.preferred
     $('#wp-install-line').setAttribute('aria-busy', String(!!view?.pending))
     $('#wp-manage').setAttribute('aria-busy', String(!!view?.pending))
     const key = failed ? 'offline' : view === undefined ? 'loading' : !view ? 'prepare' :
@@ -67,7 +51,9 @@ export function wordpress(confirm) {
     $('#wp-refresh').disabled = loading
     $('#wp-choice').hidden = installed || failed || view === undefined
     $('#wp-manage').hidden = !installed || failed
-    $('#wp-setup').hidden = view !== null
+    $('#wp-setup').hidden = $('#wp-remote').hidden = $('#wp-try').hidden = view !== null
+    $('#wp-preview').href = playground(selected,installCode())
+    $('#welcome').hidden = installed
     $('#wp-install-line').hidden = !view || installed
     $('#wp-install').disabled = locked
     text('#wp-install',describe(selected))
@@ -77,10 +63,24 @@ export function wordpress(confirm) {
       el.disabled = Boolean(view?.profile || view?.pending)
     }
     $('#wp-links').hidden = !view?.live || failed
-    if(view?.live){
+    const mediaReady = !!(view?.live && installed && !failed)
+    $('#wp-shortcuts').hidden=$('#wp-health').hidden=$('#media-links').hidden=!mediaReady
+    text('#wp-tls','HTTPS · '+(view?.https===true?'✓ '+copy.wpOn:view?.https===false?'! '+copy.wpCheck:copy.wpCheck))
+    $('#wp-secure-hint').hidden=view?.https!==false
+    $('#media-setup').hidden=mediaReady
+    text('#media-state', mediaReady ? view.domain : copy[key])
+    if(!mediaReady){
+      for(const link of ['#media-library','#media-add','#wp-admin','#wp-visit','#wp-health','#wp-editor','#wp-password']) $(link).removeAttribute('href')
+    }else{
       const url = 'https://'+publicHost(view.domain)+'/'
+      $('#media-library').href=url+'wp-admin/upload.php'
+      $('#media-add').href=url+'wp-admin/media-new.php'
       $('#wp-visit').href = url
       $('#wp-admin').href = url+'wp-admin/'
+      $('#wp-health').href = url+'wp-admin/site-health.php'
+      $('#wp-password').href = url+'wp-admin/profile.php'
+      $('#wp-editor').href = url+'wp-admin/'+({site:'edit.php?post_type=page',blog:'post-new.php',shop:'edit.php?post_type=product'})[view.profile]
+      text('#wp-editor',copy.editFile+' · '+copy[labels[view.profile]]+' ↗')
     }
     if(installed){
       text('#wp-profile',copy[labels[view.profile]])
@@ -114,7 +114,7 @@ export function wordpress(confirm) {
       if(seq===generation){
         loading=false
         draw()
-        if(view?.pending && !$('#wordpress').hidden && !document.hidden)
+        if(view?.pending && (!$('#wordpress').hidden || !$('#arquivos').hidden) && !document.hidden)
           timer=setTimeout(refresh,failed?8000:2500)
       }
     }
@@ -123,20 +123,28 @@ export function wordpress(confirm) {
     if(!view || failed || loading || view.pending) return
     confirm(command,view.revision,view.domain)
   }
-  for(const el of profilesList) el.onclick = () => {selected = el.dataset.profile;draw()}
+  for(const el of document.querySelectorAll('[data-start]')) el.onclick=()=>{
+    picked=true
+    selected=el.dataset.start
+    copied=''
+    draw()
+    location.hash='#wordpress'
+  }
+  for(const el of profilesList) el.onclick = () => {picked=true;selected = el.dataset.profile;copied='';draw()}
   for(const el of actions) el.onclick = () => request(el.dataset.wp)
   $('#wp-install').onclick = () => request(selected)
   $('#wp-refresh').onclick = refresh
-  ip.oninput=language.onchange=()=>{copied='';snippet()}
+  ip.oninput=()=>{copied='';snippet()}
+  language.onchange=()=>{copied='';draw()}
   $('#wp-copy').onclick=async()=>{
     try {
-      await navigator.clipboard.writeText(setupCommand(ip.value,installCode()))
+      await navigator.clipboard.writeText(setupCommand(ip.value,installCode(),selected))
       copied='copied'
     }catch{copied='manualCopy'}
     snippet()
   }
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden && !$('#wordpress').hidden) refresh()
+    if(!document.hidden && (!$('#wordpress').hidden || !$('#arquivos').hidden)) refresh()
   })
   return {refresh, describe, paint(code,strings) {locale=code;copy=strings;copied='';draw()}}
 }

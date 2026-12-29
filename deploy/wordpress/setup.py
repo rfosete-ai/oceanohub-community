@@ -40,24 +40,30 @@ def caddy(host):
     # A marker outside the web root gates all requests, including static assets.
     return '''%s {
     encode zstd gzip
+    header X-Content-Type-Options "nosniff"
+    header Referrer-Policy "strict-origin-when-cross-origin"
+    header X-Frame-Options "SAMEORIGIN"
     @ready file {
         root /var/lib/oceanohub-wp/gate
         try_files online
     }
     handle @ready {
         root * /var/lib/oceanohub-wp/data/public
-        @denied path_regexp restricted (?i)(?:/\\.|/wp-config\\.php|/wp-admin/(?:install|setup-config)\\.php|/wp-content/(?:uploads|cache)/.*\\.(?:php|phtml|phar)|\\.(?:sql|bak|ini|log|env|tar|gz)$)
+        @denied path_regexp restricted (?i)(?:/\\.|/wp-config\\.php|/wp-admin/(?:install|setup-config)\\.php|/wp-content/(?:uploads|cache|upgrade)/.*\\.(?:php|phtml|phar)|\\.(?:sql|bak|ini|log|env|tar|gz|swp|orig|old)$)
         respond @denied 404
         @assets {
             path_regexp static (?i)\\.(?:css|js|png|jpe?g|gif|webp|avif|woff2?)$
             file
         }
         header @assets Cache-Control "public, max-age=86400"
-        header X-Content-Type-Options "nosniff"
+        request_body {
+            max_size 20MB
+        }
         php_fastcgi unix//run/php/oceanohub-wp.sock
         file_server
     }
     handle {
+        header X-Oceano-Gate "closed"
         header Retry-After "300"
         respond "Offline" 503
     }
@@ -84,6 +90,9 @@ php_admin_value[memory_limit] = 256M
 php_admin_value[upload_max_filesize] = 16M
 php_admin_value[post_max_size] = 20M
 php_admin_flag[display_errors] = off
+php_admin_flag[expose_php] = off
+php_admin_flag[session.cookie_httponly] = on
+php_admin_flag[session.cookie_secure] = on
 php_admin_flag[allow_url_include] = off
 php_admin_flag[opcache.enable] = on
 php_admin_flag[opcache.validate_timestamps] = on
@@ -259,14 +268,20 @@ def create(path, data, mode=0o644, user='root', group='root'):
     path.chmod(mode)
 
 
-def prepare(host, locale):
+def admin_email(email):
+    if len(email) > 100 or not re.fullmatch(r'[a-zA-Z0-9_.+%-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}', email):
+        raise SystemExit('Invalid email.')
+    return email
+
+
+def prepare(host, locale, *, address=None, guided=False, preferred=None):
+    if preferred not in (None, 'site', 'blog', 'shop'):
+        raise SystemExit('Unknown WordPress profile.')
     domain(host)
     if not re.fullmatch(r'[a-z]{2,3}(?:_[A-Z]{2})?', locale):
         raise SystemExit('Invalid locale.')
     pool, fpm, fpm_exe, module = preflight()
-    email = input('WordPress administrator email: ').strip()
-    if len(email) > 100 or not re.fullmatch(r'[a-zA-Z0-9_.+%-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}', email):
-        raise SystemExit('Invalid email.')
+    email = admin_email(address if address is not None else input('WordPress administrator email: ').strip())
     os.umask(0o077)
     run('groupadd', '--system', GROUP)
     run('useradd', '--system', '--user-group', '--home-dir', str(BASE / 'private'),
@@ -287,12 +302,18 @@ def prepare(host, locale):
     directory(BASE / 'bridge/status', 0o2750, USER, GROUP)
     user = 'editor_' + secrets.token_hex(4)
     secret = secrets.token_urlsafe(30)
-    create(ETC / 'site.json', json.dumps(dict(domain=host, locale=locale, user=user, email=email)), 0o640, group=USER)
+    config = dict(domain=host, locale=locale, user=user, email=email)
+    if guided:
+        config['verify_https'] = True
+    create(ETC / 'site.json', json.dumps(config), 0o640, group=USER)
     create(ETC / 'first-login', f'https://{host}/wp-admin/\n{user}\n{secret}\n', 0o600)
     create(BASE / 'private/password', secret, 0o600, USER, USER)
     create(BASE / 'data/wp-config.php', wp_config(host), 0o600, USER, USER)
-    create(BASE / 'bridge/status/status.json', json.dumps(dict(domain=host, revision=1, profile=None,
-           installed=False, live=False, version='', commerce='', backup=0, failed=False)), 0o640, USER, GROUP)
+    status = dict(domain=host, revision=1, profile=None, installed=False, live=False,
+                  version='', commerce='', backup=0, failed=False)
+    if preferred:
+        status['preferred'] = preferred
+    create(BASE / 'bridge/status/status.json', json.dumps(status), 0o640, USER, GROUP)
     create(WORKER / 'worker.py', module.read_text(encoding='utf8'))
     create(ETC / 'Caddyfile', caddy(host), 0o644)
     create(pool, php_pool())
@@ -307,7 +328,8 @@ def prepare(host, locale):
     run('systemctl', 'reload', fpm)
     run('systemctl', 'enable', '--now', 'oceanohub-wp.path')
     run('systemctl', 'restart', 'oceanohub.service')
-    print('Prepared. Merge /etc/oceanohub-wp/Caddyfile into Caddy, validate, then reload.')
+    if not guided:
+        print('Prepared. Merge /etc/oceanohub-wp/Caddyfile into Caddy, validate, then reload.')
     print('Open WordPress in the private dashboard. See docs/WORDPRESS.md.')
 
 

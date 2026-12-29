@@ -1,12 +1,20 @@
 # OceanoHub Community · Suomi
 
+**[WordPress · 0.7.0 · Verkkosivusto · Blogi · Verkkokauppa](../WORDPRESS.md)** · Käytä erillistä verkkotunnusta tai aliverkkotunnusta. Kauppa asentaa WooCommercen ottamatta maksuja käyttöön. [📷](../GALERIA.md#wordpress)
+
+**[Lataa · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Tiedostot · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Kokeile ilmaiseksi** · Tilapäinen selainkokeilu ilman verkkotunnusta tai palvelinta. Käytä testitietoja ja vie tiedot ennen sulkemista tai päivittämistä.
+
+**Käytä omaa palvelinta** · Verkkosivusto / Blogi · 1 GiB · Verkkokauppa · 2 GiB. Valmistele virtuaalikone kerran SSH:n kautta. Muistin tarve on arvio. Tarkista kulut ennen resurssien lisäämistä.
+
+### Staattinen sivusto · 0.6.0
+
 > **OceanoHub toimi vain 208 MiB:n keskusmuistilla**
 >
 > Debian 12 -virtuaalikoneessa ei ollut sivutustilaa. Versio 0.6.0 käsitteli 360 HTTP-pyyntöä ja julkaisi jokaisella kuudella testikierroksella 1 MiB:n sivun sekä palautti sen edellisen version. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Asennusohje](../cloud/fi.md) · [Esittely](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-suunnittelija](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Verkkosivusto · Blogi · Verkkokauppa](../WORDPRESS.md)** · Käytä erillistä verkkotunnusta tai aliverkkotunnusta. Kauppa asentaa WooCommercen ottamatta maksuja käyttöön. [📷](../GALERIA.md#wordpress)
 
 ## Verkkohotellien hallintapaneelien vertailu
 

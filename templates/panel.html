@@ -8,6 +8,7 @@
     <a href="#versoes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg><span data-t="releases">{{ self.t("releases") }}</span></a>
     <a href="#servidor"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg><span data-t="server">{{ self.t("server") }}</span></a>
     <a href="#wordpress"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M8 9v11M12 13h5m-5 3h3"/></svg><span>WordPress</span></a>
+    <a href="#arquivos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg><span data-t="files">{{ self.t("files") }}</span></a>
     <a href="#dominio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 15v2"/></svg><span data-t="domain">{{ self.t("domain") }}</span></a>
     <a href="/planner"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3q-8 9 0 18 8-9 0-18"/></svg><span data-t="planner">{{ self.t("planner") }}</span></a>
     <a href="#guia"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2 M3 17h16 M8 7h7m-7 4h4"/></svg><span data-t="guide">{{ self.t("guide") }}</span></a></nav>
@@ -17,6 +18,14 @@
   <footer><a href="https://oceanohub.com/" dir="ltr" target="_blank" rel="noreferrer">oceanohub.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14 M10 5H4v15h15v-6"/></svg></a></footer></aside>
   <main><div id="resumo"><header><div><small><span data-t="hosting">{{ self.t("hosting") }}</span></small><h1><span data-t="overview">{{ self.t("overview") }}</span></h1></div>
   <button class="primary" data-action="upload"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span data-t="new">{{ self.t("new") }}</span></button></header>
+  <section id="welcome" class="welcome">
+    <div><small>WordPress · WooCommerce</small><h2><span data-t="wpUse">{{ self.t("wpUse") }}</span></h2></div>
+    <div class="file-actions">
+      <button data-start="site"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M8 9v11"/></svg><span data-t="wpSite">{{ self.t("wpSite") }}</span></button>
+      <button data-start="blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><span data-t="wpBlog">{{ self.t("wpBlog") }}</span></button>
+      <button data-start="shop"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18l-2 13H5zM8 10V7a4 4 0 1 1 8 0v3"/></svg><span data-t="wpShop">{{ self.t("wpShop") }}</span></button>
+    </div>
+  </section>
   <section class="hero"><div class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3q-8 9 0 18 8-9 0-18"/></svg></div><div><small><span data-t="live">{{ self.t("live") }}</span></small>
   {% if let Some(live) = live %}<h2><bdi dir="ltr">{{ live.id }}</bdi></h2><a href="http://127.0.0.1:{{ site_port }}" target="_blank" rel="noreferrer"><span data-t="open">{{ self.t("open") }}</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14 M10 5H4v15h15v-6"/></svg></a>{% else %}<h2><span data-t="empty">{{ self.t("empty") }}</span></h2><span data-t="guidePublish">{{ self.t("guidePublish") }}</span>{% endif %}</div>
   <div class="waves"></div></section>
@@ -72,10 +81,15 @@
     </section>
   </div>
   {% include "wordpress.html" %}
+  {% include "files.html" %}
   </main>
-  <dialog aria-labelledby="title" aria-describedby="hint"><form novalidate><h2 id="title"></h2><p id="hint"></p>
+  <dialog id="authorize" aria-labelledby="title" aria-describedby="hint"><form novalidate><h2 id="title"></h2><p id="hint"></p>
   <div id="upload"><label><span data-t="version">{{ self.t("version") }}</span><input id="version" dir="ltr" maxlength="64" placeholder="site-v2"></label>
   <label class="folder"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg> <span data-t="folder">{{ self.t("folder") }}</span><input id="folder" type="file" webkitdirectory multiple></label><output></output></div>
   <label><span data-t="key">{{ self.t("key") }}</span><input id="key" type="password" dir="ltr" autocomplete="off" required></label>
+  <details class="key-help"><summary><span data-t="key">{{ self.t("key") }}</span> · <span data-t="guide">{{ self.t("guide") }}</span></summary>
+    <p><span data-t="demo">{{ self.t("demo") }}</span> · <code>.oceano-demo/admin.key</code></p>
+    <p>SSH · <code>sudo cat /var/lib/oceanohub/admin.key</code></p>
+  </details>
   <p id="error" role="alert"></p><div class="buttons"><button type="button" id="cancel"><span data-t="cancel">{{ self.t("cancel") }}</span></button><button class="primary" id="confirm"><span data-t="confirm">{{ self.t("confirm") }}</span></button></div>
   </form></dialog></body></html>

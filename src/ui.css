@@ -203,3 +203,61 @@ td:only-child{text-align:start}
 td button,td a{min-height:42px}
 td button{min-width:44px;justify-content:center}
 }
+.file-panel,.file-media{background:white;border:1px solid var(--line);border-radius:16px;padding:24px}
+.file-media,.file-meta,#file-rows li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.file-media{background:linear-gradient(110deg,#0e2943,#055961);color:white}
+.file-media small,.file-media p{color:#bef1ea}
+.file-media h2,.file-panel h2{margin:6px 0}
+.file-media a{color:#86f7de}
+.file-panel p,.file-media p{line-height:1.6;font-size:14px}
+.file-panel p{color:#50657c;margin-top:12px}
+.file-meta{margin:18px 0 10px}
+#file-stat{font-size:13px;font-variant-numeric:tabular-nums}
+.file-actions,#media-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#media-links{gap:20px}
+.file-actions>*,#file-rows button,#file-rows div{max-width:100%;min-width:0}
+.file-actions .folder{font-size:14px;background:#e8f7f3;border:1px solid #acd7d0;padding:10px 14px;margin:0}
+#file-location{margin-top:20px;background:#f2f6fa;border-radius:10px;padding:6px}
+#file-location button,#file-rows li>button{color:var(--teal);background:transparent;border:0}
+#file-location button:hover,#file-rows li>button:hover{background:#e3eff3}
+#file-rows{list-style:none;padding:0;margin:0;max-height:54vh;overflow:auto}
+#file-rows li{padding:12px 5px;border-bottom:1px solid var(--line)}
+#file-rows bdi{font-weight:600}
+#file-rows small{display:block;margin-top:4px;letter-spacing:normal;font-weight:500}
+#file-rows .file-actions button{font-size:13px;padding:8px 11px}
+#file-rows .file-actions button:last-child:not(:only-child){color:#285773}
+#file-error,#file-problem{color:#a2233c}
+#file-dialog{width:min(680px,94vw)}
+#file-dialog textarea{margin-top:6px;border-radius:8px;width:100%;border:1px solid #afc5d6;padding:12px;color:inherit;font:14px/1.55 Consolas,monospace;resize:vertical;max-height:46vh}
+#arquivos button:disabled{cursor:not-allowed}
+#arquivos .buttons button,#arquivos .heading button{min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){
+.file-panel,.file-media{padding:16px}
+.file-actions button,.file-actions .folder{min-height:44px}
+#file-rows li{padding-block:14px}
+#file-rows .file-actions button{min-width:44px}
+#file-location{gap:0}
+}
+.welcome,.wp-next{background:white;padding:21px 24px;border:1px solid var(--line);border-radius:16px;margin-top:20px}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.welcome h2{margin-top:4px}
+.welcome button{color:var(--teal);border-color:#bcded8}
+.welcome .file-actions,.welcome>div{min-width:0;max-width:100%}
+.welcome p,.wp-next p,#wp-remote>p{font-size:14px;color:#496278;line-height:1.6;margin-top:6px}
+#wp-try{background:linear-gradient(108deg,#e0faf1,#f3fcfc);border-color:#afdfd5}
+#wp-try>div{flex:1 1 280px}
+#wp-try .primary{border-radius:9px;text-decoration:none;font-size:14px}
+#wp-remote .setup{padding:0;border:none}
+#wp-remote input{margin-top:2px}
+#wp-remote summary{font-size:16px;color:var(--teal)}
+#wp-links a,#wp-shortcuts a{min-height:36px}
+#wp-shortcuts{margin-top:10px;gap:8px 20px}
+#wp-secure-hint{color:#9c4a00}
+@media(max-width:740px){
+  .welcome,.wp-next,#wp-remote{padding:16px}
+  .welcome button{min-height:44px}
+  .welcome .file-actions{width:100%}
+  .welcome .file-actions button{flex:auto;justify-content:center;padding:10px}
+  #wp-try .primary{width:100%;justify-content:center}
+  .wp-modes button{grid-template-columns:30px minmax(0,1fr)}
+}

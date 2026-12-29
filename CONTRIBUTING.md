@@ -35,7 +35,7 @@ Inclua um teste de regressão para a falha corrigida. Ao alterar a interface, co
 
 Use `locales/en.json` como referência das chaves. Ao incluir um idioma, registre o código e o nome nativo em `src/language.mjs` e confira os aliases em `src/panel.rs`. O `build.rs` inclui os catálogos ao compilar. Confira a direção da escrita, a detecção das variantes regionais e o caminho do guia. Mantenha as unidades, os nomes dos programas, os endereços e os limites técnicos.
 
-Edite o modelo `tools/planejador.template.html` para mudar a estrutura do planejador. Sempre que alterar o modelo, o módulo de idioma ou os catálogos, execute `node tools/build-planner.mjs` e inclua o HTML gerado. Rode `cargo build --locked`, `node --test` e os [testes de navegador](docs/TESTES.md#navegador). Se o número de idiomas mudar, atualize a contagem na documentação e nos testes.
+Edite o modelo `tools/planejador.template.html` para mudar a estrutura do planejador. Sempre que alterar o modelo, o módulo de idioma ou os catálogos, execute `node tools/build-planner.mjs` e `node tools/build-start.mjs` e inclua os HTMLs gerados. O segundo comando também acompanha mudanças no modelo de início, nos módulos `domain.mjs` e `start.mjs` e no instalador. Rode `cargo build --locked`, `node --test` e os [testes de navegador](docs/TESTES.md#navegador). Se o número de idiomas mudar, atualize a contagem na documentação e nos testes.
 
 ## Traduções dos guias de nuvem
 
@@ -47,7 +47,7 @@ Fork this project, branch from `main` and open a pull request. The free Communit
 
 ### Help translate the dashboard, planner and guides
 
-Compare the keys with `locales/en.json` and check the translated buttons in the corresponding guide. After changing any catalog, run `node tools/build-planner.mjs`, `cargo build --locked` and `node --test`. Include the generated HTML in the same change.
+Compare the keys with `locales/en.json` and check the translated buttons in the corresponding guide. After changing any catalog, run `node tools/build-planner.mjs`, `node tools/build-start.mjs`, `cargo build --locked` and `node --test`. Include both generated HTML files in the same change. Regenerate the starter after modifying its template, the domain or start module or the installer.
 
 Pick your language in the [cloud guide index](docs/cloud/README.md). For a new language, copy [the English guide](docs/cloud/en.md), keep shell commands and dashboard labels intact, then link it from the index. Check the examples with `node --test tools/guides.test.mjs`. Corrections from native speakers are welcome. You can review the documentation without creating a cloud account.
 

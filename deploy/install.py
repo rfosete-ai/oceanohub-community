@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = Path('/opt/oceanohub')
 STATE = Path('/var/lib/oceanohub')
 UNIT = Path('/etc/systemd/system/oceanohub.service')
-VERSION = '0.6.0'
+VERSION = '0.7.0'
 MAX_BINARY = 32 * 1024 * 1024
 
 
@@ -158,6 +158,20 @@ def switch(stage, account):
         shutil.rmtree(old)
 
 
+def copy_wordpress_tools(stage):
+    # Stored under /opt, separately from the website and the unprivileged worker.
+    dest = stage / 'wordpress'
+    dest.mkdir(mode=0o755)
+    for name in ('setup.py', 'guided.py', 'worker.py'):
+        source = ROOT / 'deploy/wordpress' / name
+        if source.is_symlink() or source.resolve() != source or not source.is_file():
+            raise SystemExit('Invalid WordPress helper ' + name)
+        output = dest / name
+        with output.open('xb') as stream:
+            stream.write(source.read_bytes())
+        output.chmod(0o644)
+
+
 def install(args, arch):
     import pwd
     os.chdir('/opt')
@@ -166,6 +180,7 @@ def install(args, arch):
         stage = folder / 'new'
         stage.mkdir(mode=0o755)
         extract(args.offline, args.sha256, arch, stage / 'oceanohub')
+        copy_wordpress_tools(stage)
         (stage / '.community').write_text(VERSION + '\n', encoding='ascii')
         try:
             account = pwd.getpwnam('oceano')
@@ -202,7 +217,8 @@ if __name__ == '__main__':
     for cmd in ['systemctl', 'runuser', 'useradd']:
         if not shutil.which(cmd):
             raise SystemExit('Comando ausente ' + cmd)
-    for name in ['deploy/oceanohub.service']:
+    for name in ['deploy/oceanohub.service', 'deploy/wordpress/worker.py', 'deploy/wordpress/setup.py',
+                 'deploy/wordpress/guided.py']:
         if not (ROOT / name).is_file():
             raise SystemExit('Arquivo ausente ' + name)
     if args.check:

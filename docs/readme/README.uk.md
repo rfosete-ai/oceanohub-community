@@ -1,12 +1,20 @@
 # OceanoHub Community · Українська
 
+**[WordPress · 0.7.0 · Сайт · Блог · Магазин](../WORDPRESS.md)** · Використовуйте окремий домен або піддомен. Для магазину встановлюється WooCommerce без увімкнення платежів. [📷](../GALERIA.md#wordpress)
+
+**[Завантажити · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Файли · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Спробувати безкоштовно** · Тимчасовий тест у браузері без домену чи сервера. Використовуйте тестові дані та експортуйте їх до закриття чи оновлення.
+
+**Використати свій сервер** · Сайт / Блог · 1 GiB · Магазин · 2 GiB. Один раз підготуйте ВМ через SSH. Обсяг пам’яті орієнтовний. Перевірте вартість перед додаванням ресурсів.
+
+### Статичний сайт · 0.6.0
+
 > **OceanoHub працював лише з 208 MiB оперативної пам’яті**
 >
 > На віртуальній машині з Debian 12 без підкачування версія 0.6.0 обробила 360 HTTP-запитів. У кожному із шести циклів вона публікувала сторінку розміром 1 MiB і відновлювала попередню версію. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Посібник зі встановлення](../cloud/uk.md) · [Демонстрація](https://oceanohub.com/apps/oceanohub-community/demo/) · [Планувальник ВМ](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Сайт · Блог · Магазин](../WORDPRESS.md)** · Використовуйте окремий домен або піддомен. Для магазину встановлюється WooCommerce без увімкнення платежів. [📷](../GALERIA.md#wordpress)
 
 ## Порівняння панелей керування хостингом
 

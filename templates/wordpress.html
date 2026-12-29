@@ -18,16 +18,31 @@
       <button type="button" data-profile="shop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l3 12h11l2-9H6M9 20a1 1 0 1 0 0-2 1 1 0 1 0 0 2M18 20a1 1 0 1 0 0-2 1 1 0 1 0 0 2"/></svg><strong><span data-t="wpShop">{{ self.t("wpShop") }}</span></strong><small>WooCommerce</small></button>
     </div>
     <div class="wp-sizing"><span><span data-t="memory">{{ self.t("memory") }}</span> · <bdi id="wp-memory"></bdi></span><a href="/planner"><span data-t="planner">{{ self.t("planner") }}</span> ↗</a></div>
+    <div id="wp-try" class="welcome" hidden>
+      <div><h2>WordPress Playground</h2><p><span data-t="tryInfo">{{ self.t("tryInfo") }}</span></p></div>
+      <a class="primary" id="wp-preview" target="_blank" rel="noreferrer"><span data-t="tryNow">{{ self.t("tryNow") }}</span> ↗</a>
+    </div>
+    <details id="wp-remote" hidden>
+    <summary><span data-t="serverSetup">{{ self.t("serverSetup") }}</span> · Ubuntu 24.04</summary>
+    <div class="welcome">
+      <div><h2><span data-t="freshServer">{{ self.t("freshServer") }}</span></h2>
+        <p><span data-t="readyGuide">{{ self.t("readyGuide") }}</span></p></div>
+      <a class="primary" id="wp-starter" href="https://github.com/rfosete-ai/oceanohub-community/releases/download/v{{ version }}/oceanohub-start.html" target="_blank" rel="noreferrer"><span data-t="download">{{ self.t("download") }}</span> · Start.html ↓</a>
+    </div>
+    <h2><span data-t="existingPanel">{{ self.t("existingPanel") }}</span></h2>
     <div id="wp-setup" class="setup" hidden>
-      <div><h2><span data-t="prepare">{{ self.t("prepare") }}</span></h2><p><span data-t="wpPrep">{{ self.t("wpPrep") }}</span></p><p>Linux · Caddy 2 · PHP 8.3+ · MariaDB 10.11+ · WP-CLI</p>
+      <div><h2><span data-t="prepare">{{ self.t("prepare") }}</span></h2><p><span data-t="wpPrep">{{ self.t("wpPrep") }}</span></p><p><span data-t="sshSignIn">{{ self.t("sshSignIn") }}</span></p>
+      <p>Caddy 2 · PHP 8.3+ · MariaDB 10.11+ · WP-CLI</p>
       <label for="wp-host"><span data-t="host">{{ self.t("host") }}</span></label><input id="wp-host" aria-describedby="wp-invalid" autocapitalize="none" dir="ltr" placeholder="blog.dominio.com.br" spellcheck="false" maxlength="253" autocomplete="off">
       <p id="wp-invalid" role="alert"></p>
       <label for="wp-language">WordPress · <span data-t="language">{{ self.t("language") }}</span></label>
       <select id="wp-language" dir="auto"></select></div>
       <div class="preview"><div class="heading"><strong>SSH</strong><button type="button" id="wp-copy"><span data-t="copy">{{ self.t("copy") }}</span></button></div>
-        <pre id="wp-command" dir="ltr"></pre><p id="wp-copy-result" role="status"></p><p><span data-t="configInfo">{{ self.t("configInfo") }}</span></p>
+        <pre id="wp-command" dir="ltr"></pre><p id="wp-copy-result" role="status"></p><p><span data-t="dnsInfo">{{ self.t("dnsInfo") }}</span> · TCP 80 / 443</p><p><span data-t="wpFinish">{{ self.t("wpFinish") }}</span></p>
         <a href="https://github.com/rfosete-ai/oceanohub-community/blob/main/docs/WORDPRESS.md" target="_blank" rel="noreferrer"><span data-t="installGuide">{{ self.t("installGuide") }}</span> ↗</a></div>
     </div>
+    <p class="wp-sizing"><span data-t="fine">{{ self.t("fine") }}</span></p>
+    </details>
     <div class="buttons" id="wp-install-line" hidden><button type="button" id="wp-install" class="primary"><span data-t="wpInstall">{{ self.t("wpInstall") }}</span></button></div>
   </section>
   <section id="wp-manage" hidden>
@@ -36,6 +51,16 @@
       <article>WordPress<strong id="wp-version" dir="ltr">—</strong></article>
       <article>WooCommerce<strong id="wp-commerce" dir="ltr">—</strong></article>
       <article><span data-t="wpBackup">{{ self.t("wpBackup") }}</span><strong id="wp-last">—</strong></article>
+    </div>
+    <div class="wp-next">
+      <div class="heading"><strong id="wp-tls">HTTPS</strong><a id="wp-health" target="_blank" rel="noreferrer">WordPress · <span data-t="wpCheck">{{ self.t("wpCheck") }}</span> ↗</a></div>
+      <p id="wp-secure-hint" hidden><span data-t="dnsInfo">{{ self.t("dnsInfo") }}</span> · TCP 80 / 443 · <span data-t="wpCheck">{{ self.t("wpCheck") }}</span></p>
+      <p><span data-t="wpLaunch">{{ self.t("wpLaunch") }}</span></p>
+      <div class="file-actions" id="wp-shortcuts" hidden>
+        <a id="wp-editor" target="_blank" rel="noreferrer"></a>
+        <a href="#arquivos"><span data-t="media">{{ self.t("media") }}</span> →</a>
+        <a id="wp-password" target="_blank" rel="noreferrer">WP Admin · <span data-t="wpAccount">{{ self.t("wpAccount") }}</span> ↗</a>
+      </div>
     </div>
     <p><span data-t="wpHold">{{ self.t("wpHold") }}</span></p>
     <div class="buttons">

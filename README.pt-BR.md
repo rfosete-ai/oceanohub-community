@@ -1,8 +1,16 @@
 # OceanoHub Community · Lite
 
-Publique um site estático na sua VM da Oracle Cloud ou do Google Cloud. Acompanhe CPU, memória e disco e volte a uma versão anterior pelo painel privado.
+Crie uma página simples, um blog em WordPress ou uma loja com WooCommerce. Use o painel privado para editar o site, acompanhar a máquina e voltar a uma publicação anterior.
 
-**[WordPress no código de `main`](docs/WORDPRESS.md)** · Crie um site, blog ou loja WooCommerce em outro domínio ou subdomínio. No painel privado você pode instalar, verificar, fazer backup, pausar e retomar o WordPress. [Veja as telas](docs/GALERIA.md#wordpress). Os pacotes 0.6.0 e a medição de 208 MiB abaixo são da hospedagem estática.
+**[Baixar o guia para começar](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA-256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+1. **Quero experimentar sem criar conta na nuvem.** Abra o HTML do guia, escolha **Site**, **Blog** ou **Loja** e clique em **Testar grátis**. O WordPress Playground abre uma sessão temporária. Use dados fictícios e exporte antes de recarregar ou fechar.
+2. **Quero montar uma página sem programar.** Extraia o ZIP do Windows e abra `oceanohub.exe` com dois cliques. Em **[Arquivos](docs/FILES.md)**, digite o título e o texto da página, adicione arquivos e publique localmente. O editor grava cada alteração publicada como uma nova versão.
+3. **Quero colocar o site na internet.** Veja o [guia do WordPress e WooCommerce](docs/WORDPRESS.md) e as [telas do painel](docs/GALERIA.md#wordpress). Use um servidor Ubuntu 24.04 dedicado e reserve um domínio ou subdomínio para o WordPress. A primeira configuração exige SSH. O painel instala, verifica, pausa, retoma e faz backup. A loja começa em preparação, com pagamentos desativados.
+
+O software é gratuito. Confira os custos do domínio, IP público, disco, tráfego e serviços extras. Para começar, planeje cerca de **1 GiB de RAM para site ou blog** e **2 GiB para loja**. A medição abaixo cobre apenas o servidor estático da 0.6.0.
+
+### Teste de hospedagem estática
 
 > **O OceanoHub rodou com apenas 208 MiB de RAM**
 >
@@ -36,21 +44,21 @@ A menor VM que passou no teste tinha 208 MiB de RAM. Em produção, pode ser pre
 
 **Edição gratuita e de código aberto do [OceanoHub](https://oceanohub.com/).** A versão completa é proprietária e seu código permanece privado. A comunidade pode estudar, modificar e distribuir esta edição sob a [licença MIT](LICENSE) e propor melhorias por [pull request](CONTRIBUTING.md).
 
-[OceanoHub original](https://oceanohub.com/) · [Página oficial da Community](https://oceanohub.com/apps/oceanohub-community/) · [Código-fonte em ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Instalação rápida](README.md#quick-install) · [Discussões](https://github.com/rfosete-ai/oceanohub-community/discussions)
+[OceanoHub original](https://oceanohub.com/) · [Página oficial da Community](https://oceanohub.com/apps/oceanohub-community/) · [Código-fonte em ZIP](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) · [Instalação guiada](docs/WORDPRESS.md) · [Discussões](https://github.com/rfosete-ai/oceanohub-community/discussions)
 
-[Prévia 0.6.0](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.6.0) · [Licença MIT](LICENSE) · [Galeria](docs/GALERIA.md) · [Arquitetura](docs/ARQUITETURA.md) · [Testes](docs/TESTES.md)
+[Versão 0.7.0](https://github.com/rfosete-ai/oceanohub-community/releases/tag/v0.7.0) · [Licença MIT](LICENSE) · [Galeria](docs/GALERIA.md) · [Arquitetura](docs/ARQUITETURA.md) · [Testes](docs/TESTES.md)
 
-## Baixe a versão 0.6.0
+## Baixe a versão 0.7.0
 
-O servidor, a CLI e a renderização inicial do painel são escritos em Rust. O executável inclui a interface e o planejador. Para rodar o painel, basta o executável. A instalação como serviço usa Python 3 e systemd. O HTTPS é opcional e usa Caddy.
+O servidor, a CLI e a renderização inicial do painel são escritos em Rust. O executável inclui a interface e o planejador. Para rodar o painel, basta o executável. A instalação como serviço e o módulo opcional de WordPress usam Python 3 e systemd. O WordPress exige HTTPS e roda com Caddy, PHP-FPM e MariaDB.
 
 | Plataforma | Download | Depois de extrair |
 | --- | --- | --- |
-| Oracle Cloud Ampere A1 | [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-arm64.tar.gz) | [Instalar na VM](docs/NUVEM.md#instalar) |
-| Google Cloud e2-micro | [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-x64.tar.gz) | [Instalar na VM](docs/NUVEM.md#instalar) |
-| Windows 10 ou 11 | [Windows x64 portátil](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-windows-x64.zip) | Abra o PowerShell e rode `.\oceanohub.exe demo` |
+| Oracle Cloud Ampere A1 | [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) | [Instalar na VM](docs/NUVEM.md#instalar) |
+| Google Cloud e2-micro | [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) | [Instalar na VM](docs/NUVEM.md#instalar) |
+| Windows 10 ou 11 | [Windows x64 portátil](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) | Abra `oceanohub.exe` para usar portas livres |
 
-Confira o [SHA-256 do arquivo](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/SHA256SUMS) antes de extrair. [Instalação e atualização](INSTALL.md) · [Compilar com Cargo](docs/TESTES.md#compilar).
+Confira o [SHA-256 do arquivo](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS) antes de extrair. [Instalação e atualização](INSTALL.md) · [Compilar com Cargo](docs/TESTES.md#compilar).
 
 ![Painel de controle com recursos do servidor e histórico de publicações](docs/painel.png)
 
@@ -58,11 +66,13 @@ Confira o [SHA-256 do arquivo](https://github.com/rfosete-ai/oceanohub-community
 
 ## Escolha seu idioma
 
-O painel, o planejador e os [guias de instalação](docs/cloud/README.md) estão disponíveis em **40 idiomas**, com opções separadas para chinês simplificado e tradicional. Na primeira visita, o navegador indica o idioma. Se nenhum dos idiomas preferidos estiver disponível, a interface abre em inglês.
+O guia inicial, o painel, o planejador e os [guias de instalação](docs/cloud/README.md) estão disponíveis em **40 idiomas**, com opções separadas para chinês simplificado e tradicional. Na primeira visita, o navegador indica o idioma. Se nenhum dos idiomas preferidos estiver disponível, a interface abre em inglês.
 
 Escolha **Idioma** para trocar sem recarregar a tela. **Automático** volta a seguir o navegador. O painel e o planejador aberto pelo menu compartilham a escolha no mesmo endereço. O site oficial e o HTML baixado têm armazenamento separado. Se o navegador bloquear o armazenamento, a troca vale para a página aberta.
 
 ## Use as franquias gratuitas da nuvem
+
+Os perfis privados do projeto começam sem IP público. O WordPress precisa de entrada para receber visitantes e de saída para baixar pacotes e atualizações. Confira o preço antes de ativar essas opções. A e2-micro do Google fica abaixo da estimativa de memória para loja.
 
 O OceanoHub Community é gratuito. Os dois provedores oferecem franquias que podem cobrir uma VM pequena. **Escolha apenas um.** Confira na sua conta o custo de IP público, disco e tráfego antes de criar recursos. Créditos de boas-vindas expiram.
 
@@ -71,7 +81,7 @@ O OceanoHub Community é gratuito. Os dois provedores oferecem franquias que pod
 | **Oracle Cloud** | Ampere A1, 1 OCPU, 2 GB de RAM e 50 GB de disco na região principal, se houver capacidade | [Franquias](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Criar conta](https://www.oracle.com/cloud/free/) · [Seguir o guia da Oracle](docs/NUVEM.md#oracle-cloud) |
 | **Google Cloud** | Uma `e2-micro` em região elegível dos EUA, disco padrão de 20 GB, acesso privado por IAP sem IPv4 externo | [Franquias](https://cloud.google.com/free/docs/free-cloud-features) · [Criar conta](https://cloud.google.com/free) · [Seguir o guia do Google](docs/NUVEM.md#google-cloud) |
 
-[Abra o planejador no site oficial](https://oceanohub.com/apps/oceanohub-community/planejador/) ou **[baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)** e abra o HTML no navegador. Ele começa com o [perfil econômico](docs/NUVEM.md#perfil-economico) e compara o uso previsto da conta com as franquias. O JSON gerado serve para preencher o console manualmente. Nenhum recurso é criado.
+[Abra o planejador no site oficial](https://oceanohub.com/apps/oceanohub-community/planejador/) ou **[baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)** e abra o HTML no navegador. Ele começa com o [perfil econômico](docs/NUVEM.md#perfil-economico) e compara o uso previsto da conta com as franquias. O JSON gerado serve para preencher o console manualmente. Nenhum recurso é criado.
 
 Se você usa a linha de comando, o projeto traz [perfis para gcloud e OCI CLI](deploy/profiles/README.md) com disco, tamanho da VM e rede privada predefinidos. Use uma única forma de criação para evitar máquinas duplicadas.
 

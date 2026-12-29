@@ -1,12 +1,20 @@
 # OceanoHub Community · 繁體中文
 
+**[WordPress · 0.7.0 · 網站 · 部落格 · 網路商店](../WORDPRESS.md)** · 請使用獨立的網域或子網域。商店會安裝 WooCommerce，且不會啟用付款功能。 [📷](../GALERIA.md#wordpress)
+
+**[下載 · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [檔案數 · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**免費試用** · 直接在瀏覽器中暫時試用，無需網域或伺服器。請使用範例資料，並在關閉或重新整理前匯出。
+
+**使用我的伺服器** · 網站 / 部落格 · 1 GiB · 網路商店 · 2 GiB. 透過 SSH 設定虛擬機器一次。記憶體需求為估計值。新增資源前請先確認費用。
+
+### 靜態網站 · 0.6.0
+
 > **OceanoHub 僅用 208 MiB 記憶體就能執行**
 >
 > 在未啟用交換空間的 Debian 12 虛擬機器上，0.6.0 版處理了 360 次 HTTP 請求，並完成六輪測試。每輪都發布一個 1 MiB 的網頁，再還原至上一個版本。 [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [安裝指南](../cloud/zh-Hant.md) · [示範](https://oceanohub.com/apps/oceanohub-community/demo/) · [虛擬機器規劃工具](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · 網站 · 部落格 · 網路商店](../WORDPRESS.md)** · 請使用獨立的網域或子網域。商店會安裝 WooCommerce，且不會啟用付款功能。 [📷](../GALERIA.md#wordpress)
 
 ## 主機管理面板比較
 

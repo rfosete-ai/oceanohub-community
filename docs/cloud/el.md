@@ -1,6 +1,10 @@
 # OceanoHub Community · Ελληνικά
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Σχεδιασμός VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Στιγμιότυπα](../GALERIA.md) · [MIT](../../LICENSE) · [Εργαλείο σχεδιασμού εκτός σύνδεσης](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [Σχεδιασμός VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [Στιγμιότυπα](../GALERIA.md) · [MIT](../../LICENSE) · [Εργαλείο σχεδιασμού εκτός σύνδεσης](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)
+
+**[WordPress · WooCommerce · Λήψη Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Εγκατάσταση](../WORDPRESS.md) · [Αρχεία · SFTP](../FILES.md)
+
+Ιστότοπος / Ιστολόγιο · 1 GiB · Κατάστημα · 2 GiB. Προετοιμάστε τη VM μία φορά μέσω SSH. Η μνήμη είναι εκτίμηση. Ελέγξτε το κόστος πριν προσθέσετε πόρους.
 
 Το OceanoHub Community είναι η δωρεάν έκδοση Lite του [OceanoHub](https://oceanohub.com/) με ανοικτό κώδικα. Ο κώδικας της πλήρους έκδοσης παραμένει ιδιωτικός. Μπορείτε να βελτιώσετε αυτή την έκδοση σε Rust και να [προτείνετε αλλαγές](../../CONTRIBUTING.md).
 
@@ -36,7 +40,7 @@
 
 Αποσυμπιέστε το ZIP και ανοίξτε τερματικό στον φάκελο με το `Cargo.toml`. Εκτελέστε μία μία μόνο τις εντολές του παρόχου σας. Στα Windows μπορείτε να χρησιμοποιήσετε `py`. Κρατήστε την τιμή SHA-256. Το πακέτο περιέχει OceanoHub Lite (Rust).
 
-[Λήψη ZIP · v0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[Λήψη ZIP · v0.7.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 Αντικαταστήστε τα `PROJECT_ID`, `VM` και `ZONE` με το αναγνωριστικό έργου, το όνομα μηχανής και τη ζώνη. Στην Oracle βάλτε τη διαδρομή του ιδιωτικού κλειδιού SSH στο `KEY` και την IP του διακομιστή στο `HOST`.
 
@@ -45,7 +49,7 @@
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.7.0-linux-x64.tar.gz VM:~/oh-community-0.7.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -53,7 +57,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
+scp -i "KEY" oceanohub-community-0.7.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -63,14 +67,14 @@ ssh -i "KEY" ubuntu@HOST
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.6.0.tar.gz"
+sha256sum "$HOME/oh-community-0.7.0.tar.gz"
 ```
 
 Αν το SHA-256 διαφέρει από την τιμή στον υπολογιστή σας, σταματήστε. Αν ταιριάζει, εγκαταστήστε σε νέο φάκελο και ελέγξτε ότι εμφανίζεται **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.7.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

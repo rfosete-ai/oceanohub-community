@@ -1,12 +1,20 @@
 # OceanoHub Community · Italiano
 
+**[WordPress · 0.7.0 · Sito web · Blog · Negozio](../WORDPRESS.md)** · Usa un altro dominio o sottodominio. Il negozio installa WooCommerce senza attivare i pagamenti. [📷](../GALERIA.md#wordpress)
+
+**[Scarica · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [File · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Prova gratis** · Prova temporanea nel browser senza dominio o server. Usa dati di esempio ed esporta prima di chiudere o ricaricare.
+
+**Usa il mio server** · Sito web / Blog · 1 GiB · Negozio · 2 GiB. Prepara la VM una sola volta via SSH. La memoria indicata è una stima. Controlla i costi prima di aggiungere risorse.
+
+### Sito statico · 0.6.0
+
 > **OceanoHub ha funzionato con soli 208 MiB di RAM**
 >
 > Su una macchina virtuale Debian 12 senza swap, la versione 0.6.0 ha gestito 360 richieste HTTP. In ciascuno dei sei cicli ha pubblicato una pagina da 1 MiB e ripristinato la versione precedente. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Guida all’installazione](../cloud/it.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Pianificatore VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Sito web · Blog · Negozio](../WORDPRESS.md)** · Usa un altro dominio o sottodominio. Il negozio installa WooCommerce senza attivare i pagamenti. [📷](../GALERIA.md#wordpress)
 
 ## Confronto tra pannelli di hosting
 

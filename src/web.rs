@@ -109,6 +109,7 @@ fn planner() -> Reply {
 #[serde(rename_all = "lowercase")]
 enum Action {
     Upload,
+    Edit,
     Activate,
     Remove,
 }
@@ -118,6 +119,7 @@ enum Action {
 struct Change {
     command: Action,
     id: String,
+    base: Option<String>,
     #[serde(default, deserialize_with = "uploads")]
     files: Option<Vec<Upload>>,
 }
@@ -149,15 +151,22 @@ fn apply(store: &Store, body: Bytes) -> Result<()> {
     let change: Change = serde_json::from_slice(&body)?;
     drop(body);
     let id = Id::try_from(change.id)?;
-    match (change.command, change.files) {
-        (Action::Upload, Some(files)) => store.upload(&id, files),
-        (Action::Activate, None) => store.activate(&id),
-        (Action::Remove, None) => store.remove(&id),
+    match (change.command, change.files, change.base) {
+        (Action::Upload, Some(files), None) => store.upload(&id, files, None),
+        (Action::Edit, Some(files), Some(base)) => store.upload(&id, files, Some(&base)),
+        (Action::Activate, None, None) => store.activate(&id),
+        (Action::Remove, None, None) => store.remove(&id),
         _ => anyhow::bail!("parâmetros incompatíveis com a operação"),
     }
 }
 
-async fn change(app: Arc<App>, req: Request<Incoming>, wordpress: bool) -> Reply {
+enum Job {
+    Change,
+    WordPress,
+    ReadDraft,
+}
+
+async fn change(app: Arc<App>, req: Request<Incoming>, job: Job) -> Reply {
     if header(&req, header::ORIGIN) != Some(&format!("http://{}", app.host))
         || header(&req, header::CONTENT_TYPE) != Some("application/json")
     {
@@ -173,7 +182,10 @@ async fn change(app: Arc<App>, req: Request<Incoming>, wordpress: bool) -> Reply
         Ok(Ok(None)) => return fail(403, "noKey"),
         _ => return fail(403, "badKey"),
     }
-    let max = if wordpress { 256 } else { MAX_REQUEST };
+    let max = match job {
+        Job::Change => MAX_REQUEST,
+        Job::WordPress | Job::ReadDraft => 256,
+    };
     if header(&req, header::CONTENT_LENGTH)
         .and_then(|v| v.parse::<usize>().ok())
         .is_none_or(|n| n > max)
@@ -188,23 +200,29 @@ async fn change(app: Arc<App>, req: Request<Incoming>, wordpress: bool) -> Reply
         return fail(413, "fileLimit");
     };
     // Keep the permit until the filesystem operation finishes even if the client goes away.
-    match spawn_blocking(move || {
+    match spawn_blocking(move || -> Result<Reply> {
         let _guard = permit;
-        if wordpress {
-            app.wordpress
+        let bytes = body.to_bytes();
+        match job {
+            Job::ReadDraft => {
+                anyhow::ensure!(bytes.as_ref() == b"{}", "parâmetros inválidos");
+                return Ok(reply(200, JSON, app.store.draft()?));
+            }
+            Job::WordPress => app
+                .wordpress
                 .as_ref()
                 .context("integração desativada")?
-                .submit(&body.to_bytes())
-        } else {
-            apply(&app.store, body.to_bytes())
+                .submit(&bytes)?,
+            Job::Change => apply(&app.store, bytes)?,
         }
+        Ok(reply(204, TEXT, ""))
     })
     .await
     {
-        Ok(Ok(())) => reply(204, TEXT, ""),
+        Ok(Ok(response)) => response,
         Ok(Err(e)) => {
             let problem = e.downcast_ref::<Problem>();
-            let status = if matches!(problem, Some(Problem::Busy)) {
+            let status = if matches!(problem, Some(Problem::Busy | Problem::Stale)) {
                 409
             } else {
                 400
@@ -220,9 +238,14 @@ async fn admin(app: Arc<App>, req: Request<Incoming>) -> Reply {
         return fail(403, "failed");
     }
     let url = req.uri().path_and_query().map_or("", |s| s.as_str());
-    if req.method() == Method::POST && matches!(url, "/change" | "/wordpress") {
-        let wp = url == "/wordpress";
-        return change(app, req, wp).await;
+    if req.method() == Method::POST {
+        let job = match url {
+            "/change" => Job::Change,
+            "/wordpress" => Job::WordPress,
+            "/files" => Job::ReadDraft,
+            _ => return fail(405, "failed"),
+        };
+        return change(app, req, job).await;
     }
     if !matches!(*req.method(), Method::GET | Method::HEAD) {
         return fail(405, "failed");
@@ -236,6 +259,8 @@ async fn admin(app: Arc<App>, req: Request<Incoming>) -> Reply {
         "/language.mjs" => reply(200, JS, include_str!("language.mjs")),
         "/domain.mjs" => reply(200, JS, include_str!("domain.mjs")),
         "/wordpress.mjs" => reply(200, JS, include_str!("wordpress.mjs")),
+        "/files.mjs" => reply(200, JS, include_str!("files.mjs")),
+        "/start.mjs" => reply(200, JS, include_str!("start.mjs")),
         "/wordpress" => spawn_blocking(move || match &app.wordpress {
             None => reply(200, JSON, "null"),
             Some(bridge) => match bridge.snapshot() {
@@ -373,6 +398,7 @@ pub(super) async fn serve(
     admin_port: u16,
     site_port: u16,
     installed: bool,
+    desktop: bool,
 ) -> Result<()> {
     let dashboard = TcpListener::bind((Ipv4Addr::LOCALHOST, admin_port))
         .await
@@ -396,6 +422,15 @@ pub(super) async fn serve(
     });
     println!("Painel http://{}\nSite http://{site}", app.host);
     std::io::stdout().flush()?;
+    if desktop {
+        // Only after both sockets have bound. Never put credentials in a URL.
+        #[cfg(windows)]
+        if let Some(root) = std::env::var_os("SystemRoot") {
+            let _ = std::process::Command::new(std::path::PathBuf::from(root).join("explorer.exe"))
+                .arg(format!("http://{}/", app.host))
+                .spawn();
+        }
+    }
     tokio::select! {
         result=listen(dashboard,Arc::clone(&app),Listener::Admin)=>result,
         result=listen(public,app,Listener::Site)=>result,

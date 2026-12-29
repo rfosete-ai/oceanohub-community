@@ -26,6 +26,8 @@ pub(crate) enum Problem {
     MaxReleases,
     #[error("há uma escrita em andamento ou um writer.lock pendente")]
     Busy,
+    #[error("a versão publicada mudou desde a abertura dos arquivos")]
+    Stale,
     #[error("a ativação falhou e o ponteiro anterior foi restaurado")]
     Rollback,
 }
@@ -40,6 +42,7 @@ impl Problem {
             Self::Duplicate => "duplicate",
             Self::MaxReleases => "maxReleases",
             Self::Busy => "busy",
+            Self::Stale => "stale",
             Self::Rollback => "rollback",
         }
     }

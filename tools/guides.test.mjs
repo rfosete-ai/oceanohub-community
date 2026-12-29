@@ -62,7 +62,7 @@ test('os guias mantêm os mesmos comandos de instalação e o painel privado', (
 })
 
 test('links locais, imagens e seções de instalação existem', () => {
-  const paths = ['INSTALL.md','docs/TESTES.md','docs/WORDPRESS.md','docs/GALERIA.md','docs/ARQUITETURA.md',...readmes, 'README.en.md','docs/COMPARE.md','ROADMAP.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/NUVEM.md',
+  const paths = ['INSTALL.md','docs/TESTES.md','docs/FILES.md','docs/WORDPRESS.md','docs/GALERIA.md','docs/ARQUITETURA.md',...readmes, 'README.en.md','docs/COMPARE.md','ROADMAP.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/NUVEM.md',
     'docs/cloud/README.md', 'deploy/profiles/README.md', ...files.map(file => 'docs/cloud/' + file)]
   for (const file of paths) {
     const dir = dirname(resolve(root, file))
@@ -122,6 +122,16 @@ test('os READMEs localizados preservam a medição e as fontes dos sete painéis
     assert.ok(doc.includes('](' + (path.startsWith('docs/') ? '../' : 'docs/') + guidePath(code) + ')'), path)
     assert.ok(doc.includes('COMPARE.md)'), path)
     assert.ok(doc.includes('WORDPRESS.md') && doc.includes('GALERIA.md#wordpress'), path)
+    const v=read('Cargo.toml').match(/^version = "([0-9.]+)"/m)[1]
+    const starter='/releases/download/v'+v+'/oceanohub-start.html'
+    for (const copy of [doc, read('docs/'+guidePath(code))]) {
+      assert(copy.includes(starter),path)
+      assert(copy.includes('FILES.md'),path)
+      assert(!copy.includes('releases/download/v0.6.0/'),path)
+    }
+    assert(doc.includes('oceanohub-community-'+v+'-windows-x64.zip'),path)
+    assert(doc.includes('oceanohub-community-'+v+'-linux-x64.tar.gz'),path)
+    assert(doc.includes('oceanohub-community-'+v+'-linux-arm64.tar.gz'),path)
     assert.equal(doc.includes('dir="rtl"'), direction(code) === 'rtl', path)
     const headline = doc.match(/^> \*\*(.+208 MiB.*)\*\*$/m)?.[1]
     assert.ok(headline, path)

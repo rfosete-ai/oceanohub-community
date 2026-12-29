@@ -2,13 +2,21 @@
 
 <div dir="rtl">
 
+**[WordPress · 0.7.0 · وب‌سایت · وبلاگ · فروشگاه](../WORDPRESS.md)** · از دامنه یا زیردامنهٔ جداگانه استفاده کنید. فروشگاه WooCommerce را بدون فعال کردن پرداخت نصب می‌کند. [📷](../GALERIA.md#wordpress)
+
+**[دانلود · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [فایل‌ها · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**آزمایش رایگان** · آزمایش موقت در مرورگر بدون دامنه یا سرور. از دادهٔ آزمایشی استفاده کنید و قبل از بستن یا بازخوانی خروجی بگیرید.
+
+**استفاده از سرور من** · وب‌سایت / وبلاگ · 1 GiB · فروشگاه · 2 GiB. ماشین مجازی را یک بار با SSH آماده کنید. مقدار حافظه تخمینی است. پیش از افزایش منابع هزینه را بررسی کنید.
+
+### سایت ایستا · 0.6.0
+
 > **اجرای OceanoHub با تنها 208 MiB رم**
 >
 > نسخهٔ 0.6.0 روی ماشین مجازی Debian 12 بدون فضای مبادله به 360 درخواست HTTP پاسخ داد. در هر یک از شش دور آزمایش، صفحه‌ای با حجم 1 MiB منتشر شد و سپس نسخهٔ قبلی بازیابی شد. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [راهنمای نصب](../cloud/fa.md) · [نسخه نمایشی](https://oceanohub.com/apps/oceanohub-community/demo/) · [برنامه‌ریز ماشین مجازی](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · وب‌سایت · وبلاگ · فروشگاه](../WORDPRESS.md)** · از دامنه یا زیردامنهٔ جداگانه استفاده کنید. فروشگاه WooCommerce را بدون فعال کردن پرداخت نصب می‌کند. [📷](../GALERIA.md#wordpress)
 
 ## مقایسهٔ پنل‌های میزبانی وب
 

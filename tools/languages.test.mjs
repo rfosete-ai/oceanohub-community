@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { start } from './test-server.cjs'
 import { setupCommand, wordpressLocales } from '../src/wordpress.mjs'
+import { installCommand, playground, tunnel } from '../src/start.mjs'
 import { publicHost,caddyfile } from '../src/domain.mjs'
 import { detectLanguage,direction,fromHeader,guidePath,isLanguage,languages } from '../src/language.mjs'
 import { buildPlanner } from './build-planner.mjs'
@@ -16,9 +17,9 @@ const codes=Object.keys(languages)
 
 test('WordPress preparation restricts arguments to a public host and a known language pack',()=>{
   assert.deepEqual(Object.keys(wordpressLocales).sort(),[...codes].sort())
-  const base='sudo python3 -I deploy/wordpress/setup.py blog.minhaloja.com.br'
-  assert.equal(setupCommand(' Blog.MinhaLoja.com.br '),base)
-  assert.equal(setupCommand('blog.minhaloja.com.br','pt-BR'),base+' --locale pt_BR')
+  const base='sudo python3 -I /opt/oceanohub/wordpress/guided.py blog.minhaloja.com.br'
+  assert.equal(setupCommand(' Blog.MinhaLoja.com.br '),base+' --profile site --locale en_US')
+  assert.equal(setupCommand('blog.minhaloja.com.br','pt-BR','shop'),base+' --profile shop --locale pt_BR')
   for(const code of codes){
     assert.match(wordpressLocales[code],/^[a-z]{2,3}(_[A-Z]{2})?$/)
     assert.ok(setupCommand('blog.minhaloja.com.br',code).startsWith(base))
@@ -28,6 +29,30 @@ test('WordPress preparation restricts arguments to a public host and a known lan
     assert.throws(()=>setupCommand(bad,'en'))
   for(const code of ['en --flag','constructor','__proto__','pt_BR',''])
     assert.throws(()=>setupCommand('blog.minhaloja.com.br',code))
+})
+
+test('The first-run helper never places visitor data in Playground URLs or shell arguments',()=>{
+  const get=profile=>new URL(playground(profile,'pt-BR'))
+  for(const profile of ['site','blog','shop']){
+    assert.equal(get(profile).origin,'https://playground.wordpress.net')
+    assert.equal(get(profile).searchParams.get('storage'),'temp')
+    assert.equal(get(profile).searchParams.get('language'),'pt_BR')
+    assert.equal(get(profile).searchParams.get('plugin'),profile==='shop'?'woocommerce':null)
+    const script=installCommand('blog.minhaloja.com.br','pt-BR',profile,'0.7.0','9'.repeat(64))
+    assert.ok(script.endsWith('--wordpress blog.minhaloja.com.br pt_BR '+profile+')'))
+    assert.match(script,/sha256sum -c - && sudo bash/)
+    assert.ok(!script.includes('| sudo'))
+  }
+  for(const value of ['test.ru; false','site','site.example','-V','som\u200be.website','a.b\npwd']){
+    assert.throws(()=>tunnel(value))
+    assert.throws(()=>installCommand(value,'en','site','0.7.0','f'.repeat(64)))
+  }
+  assert.match(tunnel('site.real.tld'),/127\.0\.0\.1:3420:127\.0\.0\.1:3420 .*ubuntu@site\.real\.tld$/)
+  for(const bad of ['shop --other','__proto__','x','$(pwd)','']){
+    assert.throws(()=>setupCommand('host.real.tld','pt-BR',bad))
+    assert.throws(()=>installCommand('host.real.tld','en','blog',bad,'0'.repeat(64)))
+    assert.throws(()=>installCommand('host.real.tld','en','blog','0.7.0',bad))
+  }
 })
 
 test('domain helper only targets the public site',()=>{

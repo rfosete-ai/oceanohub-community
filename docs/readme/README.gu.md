@@ -1,12 +1,20 @@
 # OceanoHub Community · ગુજરાતી
 
+**[WordPress · 0.7.0 · વેબસાઇટ · બ્લોગ · દુકાન](../WORDPRESS.md)** · અલગ ડોમેન કે સબડોમેન વાપરો. દુકાનમાં ચુકવણી ચાલુ કર્યા વગર WooCommerce ઇન્સ્ટૉલ થાય છે. [📷](../GALERIA.md#wordpress)
+
+**[ડાઉનલોડ · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [ફાઇલો · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**મફત અજમાવો** · ડોમેન કે સર્વર વિના બ્રાઉઝરમાં કામચલાઉ પરીક્ષણ. નમૂનાનો ડેટા વાપરો અને બંધ કે રિફ્રેશ કરતાં પહેલાં નિકાસ કરો.
+
+**મારું સર્વર વાપરો** · વેબસાઇટ / બ્લોગ · 1 GiB · દુકાન · 2 GiB. SSH વડે એકવાર VM તૈયાર કરો. મેમરી અંદાજિત છે. સંસાધનો વધારતા પહેલાં ખર્ચ તપાસો.
+
+### સ્થિર સાઇટ · 0.6.0
+
 > **OceanoHub માત્ર 208 MiB RAM પર ચાલ્યું**
 >
 > સ્વૅપ વિનાના Debian 12 વર્ચ્યુઅલ મશીન પર આવૃત્તિ 0.6.0 એ 360 HTTP વિનંતીઓના જવાબ આપ્યા. પરીક્ષણના છ ચક્રમાં દરેક વખતે 1 MiBનું પાનું પ્રકાશિત કરીને અગાઉની આવૃત્તિ પુનઃસ્થાપિત કરી. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [ઇન્સ્ટૉલ કરવાની માર્ગદર્શિકા](../cloud/gu.md) · [ડેમો](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM આયોજન](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · વેબસાઇટ · બ્લોગ · દુકાન](../WORDPRESS.md)** · અલગ ડોમેન કે સબડોમેન વાપરો. દુકાનમાં ચુકવણી ચાલુ કર્યા વગર WooCommerce ઇન્સ્ટૉલ થાય છે. [📷](../GALERIA.md#wordpress)
 
 ## હોસ્ટિંગ પૅનલની સરખામણી
 

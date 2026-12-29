@@ -4,6 +4,7 @@ import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import zipfile
@@ -60,7 +61,22 @@ def notices(target):
     return data
 
 
-def windows(binary, output):
+def pinned_installer(packages, output):
+    # Pin exactly the archives just produced, including the manuals and notices.
+    script = public_file('deploy/bootstrap.sh').replace(b'\r\n', b'\n').decode('utf-8')
+    if f'/releases/download/v{VERSION}/$file' not in script or \
+            f'oceanohub-community-{VERSION}-linux-$arch.tar.gz' not in script:
+        raise SystemExit('Installer version mismatch')
+    for arch in ('arm64', 'x64'):
+        digest = sha(packages[arch].read_bytes())
+        pattern = rf'arch={arch}; hash=[0-9a-f]{{64}}(?= ;;)'
+        script, count = re.subn(pattern, f'arch={arch}; hash={digest}', script)
+        if count != 1:
+            raise SystemExit('Missing or ambiguous installer hash for ' + arch)
+    return write_new(output / 'install.sh', script.encode('utf-8'))
+
+
+def windows(binary, output, starter):
     if binary.is_symlink() or not binary.is_file():
         raise SystemExit('Missing Windows executable')
     exe = binary.read_bytes()
@@ -71,6 +87,9 @@ def windows(binary, output):
                 'deploy/Caddyfile.local', 'deploy/Caddyfile', 'deploy/local_https.py']
     items = {name: public_file(name) for name in included}
     items['oceanohub.exe'] = exe
+    items['Start.html'] = starter.read_bytes()
+    for name in ['docs/FILES.md', 'docs/WORDPRESS.md']:
+        items[name] = public_file(name)
     items['SHA256SUMS'] = (sha(exe) + '  oceanohub.exe\n').encode('ascii')
     for name, data in notices(TARGETS['windows']).items():
         items['notices/' + name] = data
@@ -93,11 +112,15 @@ def main():
     dest.mkdir(parents=True, exist_ok=True)
     if any(dest.iterdir()):
         parser.error('Choose an empty directory')
-    assets = []
+    packages = {}
     for arch in ('arm64', 'x64'):
         binary = args.target_dir / TARGETS[arch] / 'release/oceanohub'
-        assets.append(build(arch, binary, sha(binary.read_bytes()), dest, notices=notices(TARGETS[arch])))
-    assets.append(windows(args.target_dir / TARGETS['windows'] / 'release/oceanohub.exe', dest))
+        packages[arch] = build(arch, binary, sha(binary.read_bytes()), dest, notices=notices(TARGETS[arch]))
+    installer = pinned_installer(packages, dest)
+    starter = dest / 'oceanohub-start.html'
+    subprocess.run(['node', ROOT / 'tools/build-start.mjs', installer, starter], cwd=ROOT, check=True)
+    assets = [*packages.values(), installer, starter]
+    assets.append(windows(args.target_dir / TARGETS['windows'] / 'release/oceanohub.exe', dest, starter))
     assets.append(write_new(dest / 'oceanohub-planner.html', public_file('docs/cloud/planejador.html')))
     report = ''.join(sha(file.read_bytes()) + '  ' + file.name + '\n' for file in sorted(assets))
     write_new(dest / 'SHA256SUMS', report.encode('ascii'))

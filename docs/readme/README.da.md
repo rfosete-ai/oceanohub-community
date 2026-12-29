@@ -1,12 +1,20 @@
 # OceanoHub Community · Dansk
 
+**[WordPress · 0.7.0 · Websted · Blog · Butik](../WORDPRESS.md)** · Brug et andet domæne eller underdomæne. Butikken installerer WooCommerce uden at aktivere betalinger. [📷](../GALERIA.md#wordpress)
+
+**[Hent · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Filer · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Prøv gratis** · Midlertidig test i browseren uden domæne eller server. Brug testdata og eksportér før du lukker eller genindlæser.
+
+**Brug min server** · Websted / Blog · 1 GiB · Butik · 2 GiB. Klargør VM’en én gang via SSH. Hukommelsesbehovet er anslået. Tjek priserne, før du tilføjer ressourcer.
+
+### Statisk websted · 0.6.0
+
 > **OceanoHub kørte med kun 208 MiB RAM**
 >
 > På en virtuel maskine med Debian 12 uden swap håndterede version 0.6.0 i alt 360 HTTP-forespørgsler. I hver af seks runder udgav den en side på 1 MiB og gendannede den forrige version. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Installationsvejledning](../cloud/da.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-planlægger](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Websted · Blog · Butik](../WORDPRESS.md)** · Brug et andet domæne eller underdomæne. Butikken installerer WooCommerce uden at aktivere betalinger. [📷](../GALERIA.md#wordpress)
 
 ## Sammenligning af hostingpaneler
 

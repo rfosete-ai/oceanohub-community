@@ -26,12 +26,16 @@ Operador  → túnel SSH     → 127.0.0.1:3420 → histórico, métricas e publ
 
 ## Decisões e limites
 
-- Um operador confiável em uma VM dedicada. A CLI usa permissões do sistema. O painel exige Host local, origem exata e chave para gravar em /change. Apenas upload de pasta, ativação e remoção são aceitos. A porta pública do site aceita GET e HEAD.
+- Um operador confiável em uma VM dedicada. A CLI usa permissões do sistema. O painel exige Host local, origem exata, corpo JSON e chave ao receber POST em `/change`, `/files` e `/wordpress`. As alterações do site estático criam uma publicação, ativam uma versão ou removem uma inativa. A porta pública do site aceita GET e HEAD.
 - A CLI gera um manifesto com SHA-256 e verifica os bytes na ativação. A publicação usa diretório temporário, renomeação e um registro de ativação. A leitura verifica novamente o arquivo. Isso detecta inconsistências, mas não autentica um autor que possa modificar o manifesto.
 - O processo HTTP lê o disco a cada pedido, dispensando um banco e invalidação de cache. O custo cresce com a quantidade de arquivos. O painel consulta /metrics a cada cinco segundos. CPU, RAM e disco representam o sistema. RSS e tempo ativo representam o processo do OceanoHub.
 - Separe fontes e estado. Arquivos ocultos, links, tipos não suportados e nomes ambíguos são recusados. Não use diretórios graváveis por terceiros.
 - Se uma escrita for interrompida, verifique se não há outro publicador. Preserve o estado antes de remover manualmente um writer.lock órfão. Rode list e activate com uma versão conhecida. A ativação recupera o registro pendente. Não edite active.json.
 - O serviço é para sites pequenos. Não há alta disponibilidade nem troca coordenada de todos os pedidos de uma página. Use nomes versionados para recursos e teste sob carga antes de receber tráfego público.
+
+## Edição pelo navegador
+
+`POST /files` lê a publicação ativa com os caminhos validados pelo manifesto. A chave não vai na URL. O rascunho vive na memória da aba. O navegador escapa o texto da página simples e só reabre o próprio modelo como formulário. Edições em código usam texto puro. Ao salvar, o servidor compara o hash do registro de ativação inicial com o do registro atual sob o bloqueio de escrita. Uma mudança concorrente resulta em HTTP 409. Uma edição bem-sucedida cria outra publicação, preservando a anterior. A transferência [SFTP](FILES.md) é independente desse fluxo.
 
 ## Instalação e dados
 
@@ -64,6 +68,10 @@ Ao mudar o idioma, apenas o código da preferência é salvo em `oceanohub.langu
 
 O caminho `/planner` no painel compartilha a origem do painel. O HTML também funciona aberto do disco e contém todo o código de cálculo e os textos de que precisa. O gerador `tools/build-planner.mjs` calcula o hash do script para a política de segurança da página. O site publicado pelo usuário continua isolado das rotas internas do painel.
 
+## Primeiro acesso
+
+O guia `docs/start.html` inclui os catálogos necessários, o gerador de comandos e uma política de conteúdo com hash do script. O guia não consulta a nuvem nem abre a demonstração sem um clique. O empacotador prepara primeiro os arquivos Linux, fixa os hashes no instalador e então fixa o hash desse instalador no guia. O ZIP do Windows inclui uma cópia idêntica do guia. No Windows, sem argumentos e com terminal interativo, o executável abre o navegador só depois de obter as duas portas locais disponíveis.
+
 ## WordPress opcional em outro domínio
 
 ```text
@@ -81,4 +89,4 @@ O diretório de entrada usa o grupo `oceano-wp-bridge`. A conta do painel pode l
 
 ## Como validar uma atualização
 
-Teste publicar duas versões diferentes, reiniciar o processo, voltar para a primeira e ler o site. Confirme que o painel não responde na interface pública. A ferramenta `tools/verify_upgrade.py` usa o código publicado da 0.4.0, confere o estado antes e depois de abrir a 0.6.0 e testa o caminho de volta. Registre a versão do OceanoHub, arquitetura, número de arquivos e memória em repouso e sob carga ao reportar resultados.
+Teste publicar duas versões diferentes, reiniciar o processo, voltar para a primeira e ler o site. Confirme que o painel não responde na interface pública. A ferramenta `tools/verify_upgrade.py` usa o código publicado da 0.4.0, confere o estado antes e depois de abrir a 0.7.0 e testa o caminho de volta. Registre a versão do OceanoHub, arquitetura, número de arquivos e memória em repouso e sob carga ao reportar resultados.

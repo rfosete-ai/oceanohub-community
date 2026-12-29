@@ -1,12 +1,20 @@
 # OceanoHub Community · Français
 
+**[WordPress · 0.7.0 · Site web · Blog · Boutique](../WORDPRESS.md)** · Utilisez un autre domaine ou sous-domaine. La boutique installe WooCommerce sans activer les paiements. [📷](../GALERIA.md#wordpress)
+
+**[Télécharger · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Fichiers · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Essayer gratuitement** · Essai temporaire dans le navigateur sans domaine ni serveur. Utilisez des données fictives et exportez avant de fermer ou d’actualiser.
+
+**Utiliser mon serveur** · Site web / Blog · 1 GiB · Boutique · 2 GiB. Préparez la VM une fois par SSH. La mémoire indiquée est une estimation. Vérifiez les coûts avant d’ajouter des ressources.
+
+### Site statique · 0.6.0
+
 > **OceanoHub a fonctionné avec seulement 208 MiB de RAM**
 >
 > Sur une machine virtuelle Debian 12 sans espace d’échange, la version 0.6.0 a traité 360 requêtes HTTP. À chacun des six cycles, elle a publié une page de 1 MiB puis restauré la version précédente. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Guide d’installation](../cloud/fr.md) · [Démo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Planificateur de VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Site web · Blog · Boutique](../WORDPRESS.md)** · Utilisez un autre domaine ou sous-domaine. La boutique installe WooCommerce sans activer les paiements. [📷](../GALERIA.md#wordpress)
 
 ## Comparatif des panneaux d’hébergement
 

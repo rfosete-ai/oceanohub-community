@@ -1,12 +1,20 @@
 # OceanoHub Community · Türkçe
 
+**[WordPress · 0.7.0 · Web sitesi · Blog · Mağaza](../WORDPRESS.md)** · Ayrı bir alan adı veya alt alan adı kullanın. Mağaza, ödemeleri etkinleştirmeden WooCommerce kurar. [📷](../GALERIA.md#wordpress)
+
+**[İndir · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Dosyalar · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Ücretsiz dene** · Alan adı veya sunucu olmadan tarayıcıda geçici deneme. Örnek veri kullanın ve kapatmadan veya yenilemeden önce dışa aktarın.
+
+**Sunucumu kullan** · Web sitesi / Blog · 1 GiB · Mağaza · 2 GiB. Sanal makineyi SSH üzerinden bir kez hazırlayın. Bellek değeri tahminidir. Kaynak eklemeden önce maliyeti kontrol edin.
+
+### Statik site · 0.6.0
+
 > **OceanoHub yalnızca 208 MiB RAM ile çalıştı**
 >
 > Takas alanı olmayan bir Debian 12 sanal makinesinde 0.6.0 sürümü 360 HTTP isteğini yanıtladı. Altı testin her birinde 1 MiB boyutunda bir sayfa yayımladı ve önceki sürüme döndü. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Kurulum kılavuzu](../cloud/tr.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Sanal makine planlayıcı](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Web sitesi · Blog · Mağaza](../WORDPRESS.md)** · Ayrı bir alan adı veya alt alan adı kullanın. Mağaza, ödemeleri etkinleştirmeden WooCommerce kurar. [📷](../GALERIA.md#wordpress)
 
 ## Barındırma panellerinin karşılaştırması
 

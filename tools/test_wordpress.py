@@ -217,6 +217,7 @@ class WordPressTests(unittest.TestCase):
             self.assertFalse(self.initial.exists())
             args = [call.args for call in calls.call_args_list]
             self.assertIn(('language', 'core', 'install', 'pt_BR', '--activate'), args)
+            self.assertIn('Optional WordPress translation unavailable', self.lines.getvalue())
             self.assertIn(('language', 'plugin', 'install', 'woocommerce', 'pt_BR'), args)
             self.assertIn(('option', 'update', 'woocommerce_allow_tracking', 'no'), args)
             self.assertIn(('option', 'update', 'woocommerce_coming_soon', 'yes'), args)
@@ -272,6 +273,30 @@ class WordPressTests(unittest.TestCase):
         self.space.free = 12
         self.assertFalse(self.issue('pause')['live'])
         self.assertEqual((content / 'file.txt').read_text(), 'keep')
+
+    def test_guided_site_recloses_on_tls_failure(self):
+        self.cfg['verify_https'] = True
+        self.installed()
+        with patch.object(self.job, 'inspect'), patch.object(worker, 'local_https') as verify:
+            verify.return_value = False
+            state = self.issue('resume')
+            self.assertTrue(state['failed'])
+            self.assertFalse(state['https'] or self.job.gate.exists())
+            verify.side_effect = [True, False]
+            self.assertFalse(self.issue('resume')['live'])
+            self.assertFalse(self.job.gate.exists())
+            verify.side_effect = [True, True]
+            state = self.issue('resume')
+            self.assertTrue(state['live'] and state['https'])
+            self.assertNotIn('https', self.issue('pause'))
+
+    def test_resuming_after_interruption_closes_gate_before_a_failed_check(self):
+        self.installed()
+        self.job.gate.write_bytes(b'1')
+        with patch.object(self.job, 'inspect', side_effect=worker.JobError('failed check')):
+            state = self.issue('resume')
+        self.assertTrue(state['failed'])
+        self.assertFalse(state['live'] or self.job.gate.exists())
 
     def test_failed_backup_does_not_publish_partial_archive(self):
         self.installed()

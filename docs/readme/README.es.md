@@ -1,12 +1,20 @@
 # OceanoHub Community · Español
 
+**[WordPress · 0.7.0 · Sitio web · Blog · Tienda](../WORDPRESS.md)** · Usa otro dominio o subdominio. La tienda instala WooCommerce sin activar los pagos. [📷](../GALERIA.md#wordpress)
+
+**[Descargar · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Archivos · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Probar gratis** · Prueba temporal en el navegador sin dominio ni servidor. Usa datos ficticios y exporta antes de cerrar o recargar.
+
+**Usar mi servidor** · Sitio web / Blog · 1 GiB · Tienda · 2 GiB. Prepara la VM una vez por SSH. La memoria indicada es estimada. Comprueba los costes antes de ampliar los recursos.
+
+### Sitio estático · 0.6.0
+
 > **OceanoHub funcionó con solo 208 MiB de RAM**
 >
 > En una máquina virtual con Debian 12 y sin memoria de intercambio, la versión 0.6.0 atendió 360 solicitudes HTTP. En cada uno de los seis ciclos publicó una página de 1 MiB y restauró la versión anterior. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Guía de instalación](../cloud/es.md) · [Demostración](https://oceanohub.com/apps/oceanohub-community/demo/) · [Planificador de VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Sitio web · Blog · Tienda](../WORDPRESS.md)** · Usa otro dominio o subdominio. La tienda instala WooCommerce sin activar los pagos. [📷](../GALERIA.md#wordpress)
 
 ## Comparativa de paneles de alojamiento
 

@@ -1,6 +1,10 @@
 # OceanoHub Community · العربية
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [مخطط الآلة الافتراضية](https://oceanohub.com/apps/oceanohub-community/planejador/) · [صور الواجهة](../GALERIA.md) · [MIT](../../LICENSE) · [التخطيط دون اتصال](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [مخطط الآلة الافتراضية](https://oceanohub.com/apps/oceanohub-community/planejador/) · [صور الواجهة](../GALERIA.md) · [MIT](../../LICENSE) · [التخطيط دون اتصال](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)
+
+**[WordPress · WooCommerce · تنزيل Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [تثبيت](../WORDPRESS.md) · [الملفات · SFTP](../FILES.md)
+
+موقع / مدونة · 1 GiB · متجر · 2 GiB. جهّز الجهاز الافتراضي مرة واحدة عبر SSH. الذاكرة المقدرة تقريبية. تحقّق من التكلفة قبل زيادة الموارد.
 
 ‏OceanoHub Community هو إصدار Lite المجاني ومفتوح المصدر من [OceanoHub](https://oceanohub.com/). تظل النسخة الكاملة خاصة. يمكنك تحسين هذا الإصدار المكتوب بلغة Rust و[اقتراح تغييراتك](../../CONTRIBUTING.md).
 
@@ -36,7 +40,7 @@
 
 فك ضغط ZIP وافتح الطرفية في مجلد `Cargo.toml`. نفّذ أوامر المزوّد المختار سطرًا بسطر. استخدم `py` على Windows عند الحاجة. احفظ قيمة SHA-256 المعروضة. تتضمن الحزمة OceanoHub Lite (Rust).
 
-[تنزيل ZIP · v0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[تنزيل ZIP · v0.7.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 استبدل `PROJECT_ID` و`VM` و`ZONE` بمعرّف المشروع واسم الآلة والنطاق. في Oracle ضع مسار المفتاح الخاص مكان `KEY` وعنوان الخادم مكان `HOST`.
 
@@ -45,7 +49,7 @@
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.7.0-linux-x64.tar.gz VM:~/oh-community-0.7.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -53,7 +57,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
+scp -i "KEY" oceanohub-community-0.7.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -63,14 +67,14 @@ ssh -i "KEY" ubuntu@HOST
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.6.0.tar.gz"
+sha256sum "$HOME/oh-community-0.7.0.tar.gz"
 ```
 
 توقف إذا اختلفت قيمة SHA-256 عن القيمة على حاسوبك. إذا تطابقت القيمتان فثبّت في مجلد جديد وتأكد من ظهور **OK**.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.7.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

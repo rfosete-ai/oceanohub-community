@@ -1,12 +1,20 @@
 # OceanoHub Community · Русский
 
+**[WordPress · 0.7.0 · Сайт · Блог · Магазин](../WORDPRESS.md)** · Используйте отдельный домен или поддомен. Для магазина устанавливается WooCommerce без подключения платежей. [📷](../GALERIA.md#wordpress)
+
+**[Скачать · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Файлы · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Попробовать бесплатно** · Временная проба в браузере без домена и сервера. Используйте тестовые данные и экспортируйте их перед закрытием или обновлением.
+
+**Мой сервер** · Сайт / Блог · 1 GiB · Магазин · 2 GiB. Один раз подготовьте ВМ через SSH. Объём памяти указан ориентировочно. Уточните стоимость перед добавлением ресурсов.
+
+### Статический сайт · 0.6.0
+
 > **OceanoHub работал всего с 208 MiB оперативной памяти**
 >
 > На виртуальной машине с Debian 12 без подкачки версия 0.6.0 обработала 360 HTTP-запросов. В каждом из шести циклов она публиковала страницу размером 1 MiB и восстанавливала предыдущую версию. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Руководство по установке](../cloud/ru.md) · [Демо](https://oceanohub.com/apps/oceanohub-community/demo/) · [Планировщик ВМ](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Сайт · Блог · Магазин](../WORDPRESS.md)** · Используйте отдельный домен или поддомен. Для магазина устанавливается WooCommerce без подключения платежей. [📷](../GALERIA.md#wordpress)
 
 ## Сравнение панелей управления хостингом
 

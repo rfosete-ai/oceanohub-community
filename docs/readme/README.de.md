@@ -1,12 +1,20 @@
 # OceanoHub Community · Deutsch
 
+**[WordPress · 0.7.0 · Website · Blog · Shop](../WORDPRESS.md)** · Verwenden Sie eine eigene Domain oder Subdomain. Der Shop installiert WooCommerce ohne Zahlungsaktivierung. [📷](../GALERIA.md#wordpress)
+
+**[Herunterladen · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Dateien · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Kostenlos testen** · Temporärer Test im Browser ohne Domain oder Server. Nutze Beispieldaten und exportiere vor dem Schließen oder Neuladen.
+
+**Eigenen Server nutzen** · Website / Blog · 1 GiB · Shop · 2 GiB. Bereiten Sie die VM einmal per SSH vor. Der Speicherbedarf ist geschätzt. Prüfen Sie vor einer Erweiterung die Kosten.
+
+### Statische Website · 0.6.0
+
 > **OceanoHub lief mit nur 208 MiB RAM**
 >
 > Auf einer Debian-12-VM ohne Swap verarbeitete Version 0.6.0 insgesamt 360 HTTP-Anfragen. In sechs Durchläufen veröffentlichte sie jeweils eine 1 MiB große Seite und stellte die vorherige Version wieder her. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Installationsanleitung](../cloud/de.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-Planer](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Website · Blog · Shop](../WORDPRESS.md)** · Verwenden Sie eine eigene Domain oder Subdomain. Der Shop installiert WooCommerce ohne Zahlungsaktivierung. [📷](../GALERIA.md#wordpress)
 
 ## Hosting-Panels im Vergleich
 

@@ -1,12 +1,20 @@
 # OceanoHub Community · Polski
 
+**[WordPress · 0.7.0 · Strona · Blog · Sklep](../WORDPRESS.md)** · Użyj osobnej domeny lub subdomeny. Sklep instaluje WooCommerce bez włączania płatności. [📷](../GALERIA.md#wordpress)
+
+**[Pobierz · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Pliki · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Wypróbuj za darmo** · Tymczasowy test w przeglądarce bez domeny i serwera. Użyj przykładowych danych i wyeksportuj je przed zamknięciem lub odświeżeniem.
+
+**Użyj mojego serwera** · Strona / Blog · 1 GiB · Sklep · 2 GiB. Przygotuj maszynę raz przez SSH. Pamięć jest szacunkowa. Sprawdź koszty przed dodaniem zasobów.
+
+### Witryna statyczna · 0.6.0
+
 > **OceanoHub działał z zaledwie 208 MiB RAM**
 >
 > Na maszynie wirtualnej z Debianem 12 bez przestrzeni wymiany wersja 0.6.0 obsłużyła 360 żądań HTTP. W każdym z sześciu cykli opublikowała stronę o rozmiarze 1 MiB i przywróciła poprzednią wersję. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Instrukcja instalacji](../cloud/pl.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Planer maszyn VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Strona · Blog · Sklep](../WORDPRESS.md)** · Użyj osobnej domeny lub subdomeny. Sklep instaluje WooCommerce bez włączania płatności. [📷](../GALERIA.md#wordpress)
 
 ## Porównanie paneli hostingowych
 

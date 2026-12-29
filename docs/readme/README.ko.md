@@ -1,12 +1,20 @@
 # OceanoHub Community · 한국어
 
+**[WordPress · 0.7.0 · 웹사이트 · 블로그 · 쇼핑몰](../WORDPRESS.md)** · 별도 도메인이나 하위 도메인을 사용하세요. 쇼핑몰에는 결제를 활성화하지 않고 WooCommerce를 설치합니다. [📷](../GALERIA.md#wordpress)
+
+**[다운로드 · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [파일 수 · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**무료로 체험** · 도메인이나 서버 없이 브라우저에서 잠시 체험하세요. 예시 데이터를 사용하고 닫거나 새로고침하기 전에 내보내세요.
+
+**내 서버 사용** · 웹사이트 / 블로그 · 1 GiB · 쇼핑몰 · 2 GiB. 처음 한 번 SSH로 VM을 준비하세요. 메모리는 예상치입니다. 리소스를 추가하기 전에 비용을 확인하세요.
+
+### 정적 사이트 · 0.6.0
+
 > **OceanoHub는 단 208 MiB의 메모리로 실행됐습니다**
 >
 > 스왑을 끈 Debian 12 가상 머신에서 0.6.0 버전은 HTTP 요청 360건을 처리했습니다. 1 MiB 페이지를 게시하고 이전 버전으로 복원하는 작업도 여섯 차례 완료했습니다. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [설치 안내서](../cloud/ko.md) · [데모](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM 플래너](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · 웹사이트 · 블로그 · 쇼핑몰](../WORDPRESS.md)** · 별도 도메인이나 하위 도메인을 사용하세요. 쇼핑몰에는 결제를 활성화하지 않고 WooCommerce를 설치합니다. [📷](../GALERIA.md#wordpress)
 
 ## 호스팅 관리 패널 비교
 

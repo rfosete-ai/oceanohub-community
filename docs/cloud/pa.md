@@ -1,6 +1,10 @@
 # OceanoHub Community · ਪੰਜਾਬੀ
 
-[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM ਯੋਜਨਾਕਾਰ](https://oceanohub.com/apps/oceanohub-community/planejador/) · [ਸਕਰੀਨਸ਼ਾਟ](../GALERIA.md) · [MIT](../../LICENSE) · [ਆਫਲਾਈਨ ਯੋਜਨਾ ਸਾਧਨ](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html)
+[🌐 Languages](README.md) · [OceanoHub](https://oceanohub.com/) · [VM ਯੋਜਨਾਕਾਰ](https://oceanohub.com/apps/oceanohub-community/planejador/) · [ਸਕਰੀਨਸ਼ਾਟ](../GALERIA.md) · [MIT](../../LICENSE) · [ਆਫਲਾਈਨ ਯੋਜਨਾ ਸਾਧਨ](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html)
+
+**[WordPress · WooCommerce · ਡਾਊਨਲੋਡ ਕਰੋ Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [ਇੰਸਟਾਲ ਕਰੋ](../WORDPRESS.md) · [ਫ਼ਾਈਲਾਂ · SFTP](../FILES.md)
+
+ਵੈੱਬਸਾਈਟ / ਬਲੌਗ · 1 GiB · ਦੁਕਾਨ · 2 GiB. SSH ਰਾਹੀਂ ਇੱਕ ਵਾਰ VM ਤਿਆਰ ਕਰੋ। ਮੈਮੋਰੀ ਦਾ ਅੰਦਾਜ਼ਾ ਹੈ। ਸਰੋਤ ਵਧਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਖਰਚਾ ਵੇਖੋ।
 
 OceanoHub Community, [OceanoHub](https://oceanohub.com/) ਦਾ ਮੁਫ਼ਤ ਤੇ ਓਪਨ ਸੋਰਸ Lite ਐਡੀਸ਼ਨ ਹੈ। ਪੂਰੇ ਸੰਸਕਰਣ ਦਾ ਕੋਡ ਨਿੱਜੀ ਰਹਿੰਦਾ ਹੈ। ਤੁਸੀਂ Rust ਵਿੱਚ ਲਿਖੇ ਇਸ ਐਡੀਸ਼ਨ ਨੂੰ ਸੁਧਾਰ ਕੇ [ਤਬਦੀਲੀਆਂ ਸੁਝਾ ਸਕਦੇ ਹੋ](../../CONTRIBUTING.md)।
 
@@ -36,7 +40,7 @@ Oracle E2 Micro ਇੱਕੋ ਉਪਲਬਧਤਾ ਡੋਮੇਨ ਤੱਕ ਸ
 
 ZIP ਖੋਲ੍ਹ ਕੇ `Cargo.toml` ਵਾਲੇ ਫੋਲਡਰ ਵਿੱਚ ਟਰਮੀਨਲ ਖੋਲ੍ਹੋ। ਸਿਰਫ਼ ਆਪਣੇ ਪ੍ਰਦਾਤਾ ਦੀਆਂ ਕਮਾਂਡਾਂ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਚਲਾਓ। Windows ਉੱਤੇ `py` ਵਰਤ ਸਕਦੇ ਹੋ। ਦਿਖਾਇਆ SHA-256 ਸੰਭਾਲੋ। ਪੈਕੇਜ ਵਿੱਚ OceanoHub Lite (Rust) ਹੈ।
 
-[ZIP ਡਾਊਨਲੋਡ · v0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
+[ZIP ਡਾਊਨਲੋਡ · v0.7.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) · [Python 3.10+](https://www.python.org/downloads/)
 
 `PROJECT_ID`, `VM` ਤੇ `ZONE` ਦੀ ਥਾਂ ਪ੍ਰੋਜੈਕਟ ID, ਮਸ਼ੀਨ ਦਾ ਨਾਂ ਅਤੇ ਜ਼ੋਨ ਲਿਖੋ। Oracle ਲਈ `KEY` ਦੀ ਥਾਂ ਨਿੱਜੀ SSH ਕੁੰਜੀ ਦਾ ਰਾਹ ਤੇ `HOST` ਦੀ ਥਾਂ ਸਰਵਰ ਦਾ IP ਲਿਖੋ।
 
@@ -45,7 +49,7 @@ ZIP ਖੋਲ੍ਹ ਕੇ `Cargo.toml` ਵਾਲੇ ਫੋਲਡਰ ਵਿੱ�
 ```sh
 gcloud init
 python3 deploy/prepare.py --arch x64
-gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.7.0-linux-x64.tar.gz VM:~/oh-community-0.7.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -53,7 +57,7 @@ gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 
 ```sh
 python3 deploy/prepare.py --arch arm64
-scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
+scp -i "KEY" oceanohub-community-0.7.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
@@ -63,14 +67,14 @@ SSH ਸੈਸ਼ਨ ਵਿੱਚ ਬਣਤਰ ਅਤੇ ਭੇਜੀ ਫਾਈ�
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.6.0.tar.gz"
+sha256sum "$HOME/oh-community-0.7.0.tar.gz"
 ```
 
 ਜੇ SHA-256 ਕੰਪਿਊਟਰ ਵਾਲੇ ਮੁੱਲ ਨਾਲ ਨਾ ਮਿਲੇ ਤਾਂ ਰੁਕੋ। ਜੇ ਮਿਲੇ ਤਾਂ ਨਵੇਂ ਫੋਲਡਰ ਵਿੱਚ ਇੰਸਟਾਲ ਕਰਕੇ **OK** ਵੇਖੋ।
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.7.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&

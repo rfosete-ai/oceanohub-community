@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'SIGNATURE'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>OceanoHub Community · WordPress</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#112b42;font:16px/1.55 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}header{background:#0c253e;color:white}
+.wrap{width:min(960px,92vw);margin:auto}
+.bar,.row,footer,.actions,.choice{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bar{padding:22px 0}.brand{display:inline-flex;gap:10px;color:white;align-items:center;font-size:21px;letter-spacing:-.6px}
+a{color:#00665b;font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+.brand span{font-size:10px;letter-spacing:1.6px;color:#9fd7dc;text-transform:uppercase}
+svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;color:#007c72}
+.brand svg{color:#5de5cc;width:37px;height:37px;stroke-width:3}select,input,button{font:inherit;border:1px solid #bdcfde;border-radius:10px;max-width:100%;padding:10px 14px;background:white;color:#142d46}
+select{font-size:14px;background:#133855;color:white;border-color:#54738c;width:min(48vw,225px)}button,summary{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #1689ce;outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.5}
+main{padding-top:38px}h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:6px 0 24px;letter-spacing:-.02em}
+.eyebrow,small{color:#516880;font-size:13px;font-weight:600}.eyebrow{letter-spacing:1.2px}
+.choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.choice button{position:relative;border:2px solid #dbe4ed;text-align:start;display:grid;gap:6px;align-content:start;min-width:0;padding:20px 22px;border-radius:16px}
+.choice button:hover{border-color:#52aa9c}.choice strong{font-size:21px;line-height:1.25;margin-top:7px}
+.choice button[aria-pressed=true]{background:#e4f8f2;border-color:#00786d}
+.choice button[aria-pressed=true]::after{content:'✓';position:absolute;inset-inline-end:16px;top:16px;width:23px;line-height:23px;background:#00766b;color:white;text-align:center;border-radius:50%;font-weight:bold}
+.try{background:linear-gradient(112deg,#0d2946 20%,#07595f);color:white;margin:20px 0;border-radius:18px;padding:clamp(20px,4vw,32px);gap:24px}
+.try>div{flex:1 1 360px}h2{font-size:23px;line-height:1.3;margin-bottom:8px}
+.try p{color:#d4edeb;line-height:1.65;max-width:60ch}.try small{color:#86ead6;display:block;margin-bottom:6px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#71f2d5;color:#073749;padding:13px 19px;border-radius:11px;font-weight:700}
+.cta:hover{background:#9bf6e2;text-decoration:none}
+details,.desktop{background:white;border:1px solid #d6e0e9;border-radius:16px;margin:16px 0;padding:clamp(17px,4vw,28px)}
+summary{font-size:18px;color:#006b60}
+.desktop{gap:16px}.desktop>div{flex:1 1 300px}.desktop p,.fine,.muted{font-size:14px;color:#4e6379}
+.desktop a{padding:10px 15px;background:#ecf5f6;border-radius:10px}
+details p{margin:10px 0}.step{margin-top:22px;border-block-start:1px solid #d6e0e9;padding-top:20px}
+h3{display:flex;gap:10px;align-items:center;font-size:18px}h3 b{flex:none;display:grid;place-items:center;border-radius:50%;width:30px;height:30px;font-size:15px;background:#d9f6f1;color:#00665b}
+input[type=text]{display:block;width:100%;margin-top:7px;padding:13px}label{font-weight:600;display:block;margin:16px 0 4px}
+.consent{display:flex;gap:12px;align-items:flex-start;background:#fff7df;color:#614d18;font-size:14px;border-radius:12px;padding:13px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#00796b;margin:0}
+pre{background:#10283e;color:#b2f3e3;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;user-select:all;font:14px/1.65 Consolas,monospace;padding:17px;border-radius:12px}
+.actions{justify-content:flex-start}button[data-copy]{font-size:14px;color:#006357;background:#ebf9f6;border-color:#c1e3dc}
+[role=alert]{color:#a73333}[role=status]{color:#00665b;font-size:14px}
+footer{font-size:14px;padding:22px 0 30px;color:#516880}
+[hidden]{display:none!important}
+@media(max-width:630px){.bar{gap:10px;padding:16px 0}.brand span{display:none}select{width:44vw;padding:9px}.choice{grid-template-columns:minmax(0,1fr);gap:8px}.choice button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:3px 12px;align-items:center;padding:13px;padding-inline-end:45px}.choice svg{grid-row:1/3}.choice strong{font-size:18px;margin:0}.try{gap:16px}.cta{width:100%}main{padding-top:24px}h1{margin-bottom:17px}h3,summary{font-size:16px}.desktop a{width:100%;text-align:center}}
+@media(max-width:380px){select{width:100%}.brand span{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" dir="ltr" href="https://oceanohub.com/" target="_blank" rel="noreferrer"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 16Q9 4 20 12T37 9M3 24Q9 12 20 20T37 17M3 32Q9 20 20 28T37 25"/></svg>OceanoHub <span>Community</span></a>
+<select id="lang" aria-label="Language"></select>
+</div></header>
+<main class="wrap">
+<noscript>OceanoHub Community · <a href="https://github.com/rfosete-ai/oceanohub-community/blob/main/INSTALL.md">Installation guide</a></noscript>
+<p class="eyebrow" dir="ltr">WORDPRESS · WOOCOMMERCE</p>
+<h1 data-t="wpUse">WordPress</h1>
+<div class="choice">
+  <button data-mode="site" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M8 9v11M12 13h5m-5 3h3"/></svg><strong data-t="wpSite"></strong><small>WordPress</small></button>
+  <button data-mode="blog" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><strong data-t="wpBlog"></strong><small>WordPress</small></button>
+  <button data-mode="shop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l3 12h11l2-9H6M9 20a1 1 0 1 0 0-2 1 1 0 1 0 0 2M18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg><strong data-t="wpShop"></strong><small>WooCommerce</small></button>
+</div>
+<section class="try row">
+  <div><small>WordPress Playground</small><h2 id="mode" aria-live="polite"></h2><p data-t="tryInfo"></p></div>
+  <a id="play" class="cta" target="_blank" rel="noreferrer"><span data-t="tryNow"></span> ↗</a>
+</section>
+<section class="desktop row">
+  <div><strong>Windows x64 · <span data-t="demo"></span></strong><p><span data-t="staticSite"></span> · <bdi>oceanohub.exe → 127.0.0.1</bdi> · <span data-t="files"></span></p></div>
+  <a id="windows"><span data-t="download"></span> .zip ↓</a>
+</section>
+<details id="remote">
+  <summary><span data-t="serverSetup"></span> · <span data-t="freshServer"></span> · Ubuntu 24.04</summary>
+  <p data-t="readyGuide"></p>
+  <div class="step">
+    <h3><b>1</b><span data-t="prepare"></span></h3>
+    <p><span data-t="memory"></span> · <bdi id="memory"></bdi> &nbsp; <span data-t="disk"></span> · <bdi>≥ 3 GiB</bdi></p>
+    <p data-t="wpPrep"></p>
+    <div class="actions"><a id="planner" data-t="planner"></a><a id="cloud" target="_blank" rel="noreferrer">Oracle Cloud · Google Cloud ↗</a></div>
+    <p class="fine" data-t="fine"></p>
+  </div>
+  <div class="step">
+    <h3><b>2</b><span data-t="domain"></span></h3>
+    <p data-t="dnsInfo"></p>
+    <p><bdi>TCP 80 + 443 · HTTPS · Caddy</bdi></p>
+    <label for="host" data-t="host"></label>
+    <input type="text" id="host" autocomplete="off" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="blog.meusite.com.br" maxlength="253" aria-describedby="problem">
+    <p id="problem" role="alert"></p>
+    <label class="consent"><input id="review" type="checkbox" autocomplete="off"><span data-t="costCheck"></span></label>
+  </div>
+  <div id="commands" hidden>
+    <div class="step">
+      <div class="row"><h3><b>3</b>SSH</h3><button data-copy="login" data-t="copy"></button></div>
+      <p data-t="sshSignIn"></p>
+      <pre id="login" dir="ltr"></pre><div id="login-status" role="status"></div>
+    </div>
+    <div class="step">
+      <div class="row"><h3><b>4</b><span data-t="wpInstall"></span> · Ubuntu 24.04</h3><button data-copy="script" data-t="copy"></button></div>
+      <p class="muted">OceanoHub · Caddy · PHP · MariaDB · WP-CLI</p>
+      <pre id="script" dir="ltr"></pre><div id="script-status" role="status"></div>
+      <p class="muted" data-t="wpIntro"></p>
+    </div>
+    <div class="step">
+      <div class="row"><h3><b>5</b><span data-t="openPanel"></span></h3><button data-copy="ssh" data-t="copy"></button></div>
+      <p data-t="tunnelHint"></p>
+      <pre id="ssh" dir="ltr"></pre><div id="ssh-status" role="status"></div>
+      <div class="actions"><a href="http://127.0.0.1:3420/#wordpress" class="cta" target="_blank" rel="noreferrer">WordPress →</a>
+      <span data-t="wpFinish"></span></div>
+      <p class="muted"><span data-t="key"></span> · SSH · <bdi>sudo cat /var/lib/oceanohub/admin.key</bdi></p>
+      <p data-t="wpLaunch"></p>
+    </div>
+  </div>
+</details>
+<footer><a id="guide" data-t="installGuide" target="_blank" rel="noreferrer"></a><a id="files" target="_blank" rel="noreferrer">SFTP ↗</a><a id="release">GitHub</a><span id="version" dir="ltr"></span></footer>
+<p id="error" role="alert"></p>
+</main>
+<script>
+'use strict'
+/* BUNDLE */
+const el=id=>document.getElementById(id)
+const repo='https://github.com/rfosete-ai/oceanohub-community'
+const files=repo+'/releases/download/v'+version+'/'
+const names={site:'wpSite',blog:'wpBlog',shop:'wpShop'}
+el('release').href=repo+'/releases/tag/v'+version
+el('windows').href=files+'oceanohub-community-'+version+'-windows-x64.zip'
+el('planner').href=files+'oceanohub-planner.html'
+el('files').href=repo+'/blob/v'+version+'/docs/FILES.md'
+el('guide').href=repo+'/blob/v'+version+'/docs/WORDPRESS.md'
+el('version').textContent='OceanoHub Community · '+version
+let selected='site',locale,copy
+const host=el('host'),review=el('review')
+function show(){
+  for(const node of document.querySelectorAll('[data-mode]')) node.setAttribute('aria-pressed',String(node.dataset.mode===selected))
+  el('mode').textContent=copy[names[selected]]+' · '+(selected==='shop'?'WooCommerce':'WordPress')
+  el('memory').textContent=selected==='shop'?'≥ 2 GiB':'≥ 1 GiB'
+  el('play').href=playground(selected,locale)
+  el('cloud').href=repo+'/blob/v'+version+'/docs/'+guidePath(locale)
+  el('login-status').textContent=el('script-status').textContent=el('ssh-status').textContent=''
+  let valid=false
+  try {
+    el('script').textContent=installCommand(host.value,locale,selected,version,checksum)
+    el('login').textContent='ssh ubuntu@'+publicHost(host.value)
+    el('ssh').textContent=tunnel(host.value)
+    valid=true
+  }catch{
+    el('script').textContent=el('ssh').textContent=el('login').textContent=''
+  }
+  el('problem').textContent=!valid&&host.value?copy.invalidHost:''
+  host.setAttribute('aria-invalid',String(!!el('problem').textContent))
+  review.disabled=!valid
+  el('commands').hidden=!valid||!review.checked
+}
+function reset(){review.checked=false;show()}
+for(const node of document.querySelectorAll('[data-mode]'))node.onclick=()=>{selected=node.dataset.mode;reset()}
+for(const button of document.querySelectorAll('[data-copy]'))button.onclick=async()=>{
+  if(el('commands').hidden)return
+  const id=button.dataset.copy,code=el(id).textContent
+  try{
+    await navigator.clipboard.writeText(code)
+    if(el(id).textContent===code) el(id+'-status').textContent=copy.copied
+  }catch{el(id+'-status').textContent=copy.manualCopy}
+}
+host.oninput=reset
+review.onchange=show
+bindLanguage(el('lang'),async code=>translations[code],(code,dictionary)=>{
+  locale=code
+  copy=dictionary
+  for(const node of document.querySelectorAll('[data-t]'))node.textContent=copy[node.dataset.t]
+  document.title='OceanoHub Community · '+copy.guide
+  reset()
+},()=>{el('error').textContent='OceanoHub · '+translations.en.failed})
+</script>
+</body>
+</html>

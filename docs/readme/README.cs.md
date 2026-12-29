@@ -1,12 +1,20 @@
 # OceanoHub Community · Čeština
 
+**[WordPress · 0.7.0 · Web · Blog · Obchod](../WORDPRESS.md)** · Použijte jinou doménu nebo subdoménu. Obchod nainstaluje WooCommerce bez aktivace plateb. [📷](../GALERIA.md#wordpress)
+
+**[Stáhnout · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Soubory · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Vyzkoušet zdarma** · Dočasný test v prohlížeči bez domény či serveru. Použijte zkušební data a před zavřením či obnovením je exportujte.
+
+**Použít vlastní server** · Web / Blog · 1 GiB · Obchod · 2 GiB. Jednou připravte virtuální stroj přes SSH. Údaj o paměti je odhad. Před rozšířením zdrojů ověřte cenu.
+
+### Statický web · 0.6.0
+
 > **OceanoHub běžel s pouhými 208 MiB RAM**
 >
 > Na virtuálním stroji s Debianem 12 bez swapu obsloužila verze 0.6.0 celkem 360 požadavků HTTP. V každém ze šesti cyklů zveřejnila stránku o velikosti 1 MiB a obnovila předchozí verzi. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Průvodce instalací](../cloud/cs.md) · [Ukázka](https://oceanohub.com/apps/oceanohub-community/demo/) · [Plánovač VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Web · Blog · Obchod](../WORDPRESS.md)** · Použijte jinou doménu nebo subdoménu. Obchod nainstaluje WooCommerce bez aktivace plateb. [📷](../GALERIA.md#wordpress)
 
 ## Porovnání hostingových panelů
 

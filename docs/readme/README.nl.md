@@ -1,12 +1,20 @@
 # OceanoHub Community · Nederlands
 
+**[WordPress · 0.7.0 · Website · Blog · Webwinkel](../WORDPRESS.md)** · Gebruik een apart domein of subdomein. De winkel installeert WooCommerce zonder betalingen in te schakelen. [📷](../GALERIA.md#wordpress)
+
+**[Downloaden · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Bestanden · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Gratis proberen** · Tijdelijke test in de browser zonder domein of server. Gebruik testgegevens en exporteer voordat je sluit of vernieuwt.
+
+**Mijn server gebruiken** · Website / Blog · 1 GiB · Webwinkel · 2 GiB. Bereid de VM eenmalig voor via SSH. De geheugenbehoefte is geschat. Controleer de kosten voordat u uitbreidt.
+
+### Statische site · 0.6.0
+
 > **OceanoHub draaide met slechts 208 MiB RAM**
 >
 > Op een virtuele machine met Debian 12 zonder swap verwerkte versie 0.6.0 in totaal 360 HTTP-verzoeken. In elk van de zes rondes publiceerde het systeem een pagina van 1 MiB en herstelde het de vorige versie. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Installatiegids](../cloud/nl.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-planner](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Website · Blog · Webwinkel](../WORDPRESS.md)** · Gebruik een apart domein of subdomein. De winkel installeert WooCommerce zonder betalingen in te schakelen. [📷](../GALERIA.md#wordpress)
 
 ## Hostingpanelen vergeleken
 

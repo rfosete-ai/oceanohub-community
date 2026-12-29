@@ -1,10 +1,13 @@
 """Single-job WordPress worker. Run as oceano-wp only, never as root."""
 import contextlib
+import http.client
 import json
 import os
 from pathlib import Path
 import re
 import shutil
+import socket
+import ssl
 import stat
 import subprocess
 import tarfile
@@ -66,6 +69,30 @@ class JobError(RuntimeError):
     """Only fixed step names belong in the service log, never CLI output."""
 
 
+def local_https(domain, *, live):
+    """Use the public certificate and SNI, but only connect to this VM on loopback."""
+    # The first PHP-FPM child can still be starting. Retry a transient upstream
+    # failure once, without following redirects or relaxing certificate checks.
+    for attempt in range(2):
+        connection = http.client.HTTPConnection('127.0.0.1', 443, timeout=8)
+        try:
+            with socket.create_connection(('127.0.0.1', 443), timeout=8) as sock:
+                connection.sock = ssl.create_default_context().wrap_socket(sock, server_hostname=domain)
+                connection.request('HEAD', '/wp-login.php' if live else '/',
+                                   headers={'Host': domain, 'Connection': 'close'})
+                response = connection.getresponse()
+                if not live:
+                    return response.status == 503 and response.getheader('X-Oceano-Gate') == 'closed'
+                if response.status not in (502, 503) or attempt:
+                    return response.status == 200
+        except (OSError, ValueError, http.client.HTTPException):
+            return False
+        finally:
+            connection.close()
+        time.sleep(0.5)
+    return False
+
+
 class Worker:
     def __init__(self, base, config):
         self.base = base
@@ -91,6 +118,12 @@ class Worker:
             raise JobError('wp-cli ' + args[0] + ' ' + args[1])
         return result.stdout.strip()
 
+    def https(self, state, *, live):
+        if self.config.get('verify_https'):
+            state['https'] = local_https(self.config['domain'], live=live)
+            if not state['https']:
+                raise JobError('HTTPS verification failed')
+
     def inspect(self, state):
         self.wp('core', 'is-installed', '--skip-plugins', '--skip-themes')
         version = self.wp('core', 'version')
@@ -98,6 +131,7 @@ class Worker:
         commerce = ''
         if self.wp('plugin', 'is-active', 'woocommerce', optional=True):
             commerce = self.wp('plugin', 'get', 'woocommerce', '--field=version')
+            self.wp('plugin', 'verify-checksums', 'woocommerce')
         if state['profile'] == 'shop' and not commerce:
             raise JobError('WooCommerce inactive')
         for value in [version, commerce]:
@@ -133,7 +167,8 @@ class Worker:
                               ('default_ping_status', 'closed'), ('uploads_use_yearmonth_folders', '1')]:
             self.wp('option', 'update', option, value)
         if cfg['locale'] != 'en_US':
-            self.wp('language', 'core', 'install', cfg['locale'], '--activate')
+            if not self.wp('language', 'core', 'install', cfg['locale'], '--activate', optional=True):
+                print('Optional WordPress translation unavailable. Retry in WP Admin.', flush=True)
         if profile == 'site':
             page_id = self.wp('post', 'list', '--post_type=page', '--name=home',
                               '--post_status=publish', '--field=ID')
@@ -202,15 +237,28 @@ class Worker:
     def apply(self, action, state):
         if action == 'pause':
             self.gate.unlink(missing_ok=True)
+            state.pop('https', None)
         elif action == 'resume':
+            # If the previous job stopped between opening and saving status,
+            # restore the paused state before validating the site again.
+            self.gate.unlink(missing_ok=True)
             self.inspect(state)
+            self.https(state, live=False)
             commit(self.gate, b'1\n', 0o644)
+            try:
+                self.https(state, live=True)
+            except Exception:
+                self.gate.unlink(missing_ok=True)
+                raise
         elif action == 'check':
             self.inspect(state)
+            self.https(state, live=state['live'])
         elif action == 'backup':
             self.backup(state)
         elif action in PROFILES:
             self.install(action, state)
+            if self.config.get('verify_https'):
+                state['https'] = local_https(self.config['domain'], live=False)
         else:
             raise ValueError('unknown operation')
 

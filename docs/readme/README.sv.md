@@ -1,12 +1,20 @@
 # OceanoHub Community · Svenska
 
+**[WordPress · 0.7.0 · Webbplats · Blogg · Butik](../WORDPRESS.md)** · Använd en separat domän eller underdomän. Butiken installerar WooCommerce utan att aktivera betalningar. [📷](../GALERIA.md#wordpress)
+
+**[Ladda ner · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Filer · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Prova gratis** · Tillfälligt test i webbläsaren utan domän eller server. Använd testdata och exportera innan du stänger eller laddar om.
+
+**Använd min server** · Webbplats / Blogg · 1 GiB · Butik · 2 GiB. Förbered datorn en gång via SSH. Minnesbehovet är uppskattat. Kontrollera kostnaderna innan du lägger till resurser.
+
+### Statisk webbplats · 0.6.0
+
 > **OceanoHub kördes med bara 208 MiB RAM**
 >
 > På en virtuell maskin med Debian 12 utan växlingsutrymme hanterade version 0.6.0 totalt 360 HTTP-anrop. I var och en av sex omgångar publicerade den en sida på 1 MiB och återställde föregående version. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Installationsguide](../cloud/sv.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-planerare](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Webbplats · Blogg · Butik](../WORDPRESS.md)** · Använd en separat domän eller underdomän. Butiken installerar WooCommerce utan att aktivera betalningar. [📷](../GALERIA.md#wordpress)
 
 ## Jämförelse av kontrollpaneler för webbhotell
 

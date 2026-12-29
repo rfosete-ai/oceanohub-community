@@ -116,6 +116,90 @@ fn upload(id: &str) -> Value {
 }
 
 #[test]
+fn drafts_only_return_verified_public_files_and_refuse_stale_publication() {
+    let s = Server::open();
+    s.save_key();
+    let open = || request(s.admin, "POST", "/files", &s.headers(), "{}");
+    assert_eq!(get(s.admin, "/files").status, 404);
+    assert_eq!(
+        request(s.site, "POST", "/files", &s.headers(), "{}").status,
+        405
+    );
+    assert_eq!(request(s.admin, "POST", "/files", "", "{}").status, 403);
+    assert_eq!(
+        request(
+            s.admin,
+            "POST",
+            "/files",
+            &s.headers().replace(&"c".repeat(64), "invalid"),
+            "{}"
+        )
+        .status,
+        403
+    );
+    assert_eq!(
+        request(
+            s.admin,
+            "POST",
+            "/files",
+            &s.headers().replace("127.0.0.1", "attacker.invalid"),
+            "{}"
+        )
+        .status,
+        403
+    );
+    assert_eq!(
+        request(
+            s.admin,
+            "POST",
+            "/files",
+            &s.headers(),
+            r#"{"path":"admin.key"}"#
+        )
+        .status,
+        400
+    );
+    let empty: Value = serde_json::from_slice(&open().body).unwrap();
+    assert!(empty["id"].is_null());
+    assert_eq!(empty["files"], json!([]));
+    let mut first = upload("v1");
+    first["command"] = json!("edit");
+    assert_eq!(s.change(&first).status, 400);
+    first["base"] = empty["base"].clone();
+    assert_eq!(s.change(&first).status, 204);
+    let response = open();
+    assert_eq!(response.status, 200);
+    assert!(response.headers.contains("cache-control: no-store"));
+    let initial: Value = serde_json::from_slice(&response.body).unwrap();
+    assert_eq!(initial["id"], "v1");
+    assert_ne!(initial["base"], empty["base"]);
+    assert_eq!(initial["files"].as_array().unwrap().len(), 2);
+    for item in first["files"].as_array().unwrap() {
+        assert!(initial["files"].as_array().unwrap().contains(item));
+    }
+    assert!(!initial.to_string().contains(&"c".repeat(64)));
+    let mut edit = json!({"command":"edit","id":"v2","files":[{"path":"index.html","contentBase64":"b2s="}],"base":initial["base"]});
+    let mut unsafe_edit = edit.clone();
+    unsafe_edit["files"][0]["path"] = json!("../index.html");
+    assert_eq!(s.change(&unsafe_edit).status, 400);
+    assert_eq!(s.change(&edit).status, 204);
+    assert_eq!(get(s.site, "/").body, b"ok");
+    assert_eq!(get(s.site, "/a/").status, 404);
+    edit["id"] = json!("v3");
+    let stale = s.change(&edit);
+    assert_eq!(stale.status, 409);
+    assert!(stale.headers.contains("x-oceano-error: stale"));
+    assert_eq!(
+        s.change(&json!({"command":"activate","id":"v1"})).status,
+        204
+    );
+    assert_eq!(get(s.site, "/").body, b"novo");
+    assert_eq!(get(s.site, "/a/").body, b"ok");
+    fs::write(s.data.path().join("release-v1/files/index.html"), "corrupt").unwrap();
+    assert_ne!(open().status, 200);
+}
+
+#[test]
 fn private_routes_are_isolated_and_admin_requires_one_local_host() {
     let s = Server::open();
     assert_eq!(get(s.admin, "/health").body, b"ok");
@@ -129,6 +213,8 @@ fn private_routes_are_isolated_and_admin_requires_one_local_host() {
         "/language.mjs",
         "/wordpress",
         "/wordpress.mjs",
+        "/files.mjs",
+        "/start.mjs",
         "/health",
     ] {
         assert_eq!(get(s.admin, path).status, 200, "{path}");

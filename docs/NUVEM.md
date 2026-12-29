@@ -21,7 +21,13 @@ Você precisa de **uma conta em um dos provedores**, uma VM Ubuntu 24.04 dedicad
 
 ## Escolha o perfil econômico
 
-[Baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-planner.html) e abra o arquivo HTML no navegador. Você também o encontra em [`docs/cloud/planejador.html`](cloud/planejador.html) no [ZIP do projeto](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip). Ele compara os recursos previstos com as franquias, sem acessar sua conta ou criar uma VM. Informe o uso das outras máquinas da mesma conta de faturamento. O resultado é uma estimativa que precisa ser conferida no console. Se o cenário ultrapassar uma franquia calculada, o planejador bloqueia a exportação do resumo. O arquivo JSON é uma referência para preenchimento manual. Ele não controla o faturamento da nuvem.
+[Baixe o planejador offline](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-planner.html) e abra o arquivo HTML no navegador. Você também o encontra em [`docs/cloud/planejador.html`](cloud/planejador.html) no [ZIP do projeto](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip). Ele compara os recursos previstos com as franquias, sem acessar sua conta ou criar uma VM. Informe o uso das outras máquinas da mesma conta de faturamento. O resultado é uma estimativa que precisa ser conferida no console. Se o cenário ultrapassar uma franquia calculada, o planejador bloqueia a exportação do resumo. O arquivo JSON é uma referência para preenchimento manual. Ele não controla o faturamento da nuvem.
+
+**[WordPress · WooCommerce · Baixar Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Instalar](./WORDPRESS.md) · [Arquivos · SFTP](./FILES.md)
+
+Site / Blog · 1 GiB · Loja · 2 GiB. Prepare a VM uma vez por SSH. A memória indicada é uma estimativa. Confira os custos antes de aumentar os recursos.
+
+Para testar, abra o HTML e escolha **Testar grátis**. Para hospedar com o assistente, leia o [guia do servidor](WORDPRESS.md) antes de seguir os comandos para o site estático abaixo. O assistente precisa de acesso público para o domínio e de saída para baixar os pacotes. Os exemplos privados deste guia deixam o servidor sem IP público por padrão.
 
 | Perfil | Configuração sugerida | O que conferir |
 | --- | --- | --- |
@@ -35,7 +41,7 @@ A Oracle inclui até **200 GB compartilhados** entre discos de inicialização e
 
 ### Prefere usar a linha de comando?
 
-O [ZIP atualizado](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip) já traz os [perfis de entrada de gcloud e OCI CLI](../deploy/profiles/README.md). Eles são opcionais. Se usar um deles, ignore a etapa de criação pelo console. Os dois começam com a rede privada. Na Oracle, o perfil da CLI requer um caminho privado de SSH já disponível. Para acesso direto por IP público, use o procedimento do console abaixo e confira o preço primeiro.
+O [ZIP atualizado](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip) já traz os [perfis de entrada de gcloud e OCI CLI](../deploy/profiles/README.md). Eles são opcionais. Se usar um deles, ignore a etapa de criação pelo console. Os dois começam com a rede privada. Na Oracle, o perfil da CLI requer um caminho privado de SSH já disponível. Para acesso direto por IP público, use o procedimento do console abaixo e confira o preço primeiro.
 
 ### Antes de criar recursos
 
@@ -95,9 +101,9 @@ A [Oracle explica o que muda no PAYG](https://www.oracle.com/cloud/free/faq/). U
 
 ## 1. Prepare o pacote no computador
 
-**Atalho para os pacotes prontos** — [Oracle A1 · Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-arm64.tar.gz) ou [Google e2-micro · Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/oceanohub-community-0.6.0-linux-x64.tar.gz). Anote o valor do arquivo escolhido em [SHA256SUMS](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/SHA256SUMS) e vá para a etapa 2. Para verificar o arquivo no Windows use `Get-FileHash -Algorithm SHA256 -LiteralPath "NOME_DO_PACOTE"`.
+**Atalho para os pacotes prontos** — [Oracle A1 · Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) ou [Google e2-micro · Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz). Anote o valor do arquivo escolhido em [SHA256SUMS](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS) e vá para a etapa 2. Para verificar o arquivo no Windows use `Get-FileHash -Algorithm SHA256 -LiteralPath "NOME_DO_PACOTE"`.
 
-**Download com verificação automática** — Baixe o [ZIP da versão 0.6.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.6.0.zip), extraia-o e abra um terminal na pasta que contém `Cargo.toml`. Execute **só o comando do seu provedor**. A arquitetura é a da VM, independentemente do processador do seu computador.
+**Download com verificação automática** — Baixe o [ZIP da versão 0.7.0](https://github.com/rfosete-ai/oceanohub-community/archive/refs/tags/v0.7.0.zip), extraia-o e abra um terminal na pasta que contém `Cargo.toml`. Execute **só o comando do seu provedor**. A arquitetura é a da VM, independentemente do processador do seu computador.
 
 **Oracle Cloud**
 
@@ -111,23 +117,23 @@ python3 deploy/prepare.py --arch arm64
 python3 deploy/prepare.py --arch x64
 ```
 
-O script baixa o pacote Linux da versão 0.6.0 e compara seu SHA-256 com o [manifesto da publicação](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.6.0/SHA256SUMS). Guarde o valor impresso para conferir a transferência. Se o pacote já existir, use outra pasta com `--output OUTRA_PASTA`. A compilação local opcional usa `--binary CAMINHO` para indicar um binário Linux musl da arquitetura escolhida.
+O script baixa o pacote Linux da versão 0.7.0 e compara seu SHA-256 com o [manifesto da publicação](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS). Guarde o valor impresso para conferir a transferência. Se o pacote já existir, use outra pasta com `--output OUTRA_PASTA`. A compilação local opcional usa `--binary CAMINHO` para indicar um binário Linux musl da arquitetura escolhida.
 
 ## 2. Transfira o arquivo e entre na VM
 
-No computador, abra a pasta do pacote. Cada bloco copia o arquivo como `oh-community-0.6.0.tar.gz` no diretório pessoal remoto. Se já existir ali uma cópia que você precisa preservar, mova-a antes da transferência.
+No computador, abra a pasta do pacote. Cada bloco copia o arquivo como `oh-community-0.7.0.tar.gz` no diretório pessoal remoto. Se já existir ali uma cópia que você precisa preservar, mova-a antes da transferência.
 
 **Oracle Cloud**
 
 ```sh
-scp -i "KEY" oceanohub-community-0.6.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.6.0.tar.gz
+scp -i "KEY" oceanohub-community-0.7.0-linux-arm64.tar.gz ubuntu@HOST:~/oh-community-0.7.0.tar.gz
 ssh -i "KEY" ubuntu@HOST
 ```
 
 **Google Cloud**
 
 ```sh
-gcloud compute scp oceanohub-community-0.6.0-linux-x64.tar.gz VM:~/oh-community-0.6.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
+gcloud compute scp oceanohub-community-0.7.0-linux-x64.tar.gz VM:~/oh-community-0.7.0.tar.gz --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 gcloud compute ssh VM --project=PROJECT_ID --zone=ZONE --tunnel-through-iap
 ```
 
@@ -137,14 +143,14 @@ Na sessão SSH, verifique o arquivo recebido e a arquitetura. Para Oracle A1, es
 
 ```sh
 uname -m
-sha256sum "$HOME/oh-community-0.6.0.tar.gz"
+sha256sum "$HOME/oh-community-0.7.0.tar.gz"
 ```
 
 **Se o SHA-256 divergir, pare.** Confira se enviou o pacote correto. Se o hash coincidir com o impresso no computador, prossiga na mesma sessão. O instalador usa uma conta de serviço chamada `oceano`.
 
 ```sh
 work=$(mktemp -d) &&
-tar -xzf "$HOME/oh-community-0.6.0.tar.gz" -C "$work" &&
+tar -xzf "$HOME/oh-community-0.7.0.tar.gz" -C "$work" &&
 cd "$work/oceanohub-community" &&
 sudo python3 deploy/install.py --bundled --check &&
 sudo python3 deploy/install.py --bundled &&
@@ -236,7 +242,7 @@ A verificação inicia um proxy temporário em 127.0.0.1, redireciona http://loc
 
 ## 7. Atualize ou encerre
 
-**Da 0.4.0 para a 0.6.0**, repita as etapas 1 a 3 com o novo pacote. O serviço usa o mesmo diretório `/var/lib/oceanohub` e troca o servidor antigo por `/opt/oceanohub/oceanohub serve`. A configuração do Caddy continua apontando para 8080. Para conferir a versão, use `/opt/oceanohub/oceanohub --version`.
+**Da 0.4.0 para a 0.7.0**, repita as etapas 1 a 3 com o novo pacote. O serviço usa o mesmo diretório `/var/lib/oceanohub` e troca o servidor antigo por `/opt/oceanohub/oceanohub serve`. A configuração do Caddy continua apontando para 8080. Para conferir a versão, use `/opt/oceanohub/oceanohub --version`.
 
 Pare de publicar e preserve o diretório de dados em um local privado separado. Gere a nova versão e execute a instalação na pasta nova. O serviço terá uma breve interrupção. Se a nova versão falhar nas verificações, o instalador tenta restaurar o programa e a unidade systemd anteriores. Essa recuperação não desfaz alterações manuais nos dados nem cobre perda de disco. A versão manual 0.1 precisa de migração para uma VM separada.
 

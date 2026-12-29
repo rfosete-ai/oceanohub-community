@@ -1,12 +1,20 @@
 # OceanoHub Community · Filipino
 
+**[WordPress · 0.7.0 · Website · Blog · Tindahan](../WORDPRESS.md)** · Gumamit ng hiwalay na domain o subdomain. Ini-install ng tindahan ang WooCommerce nang hindi pinapagana ang pagbabayad. [📷](../GALERIA.md#wordpress)
+
+**[I-download · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Mga file · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Subukan nang libre** · Pansamantalang pagsubok sa browser nang walang domain o server. Gumamit ng halimbawang data at i-export bago isara o i-refresh.
+
+**Gamitin ang server ko** · Website / Blog · 1 GiB · Tindahan · 2 GiB. Ihanda ang VM nang isang beses sa SSH. Tantiya ang memorya. Suriin ang gastos bago magdagdag ng mga resource.
+
+### Static na site · 0.6.0
+
 > **Gumana ang OceanoHub sa 208 MiB lang na RAM**
 >
 > Sa isang Debian 12 na virtual machine na walang swap, nakatugon ang bersyong 0.6.0 sa 360 kahilingan sa HTTP. Sa bawat isa sa anim na pagsubok, naglathala ito ng pahinang 1 MiB at ibinalik ang nakaraang bersyon. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Gabay sa pag-install](../cloud/fil.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Tagaplano ng VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Website · Blog · Tindahan](../WORDPRESS.md)** · Gumamit ng hiwalay na domain o subdomain. Ini-install ng tindahan ang WooCommerce nang hindi pinapagana ang pagbabayad. [📷](../GALERIA.md#wordpress)
 
 ## Paghahambing ng mga panel sa web hosting
 

@@ -1,10 +1,12 @@
 # Histórico
 
-## Em desenvolvimento
+## 0.7.0 — Site, blog e loja
 
-- [WordPress opcional](docs/WORDPRESS.md) no painel privado, em 40 idiomas. Escolha entre site, blog e loja WooCommerce.
-- Preparo por SSH, domínio dedicado, instalação pausada, verificação, backup local e acesso ao WP Admin. O site estático conserva o histórico próprio.
-- Os pacotes existentes da 0.6.0 não mudaram.
+- [Guia de início](docs/start.html) em 40 idiomas. Experimente no WordPress Playground e consulte os custos antes de preparar um servidor.
+- [WordPress e WooCommerce](docs/WORDPRESS.md) opcionais. Preparo por SSH em Ubuntu 24.04 dedicado, verificação de HTTPS no modo guiado, instalação pausada, backup local, biblioteca de mídia e acesso ao WP Admin.
+- [Arquivos](docs/FILES.md) no navegador. Crie uma página com título e texto, edite a versão ativa em rascunho e volte à anterior. O editor detecta alterações concorrentes. Há também instruções para SFTP.
+- No Windows x64, abra a demonstração local com dois cliques. As portas explícitas e o uso anterior pela linha de comando continuam disponíveis.
+- O instalador padrão mantém o servidor estático. A integração do WordPress requer adesão explícita. Confira a [cobertura dos testes](docs/TESTES.md) antes de receber pedidos.
 
 ## 0.6.0 — Prévia da comunidade
 

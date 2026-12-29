@@ -96,7 +96,7 @@ impl Summary {
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub(crate) struct Upload {
     path: String,
@@ -392,9 +392,50 @@ impl Store {
         Ok((mime, verified_bytes(&self.folder(&id), entry)?))
     }
 
-    pub(crate) fn upload(&self, id: &Id, items: Vec<Upload>) -> Result<()> {
+    fn draft_version(&self) -> Result<String> {
+        Ok(digest(&serde_json::to_vec(&self.pointer()?)?))
+    }
+
+    /// Only authenticated operators can open a draft. The browser receives only
+    /// verified files of the active public release, never a directory listing.
+    pub(crate) fn draft(&self) -> Result<Vec<u8>> {
+        #[derive(Serialize)]
+        struct Draft {
+            id: Option<Id>,
+            base: String,
+            files: Vec<Upload>,
+            example: bool,
+        }
+        let _writer = Writer::acquire(&self.root)?;
+        let base = self.draft_version()?;
+        let id = self.pointer()?.map(|current| current.release_id);
+        let mut files = Vec::new();
+        let mut example = false;
+        if let Some(id) = &id {
+            let folder = self.folder(id);
+            for entry in self.record(id)?.manifest {
+                let data = verified_bytes(&folder, &entry)?;
+                example |= entry.path == "index.html" && data == EXAMPLE;
+                files.push(Upload {
+                    path: entry.path,
+                    content_base64: STANDARD.encode(data),
+                });
+            }
+        }
+        Ok(serde_json::to_vec(&Draft {
+            id,
+            base,
+            files,
+            example,
+        })?)
+    }
+
+    pub(crate) fn upload(&self, id: &Id, items: Vec<Upload>, base: Option<&str>) -> Result<()> {
         ensure!(!items.is_empty() && items.len() <= MAX_FILES, FileLimit);
         let _writer = Writer::acquire(&self.root)?;
+        if let Some(base) = base {
+            ensure!(base == self.draft_version()?, Stale);
+        }
         let mut batch = Batch::new();
         for item in items {
             ensure!(

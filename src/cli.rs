@@ -72,6 +72,17 @@ fn ports(args: &[OsString]) -> Result<(u16, u16)> {
 }
 
 pub(super) fn run(args: Vec<OsString>) -> Result<()> {
+    // Opening the Windows executable from Explorer starts a loopback-only demo.
+    // Explicit CLI calls and redirected help remain non-interactive.
+    #[cfg(windows)]
+    let desktop = args.is_empty() && std::io::IsTerminal::is_terminal(&std::io::stdout());
+    #[cfg(not(windows))]
+    let desktop = false;
+    let args = if desktop {
+        vec![OsString::from("demo")]
+    } else {
+        args
+    };
     let [name, tail @ ..] = args.as_slice() else {
         println!("{HELP}");
         return Ok(());
@@ -97,7 +108,14 @@ pub(super) fn run(args: Vec<OsString>) -> Result<()> {
         _ => bail!("parâmetros incorretos. Consulte oceanohub --help"),
     }
     let dir = if cmd == "demo" {
-        PathBuf::from(".oceano-demo")
+        if desktop {
+            env::current_exe()?
+                .parent()
+                .context("pasta do programa indisponível")?
+                .join(".oceano-demo")
+        } else {
+            PathBuf::from(".oceano-demo")
+        }
     } else {
         env::var_os("OCEANO_HOME")
             .filter(|v| !v.is_empty())
@@ -159,12 +177,12 @@ pub(super) fn run(args: Vec<OsString>) -> Result<()> {
             println!("Removida {id}")
         }
         "demo" | "serve" => {
-            let (admin, site) = ports(tail)?;
+            let (admin, site) = if desktop { (0, 0) } else { ports(tail)? };
             tokio::runtime::Builder::new_current_thread()
                 .enable_all()
                 .max_blocking_threads(6)
                 .build()?
-                .block_on(web::serve(store, admin, site, cmd == "serve"))?;
+                .block_on(web::serve(store, admin, site, cmd == "serve", desktop))?;
         }
         _ => bail!("comando inválido"),
     }

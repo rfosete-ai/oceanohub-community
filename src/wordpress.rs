@@ -40,12 +40,16 @@ struct Status {
     domain: String,
     revision: u32,
     profile: Option<Profile>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    preferred: Option<Profile>,
     installed: bool,
     live: bool,
     version: String,
     commerce: String,
     backup: u32,
     failed: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    https: Option<bool>,
     #[serde(skip_deserializing)]
     pending: bool,
 }

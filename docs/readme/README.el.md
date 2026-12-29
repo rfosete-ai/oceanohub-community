@@ -1,12 +1,20 @@
 # OceanoHub Community · Ελληνικά
 
+**[WordPress · 0.7.0 · Ιστότοπος · Ιστολόγιο · Κατάστημα](../WORDPRESS.md)** · Χρησιμοποιήστε ξεχωριστό τομέα ή υποτομέα. Το κατάστημα εγκαθιστά το WooCommerce χωρίς ενεργοποίηση πληρωμών. [📷](../GALERIA.md#wordpress)
+
+**[Λήψη · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Αρχεία · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Δωρεάν δοκιμή** · Προσωρινή δοκιμή στο πρόγραμμα περιήγησης χωρίς τομέα ή διακομιστή. Χρησιμοποιήστε δείγματα και κάντε εξαγωγή πριν το κλείσιμο ή την ανανέωση.
+
+**Χρήση δικού μου διακομιστή** · Ιστότοπος / Ιστολόγιο · 1 GiB · Κατάστημα · 2 GiB. Προετοιμάστε τη VM μία φορά μέσω SSH. Η μνήμη είναι εκτίμηση. Ελέγξτε το κόστος πριν προσθέσετε πόρους.
+
+### Στατικός ιστότοπος · 0.6.0
+
 > **Το OceanoHub λειτούργησε με μόλις 208 MiB RAM**
 >
 > Σε εικονική μηχανή με Debian 12 χωρίς χώρο ανταλλαγής, η έκδοση 0.6.0 εξυπηρέτησε 360 αιτήματα HTTP. Σε καθέναν από τους έξι κύκλους δημοσίευσε μια σελίδα 1 MiB και επανέφερε την προηγούμενη έκδοση. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Οδηγός εγκατάστασης](../cloud/el.md) · [Επίδειξη](https://oceanohub.com/apps/oceanohub-community/demo/) · [Σχεδιασμός VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Ιστότοπος · Ιστολόγιο · Κατάστημα](../WORDPRESS.md)** · Χρησιμοποιήστε ξεχωριστό τομέα ή υποτομέα. Το κατάστημα εγκαθιστά το WooCommerce χωρίς ενεργοποίηση πληρωμών. [📷](../GALERIA.md#wordpress)
 
 ## Σύγκριση πινάκων φιλοξενίας
 

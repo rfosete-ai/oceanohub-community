@@ -2,13 +2,21 @@
 
 <div dir="rtl">
 
+**[WordPress · 0.7.0 · موقع · مدونة · متجر](../WORDPRESS.md)** · استخدم نطاقًا أو نطاقًا فرعيًا منفصلًا. يتم تثبيت WooCommerce للمتجر دون تفعيل الدفع. [📷](../GALERIA.md#wordpress)
+
+**[تنزيل · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [الملفات · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**تجربة مجانية** · تجربة مؤقتة في المتصفح بلا نطاق أو خادم. استخدم بيانات تجريبية وصدّرها قبل الإغلاق أو التحديث.
+
+**استخدام خادمي** · موقع / مدونة · 1 GiB · متجر · 2 GiB. جهّز الجهاز الافتراضي مرة واحدة عبر SSH. الذاكرة المقدرة تقريبية. تحقّق من التكلفة قبل زيادة الموارد.
+
+### موقع ثابت · 0.6.0
+
 > **عمل OceanoHub بذاكرة وصول عشوائي قدرها 208 MiB فقط**
 >
 > على آلة افتراضية تعمل بنظام Debian 12 من دون مساحة تبديل، عالج الإصدار 0.6.0 ما مجموعه 360 طلب HTTP. وفي كل دورة من ست دورات، نشر صفحة بحجم 1 MiB ثم استعاد الإصدار السابق. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [دليل التثبيت](../cloud/ar.md) · [عرض تجريبي](https://oceanohub.com/apps/oceanohub-community/demo/) · [مخطط الآلة الافتراضية](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · موقع · مدونة · متجر](../WORDPRESS.md)** · استخدم نطاقًا أو نطاقًا فرعيًا منفصلًا. يتم تثبيت WooCommerce للمتجر دون تفعيل الدفع. [📷](../GALERIA.md#wordpress)
 
 ## مقارنة لوحات تحكم الاستضافة
 

@@ -1,0 +1,53 @@
+<div id="arquivos" hidden>
+  <header><div><small><span data-t="hosting">{{ self.t("hosting") }}</span></small><h1><span data-t="files">{{ self.t("files") }}</span></h1></div><a href="#resumo"><span data-t="back">{{ self.t("back") }}</span></a></header>
+  <section class="file-media">
+    <div><small>WordPress · WooCommerce</small><h2><span data-t="media">{{ self.t("media") }}</span></h2>
+      <p id="media-state" role="status"></p></div>
+    <a id="media-setup" href="#wordpress">WordPress →</a>
+    <div id="media-links" hidden>
+      <a id="media-library" target="_blank" rel="noreferrer"><span data-t="media">{{ self.t("media") }}</span> ↗</a>
+      <a id="media-add" target="_blank" rel="noreferrer"><span data-t="addFiles">{{ self.t("addFiles") }}</span> ↗</a>
+    </div>
+  </section>
+  <section class="file-panel">
+    <div class="heading"><div><small>HTML · CSS · JS</small><h2><span data-t="folder">{{ self.t("folder") }}</span></h2></div>
+      <button class="primary" id="open-files"><span data-t="openFiles">{{ self.t("openFiles") }}</span></button>
+    </div>
+    <p><span data-t="draftHint">{{ self.t("draftHint") }}</span></p>
+    <div id="file-work" hidden>
+      <div class="file-meta"><span class="pill" id="file-state" role="status"></span><bdi id="file-stat"></bdi></div>
+      <div class="file-actions">
+        <label class="folder">+ <span data-t="addFiles">{{ self.t("addFiles") }}</span><input id="file-picker" type="file" multiple></label>
+        <button id="new-page">+ <span data-t="wpSite">{{ self.t("wpSite") }}</span></button>
+        <button id="new-file">+ <span data-t="newFile">{{ self.t("newFile") }}</span></button>
+        <button id="new-folder">+ <span data-t="newFolder">{{ self.t("newFolder") }}</span></button>
+      </div>
+      <div id="file-location" class="file-actions"></div>
+      <ul id="file-rows"></ul>
+      <p id="file-error" role="alert"></p>
+      <div class="buttons">
+        <button id="discard-files"><span data-t="cancel">{{ self.t("cancel") }}</span></button>
+        <button class="primary" id="publish-files"><span data-t="publish">{{ self.t("publish") }}</span></button>
+      </div>
+    </div>
+    <p class="file-hint"><span data-t="fileLimit">{{ self.t("fileLimit") }}</span> <bdi dir="ltr">html · css · js · json · txt · svg · png · jpg · jpeg · webp · ico · woff2</bdi></p>
+    <p><span data-t="guideUndo">{{ self.t("guideUndo") }}</span> <a href="#versoes"><span data-t="releases">{{ self.t("releases") }}</span> →</a></p>
+  </section>
+  <details id="sftp"><summary>SFTP · SSH</summary>
+    <p><span data-t="sftpHint">{{ self.t("sftpHint") }}</span></p>
+    <p><bdi dir="ltr">SFTP · 22 · ubuntu · /home/ubuntu/</bdi></p>
+    <p><a href="https://github.com/rfosete-ai/oceanohub-community/blob/main/docs/FILES.md" target="_blank" rel="noreferrer">SFTP · <span data-t="guide">{{ self.t("guide") }}</span> ↗</a></p>
+  </details>
+  <dialog id="file-dialog" aria-labelledby="file-title">
+    <form id="file-form" autocomplete="off">
+      <h2 id="file-title"></h2>
+      <label id="file-path-label"><span id="file-name"></span><input id="file-path" dir="ltr" maxlength="1024" spellcheck="false" autocapitalize="off" required></label>
+      <label id="file-text-label"><span id="file-body"></span>
+        <textarea dir="auto" id="file-text" rows="12" spellcheck="false"></textarea>
+      </label>
+      <p id="file-problem" role="alert"></p>
+      <div class="buttons"><button type="button" id="file-cancel"><span data-t="cancel">{{ self.t("cancel") }}</span></button>
+        <button type="submit" id="file-ok" class="primary"><span data-t="confirm">{{ self.t("confirm") }}</span></button></div>
+    </form>
+  </dialog>
+</div>

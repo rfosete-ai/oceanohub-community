@@ -1,12 +1,20 @@
 # OceanoHub Community · Català
 
+**[WordPress · 0.7.0 · Lloc web · Blog · Botiga](../WORDPRESS.md)** · Fes servir un altre domini o subdomini. La botiga instal·la WooCommerce sense activar els pagaments. [📷](../GALERIA.md#wordpress)
+
+**[Baixa · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Fitxers · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Prova de franc** · Prova temporal al navegador sense domini ni servidor. Fes servir dades fictícies i exporta abans de tancar o tornar a carregar.
+
+**Fes servir el meu servidor** · Lloc web / Blog · 1 GiB · Botiga · 2 GiB. Prepara la VM una vegada per SSH. La memòria és una estimació. Comprova els costos abans d’ampliar els recursos.
+
+### Lloc estàtic · 0.6.0
+
 > **OceanoHub ha funcionat amb només 208 MiB de RAM**
 >
 > En una màquina virtual amb Debian 12 i sense espai d’intercanvi, la versió 0.6.0 va atendre 360 peticions HTTP. En cadascun dels sis cicles va publicar una pàgina d’1 MiB i va restaurar la versió anterior. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Guia d’instal·lació](../cloud/ca.md) · [Demostració](https://oceanohub.com/apps/oceanohub-community/demo/) · [Planificador de VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Lloc web · Blog · Botiga](../WORDPRESS.md)** · Fes servir un altre domini o subdomini. La botiga instal·la WooCommerce sense activar els pagaments. [📷](../GALERIA.md#wordpress)
 
 ## Comparativa de taulers d’allotjament
 

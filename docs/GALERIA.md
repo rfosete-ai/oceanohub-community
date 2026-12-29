@@ -2,17 +2,31 @@
 
 [Início](../README.md) · [Instalação em nuvem](NUVEM.md) · [Arquitetura](ARQUITETURA.md) · [Como testar](TESTES.md)
 
-As imagens da versão 0.6.0 mostram o painel em português e árabe. As versões do portfólio e os valores de CPU, memória, disco e tempo de atividade são exemplos. Para explorar no seu computador, execute `./bin/oceanohub demo` no Linux ou `.\oceanohub.exe demo` no Windows e abra [127.0.0.1:3420](http://127.0.0.1:3420).
+As primeiras imagens mostram o guia, o editor e o WordPress da 0.7.0 no Chrome. A loja usa dados de demonstração. A seção de idiomas e as telas seguintes ilustram a 0.6.0. As versões de portfólio e as métricas são exemplos.
+
+## Começar
+
+[Baixe o guia](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html). Escolha um site, um blog ou uma loja. **Testar grátis** abre uma sessão temporária no WordPress Playground. **Usar meu servidor** mostra os requisitos antes da instalação.
+
+![Guia inicial com a opção Loja e o teste gratuito](start.png)
+
+[Ver o guia em tela de celular](start-mobile.png)
 
 ## WordPress
 
-Estas duas telas mostram a [prévia no código de `main`](WORDPRESS.md). As imagens foram capturadas no Chrome com o painel Rust e dados de demonstração. A loja de exemplo não recebe pedidos.
+Após o [preparo do servidor](WORDPRESS.md), revise o tipo de site e confirme a instalação. O site começa pausado. Para alterar o catálogo depois de retomar, use **Editar · Loja**. O painel também oferece atalhos para mídia e perfil.
 
 ![Instalação pelo painel com perfis de site, blog e loja](wordpress-choose.png)
 
-![Gestão da loja com versões, último backup e botões de verificação e pausa](wordpress-shop.png)
+![Gestão da loja de demonstração com versões, último backup, HTTPS e botões de verificação e pausa](wordpress-shop.png)
 
 [Ver o painel no celular](wordpress-mobile.png)
+
+## Arquivos
+
+Use [Arquivos](FILES.md) para montar a página do site estático, enviar imagens e revisar o rascunho. O conteúdo do WordPress usa a biblioteca de mídia.
+
+![Editor de arquivos no navegador, com pasta de imagens e rascunho](files.png)
 
 ## Idioma e planejamento
 

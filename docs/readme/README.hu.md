@@ -1,12 +1,20 @@
 # OceanoHub Community · Magyar
 
+**[WordPress · 0.7.0 · Weboldal · Blog · Webáruház](../WORDPRESS.md)** · Használjon külön domaint vagy aldomaint. Az áruház fizetés aktiválása nélkül telepíti a WooCommerce-t. [📷](../GALERIA.md#wordpress)
+
+**[Letöltés · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Fájlok · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Ingyenes próba** · Ideiglenes próba a böngészőben domain és szerver nélkül. Használj mintaadatokat, és zárás vagy frissítés előtt exportálj.
+
+**Saját szerver használata** · Weboldal / Blog · 1 GiB · Webáruház · 2 GiB. Készítse elő a virtuális gépet egyszer SSH-n. A memóriaigény becslés. Bővítés előtt ellenőrizze a költségeket.
+
+### Statikus webhely · 0.6.0
+
 > **Az OceanoHub mindössze 208 MiB memóriával is működött**
 >
 > A 0.6.0-s verzió egy Debian 12-es virtuális gépen, cserehely nélkül 360 HTTP-kérést szolgált ki. Mind a hat tesztkörben közzétett egy 1 MiB méretű oldalt, majd visszaállította az előző verziót. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Telepítési útmutató](../cloud/hu.md) · [Bemutató](https://oceanohub.com/apps/oceanohub-community/demo/) · [VM-tervező](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Weboldal · Blog · Webáruház](../WORDPRESS.md)** · Használjon külön domaint vagy aldomaint. Az áruház fizetés aktiválása nélkül telepíti a WooCommerce-t. [📷](../GALERIA.md#wordpress)
 
 ## Tárhelykezelő panelek összehasonlítása
 

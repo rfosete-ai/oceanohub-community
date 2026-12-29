@@ -1,12 +1,20 @@
 # OceanoHub Community · Bahasa Indonesia
 
+**[WordPress · 0.7.0 · Situs web · Blog · Toko](../WORDPRESS.md)** · Gunakan domain atau subdomain terpisah. Toko memasang WooCommerce tanpa mengaktifkan pembayaran. [📷](../GALERIA.md#wordpress)
+
+**[Unduh · Start.html](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html)** · [Berkas · SFTP](../FILES.md) · [Windows x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-windows-x64.zip) · [Linux ARM64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-arm64.tar.gz) · [Linux x64](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-community-0.7.0-linux-x64.tar.gz) · [SHA256](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS)
+
+**Coba gratis** · Uji sementara di peramban tanpa domain atau server. Gunakan data contoh dan ekspor sebelum menutup atau memuat ulang.
+
+**Gunakan server saya** · Situs web / Blog · 1 GiB · Toko · 2 GiB. Siapkan VM sekali melalui SSH. Memori adalah perkiraan. Periksa biaya sebelum menambah sumber daya.
+
+### Situs statis · 0.6.0
+
 > **OceanoHub berjalan hanya dengan RAM 208 MiB**
 >
 > Pada mesin virtual Debian 12 tanpa swap, versi 0.6.0 menangani 360 permintaan HTTP. Dalam masing-masing dari enam putaran, sistem menerbitkan halaman 1 MiB lalu memulihkan versi sebelumnya. [GitHub Actions ↗](https://github.com/rfosete-ai/oceanohub-community/actions/runs/51931282272/job/160560658401)
 
 [Panduan instalasi](../cloud/id.md) · [Demo](https://oceanohub.com/apps/oceanohub-community/demo/) · [Perencana VM](https://oceanohub.com/apps/oceanohub-community/planejador/) · [🌐 40](../../README.md#readme-languages)
-
-**[WordPress · `main` · Situs web · Blog · Toko](../WORDPRESS.md)** · Gunakan domain atau subdomain terpisah. Toko memasang WooCommerce tanpa mengaktifkan pembayaran. [📷](../GALERIA.md#wordpress)
 
 ## Perbandingan panel hosting
 

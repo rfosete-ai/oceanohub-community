@@ -5,7 +5,22 @@
 <a id="portugues"></a>
 ## Português
 
-**Prévia no código de `main`.** A versão 0.6.0 já distribuída continua estática. Para usar a nova aba privada **WordPress**, compile esta revisão e use os scripts da mesma revisão. O botão de instalação rápida da 0.6.0 baixa a versão anterior. Quem usa apenas o site estático pode ignorar esta configuração.
+### Primeiro teste sem servidor
+
+1. [Baixe o guia da 0.7.0](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html) e abra o arquivo HTML no navegador. O guia também está no ZIP do Windows como `Start.html`. Ele funciona sem conexão até você abrir um link. O domínio digitado fica na página.
+2. Escolha **Site**, **Blog** ou **Loja** e clique em **Testar grátis**. O [Playground oficial](https://developer.wordpress.org/playground/handbook/web-instance/) baixa o WordPress e, para a loja, o WooCommerce. Use dados fictícios. Para guardar o teste, exporte o ZIP antes de fechar ou recarregar a aba. A instalação no servidor começa vazia e exige configuração própria.
+3. Se uma página com título e texto resolver, experimente o [editor de arquivos](FILES.md). A versão Windows pode ser aberta com dois cliques e cria os dados na pasta da demonstração.
+
+### Publicar no meu domínio
+
+**Servidor novo.** O guia requer uma máquina Ubuntu 24.04 dedicada, sem sites ou bancos existentes. Em **Usar meu servidor**, confira os [custos e limites do provedor](https://github.com/rfosete-ai/oceanohub-community/blob/v0.7.0/docs/NUVEM.md). A licença do painel é gratuita. A conta, o domínio, IP, tráfego e armazenamento podem ter custo. Os perfis privados do projeto começam sem IP público. Eles servem para o painel privado e precisam de conectividade adicional para este assistente. Uma e2-micro fica abaixo do planejamento de memória da loja.
+
+- Reserve ao menos 3 GiB livres para a instalação e espaço extra para fotos, atualizações e backups. Deixe disponíveis HTTP e HTTPS nas portas TCP 80 e 443. Mantenha o SSH restrito a você. Deixe 3420, 8080 e 3306 fora da internet.
+- No provedor do domínio, aponte o registro **A** do nome escolhido para o IPv4 público da máquina. Só adicione **AAAA** quando o IPv6 também funcionar. Para o assistente, o endereço precisa chegar ao Caddy da VM. Confira o destino no console do provedor. Um IP público de outro computador também passa na checagem de formato.
+- Revise o [instalador](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/install.sh) e os [hashes](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS). Use o usuário e a chave SSH da máquina e confira a identidade do host. No terminal do servidor, cole o comando produzido pelo guia. Ele confere o instalador e o pacote e instala o painel. Para preparar o WordPress, compare os IPs mostrados com o servidor, digite `OK` e informe o e-mail do administrador. Se cancelar nessa etapa, o painel pode já estar instalado.
+- Em outro terminal do seu computador, mantenha o túnel aberto. Ajuste o usuário `ubuntu` se necessário. Abra [WordPress no painel privado](http://127.0.0.1:3420/#wordpress). No primeiro terminal, consulte a chave com `sudo cat /var/lib/oceanohub/admin.key`. Guarde-a em local seguro. Continue no passo 3 abaixo.
+
+**Já instalei o painel.** Para adicionar o módulo a uma VM dedicada com Community 0.7.0 e sem outro servidor web ou banco, use o comando da aba **WordPress**. Você pode acrescentar `--check` ao comando de `guided.py` para só verificar os pré-requisitos. Se já existem serviços ou dados, interrompa o preparo automático e peça a um administrador para revisar a [instalação manual](#commands). Preserve as configurações e cópias existentes.
 
 A edição Community aceita um WordPress novo por máquina, além do site estático. Use um domínio ou subdomínio diferente para cada site. O assistente não importa nem substitui instalações existentes. Cada perfil começa pausado e desestimula a indexação por buscadores durante a preparação.
 
@@ -17,39 +32,58 @@ A edição Community aceita um WordPress novo por máquina, além do site estát
 
 Esses valores são estimativas para pouco tráfego. A medição de **208 MiB** do Community cobre somente o servidor estático da versão 0.6.0. PHP, MariaDB, extensões, backups e compilações consomem recursos adicionais. Confira o saldo de RAM e disco e a franquia do provedor. Uma VM pequena pode ficar sem memória ao compilar ou durante picos de pedidos. Use uma máquina de compilação que já tenha, com a mesma arquitetura, se necessário. O painel não cria VMs, aumenta recursos, compra domínios ou contrata serviços.
 
-### Como começar
+### Preparar e administrar pelo painel
 
-1. Use um Ubuntu 24.04 dedicado, com systemd, acesso SSH e um domínio que você controla. Leia [os comandos](#commands) e faça a preparação uma única vez. Reserve o domínio para o WordPress e confirme que ele não aparece em outro bloco do Caddy. Mantenha o painel e a porta do site estático em loopback. Mantenha o MariaDB privado.
-2. No painel pelo túnel SSH, abra **WordPress**. Informe o domínio sem protocolo nem caminho. A opção **Automático** sugere o idioma do painel. Escolha outro idioma para a instalação se desejar. Confira o comando gerado e os pré-requisitos antes de executá-lo. Após o preparo, atualize a aba.
+1. Se o painel foi instalado antes do WordPress, use o túnel SSH e passe ao passo 2. Se já concluiu o preparo pelo guia, passe ao passo 3.
+2. No painel pelo túnel SSH, abra **WordPress**. Informe o domínio sem protocolo nem caminho. A opção **Automático** sugere o idioma do painel. Escolha outro idioma para a instalação se desejar. Confira o comando gerado e os pré-requisitos antes de executá-lo. Após o preparo, atualize a aba. O comando da aba pressupõe que o Community está instalado na máquina de destino.
 3. Selecione **Site**, **Blog** ou **Loja**, clique em **Instalar** e confirme com a chave do painel. O serviço baixa e verifica o núcleo. Para uma loja, ele instala o WooCommerce e tenta obter a tradução disponível. Espere **Pausado**. Se houver falha, confira o diagnóstico e repita o mesmo perfil. Nunca introduza arquivos de outro site na pasta vazia.
 4. Confira o HTTPS. Antes de retomar, combine uma janela de acesso ou restrinja o host no proxy se o conteúdo tiver de permanecer privado. **Retomar** abre o endereço público e o WP Admin. Use **Primeiro acesso por SSH**, entre com a senha inicial, troque-a e guarde-a no seu gerenciador de senhas. Depois de validar o novo acesso, retire o arquivo inicial do servidor. Nunca cole essa senha no painel Community.
 5. Edite páginas, temas, extensões e atualizações no **WP Admin**. Revise o e-mail de administração e o envio de mensagens. Para a loja, confira catálogo, impostos, estoque, entrega, política de privacidade, pagamento e pedido de teste antes de sair do modo de preparação do WooCommerce. Ative a indexação quando estiver pronto em **Configurações → Leitura**. O idioma do WordPress pode ser alterado em **Configurações → Geral**.
 
-**Verificar** consulta a instalação e as versões, confere o núcleo e exige o WooCommerce ativo no perfil Loja. **Pausar** retorna HTTP 503 para o WordPress inteiro, inclusive login, mídia e callbacks de pedidos. O banco e os arquivos permanecem no lugar. O site estático continua independente. **Backup** cria uma cópia local. Consulte [recuperação](#recovery) antes de atualizar. Os botões nunca executam comandos arbitrários.
+**Verificar** consulta versões, compara os arquivos do núcleo e do WooCommerce com os originais e exige o plugin ativo na loja. No modo guiado, o teste local de HTTPS confere o nome e o certificado do servidor antes de liberar o acesso. Se o login não responder com sucesso, o assistente fecha o acesso novamente. Confira também o site a partir de uma rede externa. Se faltar um pacote de tradução, atualize o idioma no WP Admin. **Pausar** retorna HTTP 503 para o WordPress inteiro, inclusive login, mídia e callbacks de pedidos. O banco e os arquivos permanecem no lugar. O site estático continua independente. **Backup** cria uma cópia local. Consulte [recuperação](#recovery) antes de atualizar. Os botões nunca executam comandos arbitrários.
 
 <a id="english"></a>
 ## English
 
-**Source preview on `main`.** The published 0.6.0 binaries and quick installer remain static-only. Build this revision and use its matching scripts for the private **WordPress** tab. Static-only operators can skip the entire procedure.
+### Try it without a server
+
+[Download the 0.7.0 starter](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/oceanohub-start.html) or open `Start.html` from the Windows ZIP. The offline page keeps the hostname on your device. Select a profile and **Try for free**. [WordPress Playground](https://developer.wordpress.org/playground/handbook/web-instance/) downloads WordPress and adds WooCommerce for stores. Use sample data. Export before closing or reloading the tab. A new server installation starts empty. For a simple page with a title and text, try the [file manager](FILES.md#english).
+
+### Publish on a domain
+
+**Fresh server.** Choose **Use my server**. Review the [cloud guide](https://github.com/rfosete-ai/oceanohub-community/blob/v0.7.0/docs/cloud/en.md). Software is free. Domains, IPs, storage and transfer can incur charges. The private cloud profiles have no public address by default. This wizard needs public reachability and outbound access. An e2-micro is below the suggested memory for a store.
+
+- Start with a clean, dedicated Ubuntu 24.04 VM and at least 3 GiB free plus room for content and backups. Restrict SSH to your access. Expose TCP 80 and 443 only for the website. Keep 3420, 8080 and 3306 private.
+- Point the hostname’s **A** record to your public IPv4. Only publish **AAAA** if IPv6 also reaches the VM. Verify the address against your provider console. The DNS check accepts any public address and cannot establish ownership.
+- Review the [installer](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/install.sh) and [checksums](https://github.com/rfosete-ai/oceanohub-community/releases/download/v0.7.0/SHA256SUMS). Verify the SSH host identity. Use your own user and key. In the server session run the generated command. It verifies the script and package, then installs the dashboard. Match the displayed IPs against the server, type `OK` and provide a WordPress admin email to install the additional packages. Cancelling at this point may leave the dashboard installed.
+- Keep the SSH tunnel open from a second terminal on your computer. Change `ubuntu` if necessary. Open [WordPress in the dashboard](http://127.0.0.1:3420/#wordpress), retrieve the private key via `sudo cat /var/lib/oceanohub/admin.key` in the first session and continue at step 3 below.
+
+**Existing Community panel.** On a dedicated 0.7.0 host with no other web stack or database, use the command on the **WordPress** tab. Append `--check` to the `guided.py` command to run preflight alone. If services or data are already present, keep them intact and review the [manual method](#commands) with an administrator.
 
 On one dedicated Ubuntu 24.04 systemd host, keep your existing static site and use a different hostname for one new WordPress instance. The wizard cannot adopt an existing installation. **Website** uses an editable home page. **Blog** shows recent posts. **Store** adds WooCommerce in coming-soon mode without setting up payments. Start planning for about 1 GiB for a small site or blog and 2 GiB for a small shop. These are estimates. The 208 MiB measurement applies only to the 0.6.0 static server. Check available resources and provider limits before using a VM. Building, backups and plugins need additional RAM and disk. No VM provisioning or billing actions are built in.
 
-1. Review the [commands](#commands) below. Use a hostname you control that is absent from other Caddy blocks. Keep the admin and static ports on loopback and MariaDB private.
+### Dashboard setup and management
+
+1. If you prepared the server with the starter, continue at step 3. For an existing Community installation, use the SSH tunnel and continue at step 2.
 2. Open **WordPress** through the SSH tunnel. Enter the hostname only. Automatic language follows the panel when generating the setup command. A manual selection sets the WordPress language independently. Run setup once and refresh the tab.
 3. Select a profile, install it and confirm with the Community key. Wait for **Paused**. On failure, check the service log, then retry the same profile. No business data should be in this new directory.
 4. Verify HTTPS and select **Resume** to open the public site and WP Admin. Restrict access at the proxy first if a private staging area is needed. Read the initial credentials via SSH, change the password immediately and remove the initial file once the new login works. Keep the password separate from the panel key.
 5. Manage content, themes, plugins, updates and site language in WP Admin. Set up mail delivery and review search indexing under **Settings → Reading**. Before opening a store, review shipping, stock, taxes, privacy, payment and a test order. Switch off WooCommerce coming-soon mode when ready.
 
-**Verify** checks core files and installed versions and requires active WooCommerce on a store. **Pause** returns HTTP 503 across the WordPress host, including login, media and payment callbacks, while retaining data and keeping the static site independent. **Backup** creates a local archive. Review [recovery](#recovery) before updates.
+**Verify** checks core and WooCommerce files against their published checksums and requires an active store plugin. In guided mode, a local TLS check verifies the certificate and host before launch. A failed login page check closes the gate again. Check public reachability separately. Retry missing language packs in WP Admin. **Pause** returns HTTP 503 across the WordPress host, including login, media and payment callbacks, while retaining data and keeping the static site independent. **Backup** creates a local archive. Review [recovery](#recovery) before updates.
 
 <a id="commands"></a>
 ## Comandos / Commands
 
+**Alternativa manual para administradores.** Pule esta seção se usou o guia automático. Quem baixou os binários da 0.7.0 pode seguir o [INSTALL.md](../INSTALL.md) e ir para a etapa 2. Preserve a configuração do domínio estático ao adicionar o bloco separado do WordPress.
+
+**Manual alternative for administrators.** Skip this section after guided setup. For the 0.7.0 binaries, follow [INSTALL.md](../INSTALL.md#english) and go to step 2. Retain your static hostname configuration when adding the separate WordPress block.
+
 ### 1. Community · Linux x64 / ARM64
 
-PT · No checkout de `main` que você revisou, compile como usuário comum com Rust estável 1.88+ e Rustup. Para reproduzir a instalação, anote o commit e confira o SHA-256 do pacote antes de extrair. Use uma pasta nova e privada. Se compilou em outra máquina, transfira o arquivo para a VM e extraia lá.
+PT · No checkout de `v0.7.0` que você revisou, compile como usuário comum com Rust estável 1.88+ e Rustup. Para reproduzir a instalação, anote o commit e confira o SHA-256 do pacote antes de extrair. Use uma pasta nova e privada. Se compilou em outra máquina, transfira o arquivo para a VM e extraia lá.
 
-EN · From a reviewed `main` checkout, build as a regular user with stable Rust 1.88+ and Rustup. Record the commit and verify the package SHA-256 before extraction in a new private directory. If using another build host, transfer the archive and extract on the VM.
+EN · From a reviewed `v0.7.0` checkout, build as a regular user with stable Rust 1.88+ and Rustup. Record the commit and verify the package SHA-256 before extraction in a new private directory. If using another build host, transfer the archive and extract on the VM.
 
 ```sh
 git rev-parse HEAD
@@ -179,6 +213,11 @@ Archives contain `wordpress.sql` and `wp-content`, potentially including persona
 Restore only into a private scratch folder and a new empty database first. Inspect the archive before extracting. Install the matching official core, verify its checksums, restore `wp-content` and import `wordpress.sql` into the test database. Configure only the test database with prefix `ohwp_`. Isolate email, payments, jobs and external calls. Check pages, media, sign-in and, for a store, products and orders. Do not use text substitution on SQL to switch domains with serialized data.
 
 ## Diagnóstico / Troubleshooting
+
+- **HTTPS** · Confira DNS, relógio da máquina, portas 80 e 443 e [certificados do Caddy](https://caddyserver.com/docs/automatic-https). Use **Verificar** antes de tentar **Retomar**. A configuração manual exige sua própria validação. Mantenha as verificações de certificado ativas.
+- **HTTPS** · Check DNS, machine time, ports 80 and 443 and the linked Caddy instructions. Select **Verify** before trying **Resume**. Validate manual configurations separately. Keep certificate checks enabled.
+- **Parou antes de terminar?** Se o painel abrir, continue pela aba WordPress. Se encontrar Caddy, banco ou contas já criados, preserve os arquivos e investigue o registro antes de tentar de novo.
+- **Stopped midway?** If the panel opens, use the WordPress tab. Keep any existing database, Caddy files and accounts intact and inspect the logs before retrying.
 
 ```sh
 sudo systemctl status oceanohub.service oceanohub-wp.path
